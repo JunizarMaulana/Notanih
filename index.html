@@ -1324,7 +1324,7 @@
     return { custName, custPhone, noNota, total, dp, sisa, status, items };
   }
 
-  window.shareNotanihWA = function(st, custPhone) {
+  window.shareNotanihWA = async function(st, custPhone) {
     var biz = getBizProfile();
     var senderWA = biz.phone || DEFAULT_SENDER_WA;
     var shortCode = encodeCompact({
@@ -1344,11 +1344,41 @@
       body = 'Halo *' + st.custName + '*,\nBerikut rincian *Tagihan Pembayaran* Anda (*BELUM LUNAS*):\n\n• *No. Nota:* ' + st.noNota + '\n• *Total Tagihan:* Rp ' + st.total.toLocaleString('id-ID') + '\n• *Status:* BELUM LUNAS\n\nSilakan buka tautan berikut untuk pembayaran via *QRIS / Transfer*:\n' + shareLink;
     }
 
+    var fullMessage = header + body;
     var targetPhone = normalizePhone(custPhone);
-    var waUrl = targetPhone
-      ? 'https://api.whatsapp.com/send?phone=' + targetPhone + '&text=' + encodeURIComponent(header + body)
-      : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(header + body);
 
+    // Render gambar struk PNG jika tersedia
+    var imageBase64 = '';
+    var targetEl = document.getElementById('receipt-preview') || document.querySelector('[id*="receipt"]');
+    if (targetEl && typeof html2canvas !== 'undefined') {
+      try {
+        var canvas = await html2canvas(targetEl, { scale: 2, useCORS: true });
+        imageBase64 = canvas.toDataURL('image/png');
+      } catch (e) {}
+    }
+
+    // 1. Coba kirim otomatis 100% lewat WA Gateway Lokal (http://localhost:3000/send-nota)
+    if (targetPhone) {
+      try {
+        var res = await fetch('http://localhost:3000/send-nota', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: targetPhone, message: fullMessage, imageBase64: imageBase64 })
+        });
+        var result = await res.json();
+        if (res.ok && result.success) {
+          alert('✅ Otomatis Terkirim! Gambar struk & link nota berhasil dikirim ke WhatsApp +' + targetPhone + ' tanpa perlu membuka WA.');
+          return;
+        }
+      } catch (err) {
+        console.warn('WA Gateway lokal tidak aktif, beralih ke wa.me:', err);
+      }
+    }
+
+    // 2. Fallback ke wa.me jika gateway lokal sedang tidak dinyalakan
+    var waUrl = targetPhone
+      ? 'https://api.whatsapp.com/send?phone=' + targetPhone + '&text=' + encodeURIComponent(fullMessage)
+      : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(fullMessage);
     var popup = window.open(waUrl, '_blank');
     if (!popup) window.location.href = waUrl;
   };
