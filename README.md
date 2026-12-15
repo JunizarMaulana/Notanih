@@ -1,12 +1,13 @@
-# NotaKit — Generator Nota & Katalog Jasa Digital
+# Notanih — Generator Nota & Katalog Jasa Digital
 
-![NotaKit Banner](https://img.shields.io/badge/NotaKit-Generator%20Nota%20%26%20Katalog-indigo?style=for-the-badge)
+![Notanih Banner](https://img.shields.io/badge/Notanih-Generator%20Nota%20%26%20Katalog-indigo?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active%26Ready-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
-**NotaKit** adalah aplikasi web modern 100% *client-side* yang dirancang khusus untuk UMKM, freelancer, dan penyedia jasa mahasiswa dalam membuat nota/struk profesional, mengelola katalog layanan, serta membagikan transaksi secara instan melalui WhatsApp atau mengunduhnya sebagai gambar PNG berkualitas tinggi.
+**Notanih** adalah aplikasi web modern 100% *client-side* yang dirancang khusus untuk UMKM, freelancer, dan penyedia jasa mahasiswa dalam membuat nota/struk profesional, mengelola katalog layanan, serta membagikan transaksi secara instan melalui WhatsApp atau mengunduhnya sebagai gambar PNG berkualitas tinggi.
 
-Repositori Resmi: [https://github.com/junizarmaulana/notakit.git](https://github.com/junizarmaulana/notakit.git)
+Repositori Resmi: [https://github.com/JunizarMaulana/Notanih](https://github.com/JunizarMaulana/Notanih)
+Demo Aplikasi: [https://junizarmaulana.github.io/Notanih/](https://junizarmaulana.github.io/Notanih/)
 
 ---
 
@@ -35,7 +36,7 @@ Repositori Resmi: [https://github.com/junizarmaulana/notakit.git](https://github
      - *Aesthetic Pastel UMKM* (Tampilan lembut modern dengan border halus).
 
 4. **Ekspor & Berbagi Instan**
-   - **Download PNG**: Render struk menjadi gambar PNG tajam (skala 2x) menggunakan `html2canvas` dengan penamaan file otomatis `Nota-[NamaPelanggan]-[NoNota].png`.
+   - **Download PNG**: Render struk menjadi gambar PNG tajam (skala 2x) menggunakan `html2canvas` dengan penamaan file otomatis `Notanih-[NamaPelanggan]-[NoNota].png`.
    - **Cetak / PDF**: Dioptimalkan dengan CSS `@media print` khusus area struk.
    - **Kirim ke WhatsApp**: Membuka tautan `wa.me` secara otomatis dengan format pesan ringkasan nota yang rapi dan profesional.
 
@@ -61,8 +62,8 @@ Repositori Resmi: [https://github.com/junizarmaulana/notakit.git](https://github
 
 1. Clone repositori ini ke komputer Anda:
    ```bash
-   git clone https://github.com/junizarmaulana/notakit.git
-   cd notakit
+   git clone https://github.com/JunizarMaulana/Notanih.git
+   cd Notanih
    ```
 2. Buka file `index.html` langsung di browser web favorit Anda (Google Chrome, Mozilla Firefox, Microsoft Edge, dll.), atau jalankan melalui Live Server (VS Code).
 
@@ -78,7 +79,7 @@ Repositori Resmi: [https://github.com/junizarmaulana/notakit.git](https://github
 3. Pilih menu **Pages** di bilah sisi kiri.
 4. Pada bagian **Build and deployment -> Source**, pilih **Deploy from a branch**.
 5. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-6. Situs NotaKit Anda akan dapat diakses secara online dalam beberapa menit!
+6. Situs Notanih Anda akan dapat diakses secara online dalam beberapa menit!
 
 ---
 
@@ -86,4 +87,4 @@ Repositori Resmi: [https://github.com/junizarmaulana/notakit.git](https://github
 
 Dibuat dengan ❤️ oleh **Junizar Maulana** untuk mendukung produktivitas UMKM dan Jasa Mahasiswa Indonesia.
 
-© 2026 NotaKit. All rights reserved.
+© 2026 Notanih. All rights reserved.

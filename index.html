@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NotaKit — Generator Nota & Katalog Jasa Digital</title>
+    <title>Notanih — Generator Nota & Katalog Jasa Digital</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -82,7 +82,7 @@
                 </div>
                 <div>
                     <h1 class="text-lg font-bold tracking-tight flex items-center gap-2">
-                        NotaKit <span class="text-xs bg-indigo-500/40 text-indigo-200 px-2 py-0.5 rounded-full font-normal">v1.0 Pro</span>
+                        Notanih <span class="text-xs bg-indigo-500/40 text-indigo-200 px-2 py-0.5 rounded-full font-normal">v1.0 Pro</span>
                     </h1>
                     <p class="text-xs text-indigo-300 hidden sm:block">Generator Nota & Katalog Jasa Digital untuk UMKM & Mahasiswa</p>
                 </div>
@@ -524,9 +524,9 @@
     <script>
         // Default State & LocalStorage Keys
         const STORAGE_KEYS = {
-            PROFILE: 'notakit_profile',
-            CATALOG: 'notakit_catalog',
-            HISTORY: 'notakit_history'
+            PROFILE: 'notanih_profile',
+            CATALOG: 'notanih_catalog',
+            HISTORY: 'notanih_history'
         };
 
         const DEFAULT_PROFILE = {
@@ -840,7 +840,7 @@
                 ${qrisHtml}
 
                 <div class="mt-4 pt-3 border-t text-center text-[9px] opacity-60">
-                    Dibuat dengan NotaKit — DigitaLab Solution
+                    Dibuat dengan Notanih — DigitaLab Solution
                 </div>
             `;
         }
@@ -861,7 +861,7 @@
 
             html2canvas(receiptElement, { scale: 2, backgroundColor: null }).then(canvas => {
                 const link = document.createElement('a');
-                link.download = `Nota-${custName}-${notaNum}.png`;
+                link.download = `Notanih-${custName}-${notaNum}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             });
