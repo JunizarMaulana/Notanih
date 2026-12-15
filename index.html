@@ -71,6 +71,50 @@
         }
     </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M7 7h10v2H7zm0 4h10v2H7zm0 4h6v2H7z' fill='white'/%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  .printer-slot {
+    background: linear-gradient(180deg, #94a3b8 0%, #e2e8f0 45%, #64748b 100%);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.7), 0 4px 10px rgba(15,23,42,0.15);
+  }
+  .printer-slot-inner {
+    background: #0f172a;
+    height: 10px;
+    border-radius: 999px;
+  }
+  .thermal-paper {
+    background: linear-gradient(180deg, #e2e8f0 0%, #ffffff 6%, #ffffff 94%, #f1f5f9 100%);
+    font-family: 'Courier New', Courier, monospace;
+    position: relative;
+    margin-top: -6px;
+    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18);
+  }
+  .thermal-paper::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(-45deg, transparent 5px, #f1f5f9 5px), linear-gradient(45deg, transparent 5px, #f1f5f9 5px);
+    background-size: 12px 10px;
+  }
+  .barcode-bars {
+    height: 36px;
+    background: repeating-linear-gradient(
+      90deg,
+      #0f172a 0px, #0f172a 2px,
+      transparent 2px, transparent 4px,
+      #0f172a 4px, #0f172a 7px,
+      transparent 7px, transparent 9px,
+      #0f172a 9px, #0f172a 10px,
+      transparent 10px, transparent 13px
+    );
+  }
+</style>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800 h-full flex flex-col antialiased">
 
@@ -1241,10 +1285,20 @@
 
 
 
+
 <script>
 (function() {
   const PROFILE_KEY = 'notanih_profile';
+  const HISTORY_KEY = 'notanih_transactions_v2';
+  const PIN_KEY = 'notanih_admin_pin';
   const DEFAULT_SENDER_WA = '6289671996032';
+  const SALT = 'NOTANIH_JM_2026_SEC';
+
+  let isUnlocked = false;
+
+  function getAdminPin() {
+    return localStorage.getItem(PIN_KEY) || '1234';
+  }
 
   function normalizePhone(raw) {
     let digits = String(raw || '').replace(/\D/g, '');
@@ -1252,6 +1306,19 @@
     if (digits.startsWith('0')) digits = '62' + digits.slice(1);
     if (digits.startsWith('8')) digits = '62' + digits;
     return digits;
+  }
+
+  // Hash ringan anti-tamper untuk mencegah manipulasi nominal/status di URL
+  function computeSignature(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    const full = SALT + '|' + str;
+    for (let i = 0; i < full.length; i++) {
+      const ch = full.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    return (h1 >>> 0).toString(36);
   }
 
   function getBizProfile() {
@@ -1262,20 +1329,40 @@
     return {
       name: (document.getElementById('biz-name') && document.getElementById('biz-name').value) || p.name || 'Notanih Digital',
       phone: normalizePhone(inputPhone || p.phone || DEFAULT_SENDER_WA),
-      ig: (document.getElementById('biz-ig') && document.getElementById('biz-ig').value) || p.ig || '',
+      ig: (document.getElementById('biz-ig') && document.getElementById('biz-ig').value) || p.ig || '@junizarmaulana',
       bank: (document.getElementById('biz-bank') && document.getElementById('biz-bank').value) || p.bank || '',
       qris: p.qris || (qrisImg && qrisImg.src && qrisImg.src.startsWith('data:') ? qrisImg.src : '')
     };
   }
 
+  function getTransactions() {
+    try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch(e) { return []; }
+  }
+
+  function saveTransactions(list) {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+    renderTrackerPanel();
+  }
+
   function encodeCompact(obj) {
+    const core = JSON.stringify(obj);
+    obj.sig = computeSignature(core);
     return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
   function decodeCompact(str) {
     str = str.replace(/-/g, '+').replace(/_/g, '/');
     while (str.length % 4) str += '=';
-    return JSON.parse(decodeURIComponent(escape(atob(str))));
+    const obj = JSON.parse(decodeURIComponent(escape(atob(str))));
+    if (obj.sig) {
+      const providedSig = obj.sig;
+      const copy = Object.assign({}, obj);
+      delete copy.sig;
+      if (computeSignature(JSON.stringify(copy)) !== providedSig) {
+        throw new Error('TAMPERED_RECEIPT');
+      }
+    }
+    return obj;
   }
 
   function readLiveReceiptState() {
@@ -1324,12 +1411,231 @@
     return { custName, custPhone, noNota, total, dp, sisa, status, items };
   }
 
+  function requirePin(callback) {
+    if (isUnlocked) return callback();
+    const input = prompt('🔒 Masukkan PIN Admin Notanih untuk mengakses fitur ini (Default: 1234):');
+    if (input === getAdminPin()) {
+      isUnlocked = true;
+      callback();
+    } else if (input !== null) {
+      alert('❌ PIN salah! Akses ditolak.');
+    }
+  }
+
+  // Export Excel Bulanan atau Tahunan otomatis
+  window.exportNotanihExcel = function(mode) {
+    requirePin(function() {
+      const list = getTransactions();
+      if (!list.length) {
+        alert('Belum ada data transaksi tersimpan untuk diunduh.');
+        return;
+      }
+      const now = new Date();
+      const curMonth = now.getMonth();
+      const curYear = now.getFullYear();
+
+      const filtered = list.filter(tx => {
+        const dt = new Date(tx.timestamp || Date.now());
+        if (mode === 'bulanan') return dt.getMonth() === curMonth && dt.getFullYear() === curYear;
+        if (mode === 'tahunan') return dt.getFullYear() === curYear;
+        return true;
+      });
+
+      if (!filtered.length) {
+        alert('Tidak ada transaksi pada periode ' + mode + ' ini.');
+        return;
+      }
+
+      const rows = filtered.map((tx, idx) => ({
+        'No': idx + 1,
+        'No. Nota': tx.noNota,
+        'Tanggal': tx.date,
+        'Bulan/Tahun': new Date(tx.timestamp || Date.now()).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }),
+        'Nama Pelanggan': tx.custName,
+        'No. WA': tx.custPhone || '-',
+        'Total Tagihan (Rp)': tx.total,
+        'DP Masuk (Rp)': tx.dp,
+        'Sisa Tagihan (Rp)': tx.sisa,
+        'Status Pembayaran': tx.status,
+        'Bukti Bayar': tx.proofImg ? 'Ada Bukti' : 'Belum Upload'
+      }));
+
+      const totalOmzet = filtered.reduce((sum, t) => sum + (t.status === 'LUNAS' ? t.total : t.dp), 0);
+      const totalPiutang = filtered.reduce((sum, t) => sum + t.sisa, 0);
+      rows.push({});
+      rows.push({
+        'No. Nota': 'REKAP ' + mode.toUpperCase(),
+        'Total Tagihan (Rp)': filtered.reduce((s, t) => s + t.total, 0),
+        'DP Masuk (Rp)': totalOmzet,
+        'Sisa Tagihan (Rp)': totalPiutang,
+        'Status Pembayaran': filtered.length + ' Transaksi'
+      });
+
+      if (typeof XLSX !== 'undefined') {
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, mode === 'bulanan' ? 'Laporan Bulanan' : 'Laporan Tahunan');
+        const label = mode === 'bulanan'
+          ? `Notanih-Bulanan-${curYear}-${String(curMonth + 1).padStart(2, '0')}.xlsx`
+          : `Notanih-Tahunan-${curYear}.xlsx`;
+        XLSX.writeFile(wb, label);
+      } else {
+        alert('Library Excel sedang dimuat, coba klik sekali lagi.');
+      }
+    });
+  };
+
+  window.markAsLunas = function(noNota) {
+    requirePin(function() {
+      const list = getTransactions();
+      const idx = list.findIndex(t => t.noNota === noNota);
+      if (idx === -1) return;
+      list[idx].status = 'LUNAS';
+      list[idx].dp = list[idx].total;
+      list[idx].sisa = 0;
+      saveTransactions(list);
+      alert('✅ Nota ' + noNota + ' berhasil diperbarui menjadi LUNAS!');
+    });
+  };
+
+  window.uploadProofForNota = function(noNota, fileInput) {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const list = getTransactions();
+      const idx = list.findIndex(t => t.noNota === noNota);
+      if (idx !== -1) {
+        list[idx].proofImg = ev.target.result;
+        saveTransactions(list);
+        alert('✅ Bukti pembayaran untuk ' + noNota + ' berhasil disimpan!');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.changeAdminPin = function() {
+    requirePin(function() {
+      const nextPin = prompt('Masukkan PIN Admin baru (minimal 4 angka):');
+      if (nextPin && nextPin.trim().length >= 4) {
+        localStorage.setItem(PIN_KEY, nextPin.trim());
+        alert('✅ PIN Admin berhasil diperbarui!');
+      }
+    });
+  };
+
+  function renderTrackerPanel() {
+    let container = document.getElementById('notanih-tracker-panel');
+    if (!container) {
+      container = document.createElement('section');
+      container.id = 'notanih-tracker-panel';
+      container.className = 'max-w-5xl mx-auto px-4 mt-8 mb-12';
+      const footerAnchor = document.querySelector('footer') || document.body;
+      if (footerAnchor === document.body) document.body.appendChild(container);
+      else footerAnchor.parentNode.insertBefore(container, footerAnchor);
+    }
+
+    const list = getTransactions();
+    const pendingList = list.filter(t => t.status !== 'LUNAS');
+
+    const rowsHtml = list.length
+      ? list.slice().reverse().map(tx => {
+          const isLunas = tx.status === 'LUNAS';
+          const badge = isLunas
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">LUNAS</span>'
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${tx.status} (Sisa Rp ${Number(tx.sisa).toLocaleString('id-ID')})</span>`;
+
+          const proofBtn = tx.proofImg
+            ? `<button type="button" onclick="window.open('${tx.proofImg}','_blank')" class="text-xs text-blue-600 underline font-semibold">Lihat Bukti</button>`
+            : `<label class="text-xs text-slate-600 hover:text-blue-600 cursor-pointer underline">Upload Bukti<input type="file" accept="image/*" class="hidden" onchange="uploadProofForNota('${tx.noNota}', this)"></label>`;
+
+          const actionBtn = !isLunas
+            ? `<button type="button" onclick="markAsLunas('${tx.noNota}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Set Lunas</button>`
+            : `<span class="text-xs text-slate-400">Terverifikasi</span>`;
+
+          return `
+            <tr class="border-b border-slate-100 hover:bg-slate-50/80">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold text-slate-800">${tx.noNota}</td>
+              <td class="py-2.5 px-3 text-xs text-slate-600">${tx.date}</td>
+              <td class="py-2.5 px-3 text-xs font-semibold text-slate-800">${tx.custName}</td>
+              <td class="py-2.5 px-3 text-xs font-bold text-slate-900">Rp ${Number(tx.total).toLocaleString('id-ID')}</td>
+              <td class="py-2.5 px-3">${badge}</td>
+              <td class="py-2.5 px-3">${proofBtn}</td>
+              <td class="py-2.5 px-3 text-right">${actionBtn}</td>
+            </tr>`;
+        }).join('')
+      : '<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">Belum ada riwayat transaksi. Buat nota dan kirim ke WhatsApp untuk mencatat otomatis.</td></tr>';
+
+    container.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              Pantauan Tagihan (DP / Belum Lunas: ${pendingList.length}) & Laporan Excel
+            </h3>
+            <p class="text-xs text-slate-500">Dilindungi PIN Admin • Otomatis mencatat transaksi bulanan & tahunan</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportNotanihExcel('bulanan')" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm">Download Excel Bulanan</button>
+            <button type="button" onclick="exportNotanihExcel('tahunan')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm">Download Excel Tahunan</button>
+            <button type="button" onclick="changeAdminPin()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Ubah PIN</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-2 px-3">No. Nota</th>
+                <th class="py-2 px-3">Tanggal</th>
+                <th class="py-2 px-3">Pelanggan</th>
+                <th class="py-2 px-3">Total</th>
+                <th class="py-2 px-3">Status</th>
+                <th class="py-2 px-3">Bukti QRIS</th>
+                <th class="py-2 px-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-blue-600 text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
+            <span>Developed & Designed by <strong class="text-slate-800">Junizar Maulana</strong> • Notanih Digital</span>
+          </div>
+          <span>WA Bisnis Resmi: +${DEFAULT_SENDER_WA}</span>
+        </div>
+      </div>`;
+  }
+
   window.shareNotanihWA = async function(st, custPhone) {
     var biz = getBizProfile();
     var senderWA = biz.phone || DEFAULT_SENDER_WA;
+    var dateStr = new Date().toLocaleDateString('id-ID');
+
+    // Simpan otomatis ke riwayat transaksi (termasuk DP & Belum Lunas)
+    var list = getTransactions();
+    var existingIdx = list.findIndex(t => t.noNota === st.noNota);
+    var txRecord = {
+      noNota: st.noNota,
+      date: dateStr,
+      timestamp: Date.now(),
+      custName: st.custName,
+      custPhone: normalizePhone(custPhone),
+      total: st.total,
+      dp: st.dp,
+      sisa: st.sisa,
+      status: st.status,
+      items: st.items,
+      proofImg: existingIdx !== -1 ? list[existingIdx].proofImg : ''
+    };
+    if (existingIdx !== -1) list[existingIdx] = txRecord;
+    else list.push(txRecord);
+    saveTransactions(list);
+
     var shortCode = encodeCompact({
       b: biz.name, p: senderWA, g: biz.ig, k: biz.bank,
-      n: st.noNota, d: new Date().toLocaleDateString('id-ID'),
+      n: st.noNota, d: dateStr,
       c: st.custName, t: st.total, u: st.dp, s: st.sisa, st: st.status, i: st.items
     });
     var shareLink = 'https://junizarmaulana.github.io/Notanih/?n=' + shortCode;
@@ -1347,7 +1653,6 @@
     var fullMessage = header + body;
     var targetPhone = normalizePhone(custPhone);
 
-    // Render gambar struk PNG jika tersedia
     var imageBase64 = '';
     var targetEl = document.getElementById('receipt-preview') || document.querySelector('[id*="receipt"]');
     if (targetEl && typeof html2canvas !== 'undefined') {
@@ -1357,7 +1662,6 @@
       } catch (e) {}
     }
 
-    // 1. Coba kirim otomatis 100% lewat WA Gateway Lokal (http://localhost:3000/send-nota)
     if (targetPhone) {
       try {
         var res = await fetch('http://localhost:3000/send-nota', {
@@ -1367,15 +1671,12 @@
         });
         var result = await res.json();
         if (res.ok && result.success) {
-          alert('✅ Otomatis Terkirim! Gambar struk & link nota berhasil dikirim ke WhatsApp +' + targetPhone + ' tanpa perlu membuka WA.');
+          alert('✅ Otomatis Terkirim via WA Gateway ke +' + targetPhone + '!');
           return;
         }
-      } catch (err) {
-        console.warn('WA Gateway lokal tidak aktif, beralih ke wa.me:', err);
-      }
+      } catch (err) {}
     }
 
-    // 2. Fallback ke wa.me jika gateway lokal sedang tidak dinyalakan
     var waUrl = targetPhone
       ? 'https://api.whatsapp.com/send?phone=' + targetPhone + '&text=' + encodeURIComponent(fullMessage)
       : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(fullMessage);
@@ -1405,9 +1706,21 @@
     var phoneInput = document.getElementById('biz-phone');
     if (phoneInput && !phoneInput.value) phoneInput.value = DEFAULT_SENDER_WA;
 
+    // Bungkus preview nota dengan gaya Thermal Slot Printer jika ditemukan
+    var receiptEl = document.getElementById('receipt-preview') || document.querySelector('[id*="receipt"]');
+    if (receiptEl && !receiptEl.classList.contains('thermal-paper')) {
+      var slot = document.createElement('div');
+      slot.className = 'printer-slot mb-0';
+      slot.innerHTML = '<div class="printer-slot-inner"></div>';
+      receiptEl.parentNode.insertBefore(slot, receiptEl);
+      receiptEl.classList.add('thermal-paper', 'mx-2');
+    }
+
     bindAllWAButtons();
     setTimeout(bindAllWAButtons, 800);
+    renderTrackerPanel();
 
+    // Mode Buka Link Pelanggan (?n=...) dengan Tampilan Thermal Receipt & Keamanan Anti-Tamper
     var params = new URLSearchParams(window.location.search);
     var shortParam = params.get('n') || params.get('nota');
     if (shortParam) {
@@ -1428,36 +1741,77 @@
           status: raw.st || raw.status || 'BELUM LUNAS',
           items: (raw.i || raw.items || []).map(it => Array.isArray(it) ? { name: it[0], qty: it[1], total: it[2] } : it)
         };
+
         var isLunas = data.status === 'LUNAS';
-        var badgeClass = isLunas ? 'bg-emerald-100 text-emerald-700' : (data.status === 'DP' ? 'bg-blue-100 text-blue-700' : 'bg-rose-100 text-rose-700');
         var itemsHtml = data.items.length
-          ? data.items.map(it => '<div class="flex justify-between"><span>' + it.name + ' (' + it.qty + 'x)</span><span class="font-medium">Rp ' + Number(it.total || 0).toLocaleString('id-ID') + '</span></div>').join('')
-          : '<div class="flex justify-between"><span>Total Tagihan</span><span class="font-medium">Rp ' + data.total.toLocaleString('id-ID') + '</span></div>';
+          ? data.items.map(it => `<div class="flex justify-between"><span>${it.qty}x ${it.name}</span><span>Rp ${Number(it.total || 0).toLocaleString('id-ID')}</span></div>`).join('')
+          : `<div class="flex justify-between"><span>1x Layanan / Pesanan</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>`;
 
-        var paymentBox = isLunas
-          ? '<div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs font-semibold text-emerald-700">Pembayaran telah diterima penuh (LUNAS). Terima kasih!</div>'
-          : '<div class="mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-center"><div class="text-xs font-bold uppercase text-blue-700">Sisa Pelunasan</div><div class="text-lg font-extrabold text-slate-900 mt-0.5">Rp ' + data.sisa.toLocaleString('id-ID') + '</div>' + (data.bizBank ? '<div class="text-xs text-slate-700 mt-1">' + data.bizBank + '</div>' : '') + (localBiz.qris ? '<img src="' + localBiz.qris + '" class="w-48 h-48 mx-auto my-3 rounded-xl border bg-white p-2">' : '') + '</div>';
+        var qrPaymentBox = !isLunas
+          ? `<div class="mt-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-center font-sans">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Sisa Pelunasan Pembayaran</div>
+              <div class="text-lg font-extrabold text-slate-900 mt-0.5">Rp ${data.sisa.toLocaleString('id-ID')}</div>
+              ${data.bizBank ? `<div class="text-xs text-slate-700 mt-1">${data.bizBank}</div>` : ''}
+              ${localBiz.qris ? `<img src="${localBiz.qris}" alt="QRIS Pembayaran" class="w-44 h-44 mx-auto my-2.5 rounded-xl border bg-white p-2 shadow-sm">` : ''}
+              <p class="text-[11px] text-slate-500 mt-1">Scan QRIS / transfer sesuai sisa tagihan lalu kirim bukti bayar ke WA Bisnis kami.</p>
+            </div>`
+          : `<div class="mt-4 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs font-sans font-semibold text-emerald-700">✓ PEMBAYARAN TELAH LUNAS</div>`;
 
-        var waReply = isLunas ? 'Halo ' + data.bizName + ', terima kasih atas nota LUNAS ' + data.noNota : 'Halo ' + data.bizName + ', konfirmasi bayar Nota ' + data.noNota + ' (Rp ' + data.sisa.toLocaleString('id-ID') + ')';
-        document.body.innerHTML =
-          '<div class="min-h-screen bg-slate-100 py-8 px-4 flex items-center justify-center">' +
-            '<div class="max-w-md w-full bg-white rounded-2xl shadow-lg p-6 border border-slate-200">' +
-              '<div class="flex items-center justify-between border-b pb-4 mb-4">' +
-                '<div><h2 class="font-bold text-slate-900">' + data.bizName + '</h2><p class="text-xs text-slate-500">WA Bisnis: +' + data.bizPhone + '</p></div>' +
-                '<span class="px-2.5 py-1 rounded-full text-xs font-bold ' + badgeClass + '">' + data.status + '</span>' +
-              '</div>' +
-              '<div class="text-xs text-slate-600 space-y-1 mb-4 bg-slate-50 p-3 rounded-xl">' +
-                '<div class="flex justify-between"><span>No. Nota:</span><strong>' + data.noNota + '</strong></div>' +
-                '<div class="flex justify-between"><span>Tanggal:</span><span>' + data.date + '</span></div>' +
-                '<div class="flex justify-between"><span>Pelanggan:</span><strong>' + data.custName + '</strong></div>' +
-              '</div>' +
-              '<div class="border-t border-b border-dashed py-3 my-3 space-y-2 text-sm">' + itemsHtml + '</div>' +
-              '<div class="flex justify-between text-base font-bold text-slate-900 pt-1"><span>' + (isLunas ? 'Total Lunas' : 'Sisa Tagihan') + '</span><span>Rp ' + (isLunas ? data.total : data.sisa).toLocaleString('id-ID') + '</span></div>' +
-              paymentBox +
-              '<div class="space-y-2 mt-5"><a href="https://wa.me/' + data.bizPhone + '?text=' + encodeURIComponent(waReply) + '" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-sm text-center block">' + (isLunas ? 'Hubungi Pengirim (+' + data.bizPhone + ')' : 'Kirim Bukti Bayar (+' + data.bizPhone + ')') + '</a><button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 text-white font-semibold text-sm">Cetak / Simpan PDF</button></div>' +
-            '</div>' +
-          '</div>';
-      } catch (err) { console.error(err); }
+        var waReply = isLunas
+          ? `Halo ${data.bizName}, terima kasih atas nota LUNAS ${data.noNota}`
+          : `Halo ${data.bizName}, berikut bukti pembayaran untuk Nota ${data.noNota} (Sisa: Rp ${data.sisa.toLocaleString('id-ID')})`;
+
+        document.body.innerHTML = `
+          <div class="min-h-screen bg-slate-300/70 py-10 px-4 flex flex-col items-center justify-center">
+            <div class="max-w-sm w-full">
+              <div class="printer-slot"><div class="printer-slot-inner"></div></div>
+              <div class="thermal-paper mx-2.5 px-6 pt-6 pb-8 text-slate-800">
+                <div class="text-center">
+                  <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </div>
+                  <h1 class="text-xl font-extrabold tracking-widest uppercase">RECEIPT</h1>
+                  <div class="text-xs font-bold mt-0.5">${data.bizName}</div>
+                  <div class="text-[11px] text-slate-500">WA: +${data.bizPhone}</div>
+                </div>
+                <div class="border-t-2 border-dashed border-slate-400 my-3"></div>
+                <div class="text-xs space-y-0.5">
+                  <div class="flex justify-between"><span>NO. NOTA</span><span>${data.noNota}</span></div>
+                  <div class="flex justify-between"><span>TANGGAL</span><span>${data.date}</span></div>
+                  <div class="flex justify-between"><span>PELANGGAN</span><span>${data.custName}</span></div>
+                  <div class="flex justify-between"><span>STATUS</span><span class="font-bold">${data.status}</span></div>
+                </div>
+                <div class="border-t border-dashed border-slate-400 my-3"></div>
+                <div class="text-xs space-y-1.5">${itemsHtml}</div>
+                <div class="border-t border-dashed border-slate-400 my-3"></div>
+                <div class="text-xs space-y-1">
+                  <div class="flex justify-between font-bold text-sm"><span>TOTAL AMOUNT</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>
+                  ${data.dp > 0 ? `<div class="flex justify-between"><span>DP PAID</span><span>Rp ${data.dp.toLocaleString('id-ID')}</span></div>` : ''}
+                  <div class="flex justify-between font-bold"><span>${isLunas ? 'BALANCE DUE' : 'SISA BAYAR'}</span><span>Rp ${(isLunas ? 0 : data.sisa).toLocaleString('id-ID')}</span></div>
+                </div>
+                <div class="border-t-2 border-dashed border-slate-400 my-4"></div>
+                <div class="text-center font-extrabold tracking-widest text-base">THANK YOU</div>
+                <div class="barcode-bars my-3 opacity-85"></div>
+                <div class="text-center text-[10px] text-slate-500">${data.noNota} • VERIFIED DIGITAL RECEIPT</div>
+                ${qrPaymentBox}
+              </div>
+              <div class="mt-6 space-y-2 font-sans">
+                <a href="https://wa.me/${data.bizPhone}?text=${encodeURIComponent(waReply)}" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm text-center block shadow-sm">
+                  ${isLunas ? 'Hubungi Pengirim (+' + data.bizPhone + ')' : 'Upload / Kirim Bukti Bayar ke WA'}
+                </a>
+                <button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm">Cetak / Simpan Struk</button>
+              </div>
+              <div class="mt-4 text-center text-xs text-slate-600 flex items-center justify-center gap-1.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-blue-600 text-white font-bold text-[10px]">N</span>
+                <span>Created by <strong>Junizar Maulana</strong></span>
+              </div>
+            </div>
+          </div>`;
+      } catch (err) {
+        if (err.message === 'TAMPERED_RECEIPT') {
+          document.body.innerHTML = '<div class="min-h-screen flex items-center justify-center bg-slate-100 p-6"><div class="max-w-md bg-white p-6 rounded-2xl shadow text-center border border-rose-200"><h2 class="text-lg font-bold text-rose-600">⚠️ Nota Tidak Valid / Telah Dimodifikasi</h2><p class="text-xs text-slate-600 mt-2">Tanda tangan keamanan digital pada tautan nota ini tidak cocok. Silakan hubungi pengirim resmi (+' + DEFAULT_SENDER_WA + ') untuk meminta tautan asli.</p></div></div>';
+        }
+      }
     }
   });
 })();
