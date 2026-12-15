@@ -82,7 +82,7 @@
                     <i data-lucide="receipt" class="w-6 h-6 text-indigo-200"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-bold tracking-tight flex items-center gap-2"><span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-sm mr-2.5 align-middle"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>Notanih <span class="text-xs bg-indigo-500/40 text-indigo-200 px-2 py-0.5 rounded-full font-normal">v1.0 Pro</span>
+                    <h1 class="text-lg font-bold tracking-tight flex items-center gap-2"><span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-sm mr-2.5 align-middle"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>Notanih <span class="text-xs bg-indigo-500/40 text-indigo-200 px-2 py-0.5 rounded-full font-normal">v1.0 Pro</span>
                     </h1>
                     <p class="text-xs text-indigo-300 hidden sm:block">Generator Nota & Katalog Jasa Digital untuk UMKM & Mahasiswa</p>
                 </div>
@@ -1654,6 +1654,315 @@
       ? 'https://api.whatsapp.com/send?phone=' + targetPhone + '&text=' + encodeURIComponent(pesanWA)
       : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(pesanWA);
     window.open(waUrl, '_blank');
+  };
+})();
+</script>
+<script>
+(function() {
+  const PROFILE_KEY = 'notanih_profile';
+  const DEFAULT_SENDER_WA = '6289671996032';
+
+  function normalizePhone(raw) {
+    let digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    if (digits.startsWith('8')) digits = '62' + digits;
+    return digits;
+  }
+
+  function getBizProfile() {
+    let p = {};
+    try { p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); } catch(e) {}
+    const qrisImg = document.querySelector('#qris-preview img, img[id*="qris"], img[alt*="QRIS" i]');
+    const inputPhone = document.getElementById('biz-phone') ? document.getElementById('biz-phone').value : '';
+    const senderPhone = normalizePhone(inputPhone || p.phone || DEFAULT_SENDER_WA);
+    return {
+      name: (document.getElementById('biz-name') && document.getElementById('biz-name').value) || p.name || 'Notanih Digital',
+      address: (document.getElementById('biz-address') && document.getElementById('biz-address').value) || p.address || '',
+      phone: senderPhone,
+      ig: (document.getElementById('biz-ig') && document.getElementById('biz-ig').value) || p.ig || '',
+      bank: (document.getElementById('biz-bank') && document.getElementById('biz-bank').value) || p.bank || '',
+      qris: p.qris || (qrisImg && qrisImg.src && qrisImg.src.startsWith('data:') ? qrisImg.src : '')
+    };
+  }
+
+  function encodeCompact(obj) {
+    const json = JSON.stringify(obj);
+    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeCompact(str) {
+    str = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (str.length % 4) str += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(str))));
+  }
+
+  function readLiveReceiptState() {
+    const custName = (document.getElementById('cust-name') && document.getElementById('cust-name').value) || 'Pelanggan';
+    const custPhone = normalizePhone((document.getElementById('cust-phone') && document.getElementById('cust-phone').value) || '');
+    const noNota = (document.getElementById('nota-no') && document.getElementById('nota-no').value) || ('INV-' + Date.now().toString().slice(-5));
+
+    const parseNum = (id) => {
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      const val = el.value !== undefined ? el.value : el.innerText;
+      return Number(String(val).replace(/\D/g, '')) || 0;
+    };
+
+    let total = parseNum('preview-total') || parseNum('grand-total');
+    if (!total) {
+      const totEl = document.querySelector('[id*="total"]');
+      if (totEl) total = Number(totEl.innerText.replace(/\D/g, '')) || 0;
+    }
+
+    const dp = parseNum('input-dp') || parseNum('dp-amount') || parseNum('nota-dp');
+    let statusRaw = '';
+    const statusSelect = document.getElementById('nota-status') || document.getElementById('payment-status') || document.querySelector('select[id*="status"]');
+    if (statusSelect) {
+      statusRaw = (statusSelect.value || statusSelect.options[statusSelect.selectedIndex]?.text || '').toUpperCase();
+    } else {
+      const badgeEl = document.querySelector('[id*="status-badge"], [id*="preview-status"]');
+      if (badgeEl) statusRaw = badgeEl.innerText.toUpperCase();
+    }
+
+    let status = 'BELUM LUNAS';
+    if (statusRaw.includes('LUNAS') && !statusRaw.includes('BELUM')) {
+      status = 'LUNAS';
+    } else if (statusRaw.includes('DP') || dp > 0) {
+      status = 'DP';
+    } else if (statusRaw.includes('BELUM')) {
+      status = 'BELUM LUNAS';
+    }
+
+    const sisa = status === 'LUNAS' ? 0 : Math.max(0, total - dp);
+
+    const items = [];
+    document.querySelectorAll('#items-container > div, .item-row').forEach(row => {
+      const inputs = row.querySelectorAll('input');
+      if (inputs.length >= 2) {
+        const n = inputs[0].value;
+        const q = Number(inputs[1].value) || 1;
+        const p = inputs[2] ? (Number(String(inputs[2].value).replace(/\D/g, '')) || 0) : 0;
+        if (n) items.push([n, q, p * q]);
+      }
+    });
+
+    return { custName, custPhone, noNota, total, dp, sisa, status, items };
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    // Isi otomatis nomor WA Bisnis pengirim default 089671996032 jika masih kosong
+    var phoneInput = document.getElementById('biz-phone');
+    if (phoneInput && !phoneInput.value) {
+      try {
+        var saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+        phoneInput.value = saved.phone || DEFAULT_SENDER_WA;
+        if (!saved.phone) {
+          saved.phone = DEFAULT_SENDER_WA;
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(saved));
+        }
+      } catch(e) {
+        phoneInput.value = DEFAULT_SENDER_WA;
+      }
+    }
+
+    var igInput = document.getElementById('biz-ig');
+    if (igInput) {
+      try {
+        var savedIg = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+        if (savedIg.ig) igInput.value = savedIg.ig;
+      } catch(e) {}
+      igInput.addEventListener('input', function() {
+        try {
+          var s = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+          s.ig = igInput.value;
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(s));
+        } catch(e) {}
+      });
+    }
+
+    // Intercept klik tombol Kirim WA -> langsung buka WhatsApp tanpa dialog penghambat
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var txt = (btn.innerText || '').toLowerCase();
+      if (txt.includes('whatsapp') || txt.includes('kirim wa')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var st = readLiveReceiptState();
+        window.shareNotanihWA(st, st.custPhone, 'receipt-preview');
+      }
+    }, true);
+
+    // Mode Buka Link Pendek (?n=...)
+    var params = new URLSearchParams(window.location.search);
+    var shortParam = params.get('n') || params.get('nota');
+    if (shortParam) {
+      try {
+        var raw = params.get('n') ? decodeCompact(shortParam) : JSON.parse(decodeURIComponent(atob(shortParam)));
+        var localBiz = getBizProfile();
+        var data = {
+          bizName: raw.b || raw.bizName || localBiz.name,
+          bizPhone: normalizePhone(raw.p || raw.bizPhone || localBiz.phone || DEFAULT_SENDER_WA),
+          bizIg: raw.g || raw.bizIg || localBiz.ig,
+          bizBank: raw.k || raw.bizBank || localBiz.bank,
+          noNota: raw.n || raw.noNota || '-',
+          date: raw.d || raw.date || new Date().toLocaleDateString('id-ID'),
+          custName: raw.c || raw.custName || 'Pelanggan',
+          total: Number(raw.t !== undefined ? raw.t : (raw.grandTotal || 0)),
+          dp: Number(raw.u !== undefined ? raw.u : (raw.dp || 0)),
+          sisa: Number(raw.s !== undefined ? raw.s : 0),
+          status: raw.st || raw.status || 'BELUM LUNAS',
+          items: (raw.i || raw.items || []).map(it => Array.isArray(it) ? { name: it[0], qty: it[1], total: it[2] } : it)
+        };
+
+        var isLunas = data.status === 'LUNAS';
+        var badgeClass = isLunas
+          ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
+          : (data.status === 'DP' ? 'bg-blue-100 text-blue-700 border border-blue-200' : 'bg-rose-100 text-rose-700 border border-rose-200');
+
+        var itemsHtml = data.items.length
+          ? data.items.map(it => '<div class="flex justify-between"><span>' + it.name + ' (' + it.qty + 'x)</span><span class="font-medium">Rp ' + Number(it.total || 0).toLocaleString('id-ID') + '</span></div>').join('')
+          : '<div class="flex justify-between"><span>Total Tagihan Layanan</span><span class="font-medium">Rp ' + data.total.toLocaleString('id-ID') + '</span></div>';
+
+        var paymentSection = '';
+        if (!isLunas) {
+          var qrisBlock = localBiz.qris
+            ? '<div class="my-3 flex flex-col items-center"><img src="' + localBiz.qris + '" alt="QRIS Pembayaran" class="w-48 h-48 object-contain rounded-xl border border-slate-200 bg-white p-2 shadow-sm"><span class="text-[11px] text-slate-500 mt-1.5">Scan QRIS di atas untuk melunasi tagihan</span></div>'
+            : '<div class="my-2 text-xs text-slate-600 bg-white p-2.5 rounded-lg border border-blue-100 text-center">Silakan lakukan pembayaran sesuai sisa tagihan di atas dan kirim bukti transfer ke WhatsApp Bisnis kami.</div>';
+
+          paymentSection =
+            '<div class="mt-4 p-4 rounded-xl bg-blue-50/70 border border-blue-200">' +
+              '<div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1 text-center">Instruksi Pelunasan Pembayaran</div>' +
+              '<div class="text-center text-lg font-extrabold text-slate-900">Sisa Bayar: Rp ' + data.sisa.toLocaleString('id-ID') + '</div>' +
+              (data.bizBank ? '<div class="text-xs text-center font-medium text-slate-700 mt-1">Rekening / E-Wallet: ' + data.bizBank + '</div>' : '') +
+              qrisBlock +
+            '</div>';
+        } else {
+          paymentSection =
+            '<div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs font-semibold text-emerald-700">' +
+              'Pembayaran telah diterima penuh (LUNAS). Terima kasih!' +
+            '</div>';
+        }
+
+        var waText = isLunas
+          ? 'Halo ' + data.bizName + ', terima kasih atas nota LUNAS ' + data.noNota
+          : 'Halo ' + data.bizName + ', saya ingin konfirmasi pembayaran untuk Nota ' + data.noNota + ' (Sisa: Rp ' + data.sisa.toLocaleString('id-ID') + ')';
+
+        var waBtn = '<a href="https://wa.me/' + data.bizPhone + '?text=' + encodeURIComponent(waText) + '" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm text-center block">' + (isLunas ? 'Hubungi Pengirim (+' + data.bizPhone + ')' : 'Kirim Bukti Bayar ke WA (+' + data.bizPhone + ')') + '</a>';
+
+        document.body.innerHTML =
+          '<div class="min-h-screen bg-slate-100 py-8 px-4 flex flex-col items-center justify-center">' +
+            '<div class="max-w-md w-full bg-white rounded-2xl shadow-lg p-6 border border-slate-200">' +
+              '<div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">' +
+                '<div class="flex items-center gap-2.5">' +
+                  '<span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white shadow-sm"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>' +
+                  '<div>' +
+                    '<h2 class="font-bold text-slate-900 text-base">' + data.bizName + '</h2>' +
+                    '<p class="text-xs text-slate-500">WA Bisnis: +' + data.bizPhone + (data.bizIg ? ' • ' + data.bizIg : '') + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="px-2.5 py-1 rounded-full text-xs font-bold ' + badgeClass + '">' + data.status + '</span>' +
+              '</div>' +
+              '<div class="text-xs text-slate-600 space-y-1 mb-4 bg-slate-50 p-3 rounded-xl">' +
+                '<div class="flex justify-between"><span>No. Nota:</span><strong class="text-slate-800">' + data.noNota + '</strong></div>' +
+                '<div class="flex justify-between"><span>Tanggal:</span><span>' + data.date + '</span></div>' +
+                '<div class="flex justify-between"><span>Pelanggan:</span><strong class="text-slate-800">' + data.custName + '</strong></div>' +
+              '</div>' +
+              '<div class="border-t border-b border-dashed border-slate-200 py-3 my-3 space-y-2 text-sm">' + itemsHtml + '</div>' +
+              '<div class="space-y-1 text-sm">' +
+                '<div class="flex justify-between text-slate-600"><span>Total Tagihan</span><span>Rp ' + data.total.toLocaleString('id-ID') + '</span></div>' +
+                (data.dp > 0 ? '<div class="flex justify-between text-blue-600 font-medium"><span>DP / Dibayar</span><span>- Rp ' + data.dp.toLocaleString('id-ID') + '</span></div>' : '') +
+                '<div class="flex justify-between text-base font-bold text-slate-900 pt-2 border-t border-slate-100">' +
+                  '<span>' + (isLunas ? 'Total Lunas' : 'Sisa Tagihan') + '</span>' +
+                  '<span>Rp ' + (isLunas ? data.total : data.sisa).toLocaleString('id-ID') + '</span>' +
+                '</div>' +
+              '</div>' +
+              paymentSection +
+              '<div class="space-y-2.5 mt-5">' + waBtn + '<button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm">Cetak / Simpan PDF</button></div>' +
+            '</div>' +
+          '</div>';
+      } catch (err) { console.error(err); }
+    }
+  });
+
+  window.shareNotanihWA = function(st, custPhone, receiptElementId) {
+    var biz = getBizProfile();
+    var senderWA = biz.phone || DEFAULT_SENDER_WA;
+    var compactPayload = {
+      b: biz.name,
+      p: senderWA,
+      g: biz.ig,
+      k: biz.bank,
+      n: st.noNota,
+      d: new Date().toLocaleDateString('id-ID'),
+      c: st.custName,
+      t: st.total,
+      u: st.dp,
+      s: st.sisa,
+      st: st.status,
+      i: st.items
+    };
+
+    var shortCode = encodeCompact(compactPayload);
+    var shareLink = 'https://junizarmaulana.github.io/Notanih/?n=' + shortCode;
+
+    var headerPengirim =
+      '*' + biz.name + '*\n' +
+      'Pengirim Resmi (WA Bisnis): https://wa.me/' + senderWA +
+      (biz.ig ? '\nInstagram: ' + biz.ig : '') +
+      '\n────────────────────\n';
+
+    var bodyPesan = '';
+    if (st.status === 'LUNAS') {
+      bodyPesan =
+        'Halo *' + st.custName + '*,\n' +
+        'Terima kasih! Pembayaran Anda telah kami terima secara penuh (*LUNAS*).\n\n' +
+        '• *No. Nota:* ' + st.noNota + '\n' +
+        '• *Total Dibayar:* Rp ' + st.total.toLocaleString('id-ID') + '\n' +
+        '• *Status:* LUNAS\n\n' +
+        'Simpan atau cetak bukti transaksi resmi Anda melalui tautan berikut:\n' +
+        shareLink;
+    } else if (st.status === 'DP') {
+      bodyPesan =
+        'Halo *' + st.custName + '*,\n' +
+        'Terima kasih, pembayaran *Uang Muka (DP)* Anda sudah kami catat. Berikut rincian sisa pelunasan Anda:\n\n' +
+        '• *No. Nota:* ' + st.noNota + '\n' +
+        '• *Total Tagihan:* Rp ' + st.total.toLocaleString('id-ID') + '\n' +
+        '• *DP Masuk:* Rp ' + st.dp.toLocaleString('id-ID') + '\n' +
+        '• *Sisa Pelunasan:* Rp ' + st.sisa.toLocaleString('id-ID') + '\n' +
+        '• *Status:* DP (Menunggu Pelunasan)\n\n' +
+        'Buka tautan berikut untuk melihat rincian & scan *QRIS Pelunasan*:\n' +
+        shareLink;
+    } else {
+      bodyPesan =
+        'Halo *' + st.custName + '*,\n' +
+        'Berikut adalah rincian *Tagihan Pembayaran* pesanan Anda yang saat ini berstatus *BELUM LUNAS*:\n\n' +
+        '• *No. Nota:* ' + st.noNota + '\n' +
+        '• *Total Tagihan:* Rp ' + st.total.toLocaleString('id-ID') + '\n' +
+        '• *Status:* BELUM LUNAS\n\n' +
+        'Silakan buka tautan berikut untuk melakukan pembayaran via *QRIS / Transfer* dan konfirmasi otomatis:\n' +
+        shareLink;
+    }
+
+    var pesanWA = headerPengirim + bodyPesan;
+    var targetPhone = normalizePhone(custPhone);
+
+    // Salin gambar struk di latar belakang tanpa memblokir pembukaan WhatsApp
+    var targetEl = document.getElementById(receiptElementId) || document.querySelector('[id*="receipt"]');
+    if (targetEl && typeof html2canvas !== 'undefined' && navigator.clipboard && window.ClipboardItem) {
+      html2canvas(targetEl, { scale: 2, useCORS: true }).then(function(canvas) {
+        canvas.toBlob(function(blob) {
+          if (blob) navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).catch(function(){});
+        }, 'image/png');
+      }).catch(function(){});
+    }
+
+    // Langsung buka chat WA tujuan dalam 1 klik tanpa dialog tambahan
+    var waUrl = targetPhone
+      ? 'https://api.whatsapp.com/send?phone=' + targetPhone + '&text=' + encodeURIComponent(pesanWA)
+      : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(pesanWA);
+    window.location.href = waUrl;
   };
 })();
 </script>
