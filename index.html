@@ -1781,18 +1781,39 @@
       });
     }
 
-    // Intercept klik tombol Kirim WA -> langsung buka WhatsApp tanpa dialog penghambat
-    document.addEventListener('click', function(e) {
-      var btn = e.target.closest('button');
-      if (!btn) return;
-      var txt = (btn.innerText || '').toLowerCase();
-      if (txt.includes('whatsapp') || txt.includes('kirim wa')) {
+    // Intercept klik tombol Kirim WA (mendukung <button>, <a>, maupun fungsi bawaan sendWhatsApp)
+    function triggerNotanihWA(e) {
+      if (e) {
         e.preventDefault();
+        e.stopPropagation();
         e.stopImmediatePropagation();
-        var st = readLiveReceiptState();
-        window.shareNotanihWA(st, st.custPhone, 'receipt-preview');
+      }
+      var st = readLiveReceiptState();
+      window.shareNotanihWA(st, st.custPhone, 'receipt-preview');
+    }
+
+    document.addEventListener('click', function(e) {
+      var target = e.target.closest('button, a, [role="button"]');
+      if (!target) return;
+      var txt = (target.innerText || target.textContent || '').toLowerCase();
+      var idAttr = (target.id || '').toLowerCase();
+      var onclickAttr = (target.getAttribute('onclick') || '').toLowerCase();
+      if (
+        txt.includes('whatsapp') ||
+        txt.includes('kirim wa') ||
+        txt.includes('kirim ke wa') ||
+        idAttr.includes('wa') ||
+        onclickAttr.includes('whatsapp') ||
+        onclickAttr.includes('wa')
+      ) {
+        triggerNotanihWA(e);
       }
     }, true);
+
+    // Override fungsi bawaan jika ada yang dipanggil lewat atribut onclick="..."
+    window.sendWhatsApp = function() { triggerNotanihWA(); };
+    window.kirimWA = function() { triggerNotanihWA(); };
+    window.shareWhatsApp = function() { triggerNotanihWA(); };
 
     // Mode Buka Link Pendek (?n=...)
     var params = new URLSearchParams(window.location.search);
@@ -1958,11 +1979,14 @@
       }).catch(function(){});
     }
 
-    // Langsung buka chat WA tujuan dalam 1 klik tanpa dialog tambahan
+    // Langsung buka chat WA tujuan dalam 1 klik dengan fallback aman
     var waUrl = targetPhone
       ? 'https://api.whatsapp.com/send?phone=' + targetPhone + '&text=' + encodeURIComponent(pesanWA)
       : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(pesanWA);
-    window.location.href = waUrl;
+    var win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (!win || win.closed || typeof win.closed === 'undefined') {
+      window.location.assign(waUrl);
+    }
   };
 })();
 </script>
