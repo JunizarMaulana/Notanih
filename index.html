@@ -70,7 +70,7 @@
             background: #94a3b8;
         }
     </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M7 7h10v2H7zm0 4h10v2H7zm0 4h6v2H7z' fill='white'/%3E%3C/svg%3E">
+  
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
   .printer-slot {
@@ -113,6 +113,53 @@
       #0f172a 9px, #0f172a 10px,
       transparent 10px, transparent 13px
     );
+  }
+</style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e1b18'/%3E%3Cpath d='M6 4a2 2 0 0 0-2 2v1h2V6h1v11a3 3 0 0 0 3 3h8a2 2 0 0 0 2-2v-1h-8v1a1 1 0 0 1-2 0V6a2 2 0 0 0-2-2H6zm5 4h5v1.5h-5V8zm0 3h5v1.5h-5V11zm0 3h3v1.5h-3V14z' fill='%23f97316'/%3E%3C/svg%3E">
+<style id="notanih-portal-style">
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+  .animate-reveal { animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  .portal-hero-wrapper {
+    position: relative;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .portal-dark-pillar {
+    background: #231f20;
+    color: #ffffff;
+  }
+  .vertical-nav-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    letter-spacing: 0.14em;
+  }
+  .floating-preset-card {
+    background: #262122;
+    color: #ffffff;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    border: 1px solid rgba(249, 115, 22, 0.15);
+  }
+  .floating-preset-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 30px -10px rgba(249, 115, 22, 0.35);
+    border-color: #f97316;
+  }
+  .orange-glow-btn {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .orange-glow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.55);
   }
 </style>
 </head>
@@ -1813,6 +1860,210 @@
         }
       }
     }
+  });
+})();
+</script>
+<script id="notanih-portal-ui">
+(function() {
+  const SCROLL_LOGO_SVG = `
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/>
+    </svg>`;
+
+  window.applyPresetService = function(title, price) {
+    const workspace = document.getElementById('notanih-workspace-anchor');
+    if (workspace) workspace.scrollIntoView({ behavior: 'smooth' });
+
+    // Coba isi otomatis ke baris item pertama yang kosong atau tambah item baru
+    const addBtn = Array.from(document.querySelectorAll('button')).find(b => (b.innerText || '').toLowerCase().includes('tambah'));
+    const rows = document.querySelectorAll('#items-container > div, .item-row');
+    let filled = false;
+    rows.forEach(row => {
+      const inputs = row.querySelectorAll('input');
+      if (!filled && inputs.length >= 2 && !inputs[0].value) {
+        inputs[0].value = title;
+        inputs[0].dispatchEvent(new Event('input', { bubbles: true }));
+        inputs[1].value = 1;
+        inputs[1].dispatchEvent(new Event('input', { bubbles: true }));
+        if (inputs[2]) {
+          inputs[2].value = price;
+          inputs[2].dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        filled = true;
+      }
+    });
+    if (!filled && addBtn) {
+      addBtn.click();
+      setTimeout(() => {
+        const updatedRows = document.querySelectorAll('#items-container > div, .item-row');
+        const last = updatedRows[updatedRows.length - 1];
+        if (last) {
+          const inputs = last.querySelectorAll('input');
+          if (inputs[0]) { inputs[0].value = title; inputs[0].dispatchEvent(new Event('input', { bubbles: true })); }
+          if (inputs[1]) { inputs[1].value = 1; inputs[1].dispatchEvent(new Event('input', { bubbles: true })); }
+          if (inputs[2]) { inputs[2].value = price; inputs[2].dispatchEvent(new Event('input', { bubbles: true })); }
+        }
+      }, 100);
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', function() {
+    // Jangan tampilkan hero portal jika sedang membuka link nota pelanggan (?n=...)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('n') || params.get('nota')) return;
+
+    if (document.getElementById('notanih-portal-hero')) return;
+
+    const hero = document.createElement('section');
+    hero.id = 'notanih-portal-hero';
+    hero.className = 'portal-hero-wrapper border-b border-slate-200 mb-6';
+    hero.innerHTML = `
+      <div class="max-w-6xl mx-auto relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
+          
+          <!-- Kolom Kiri: Pilar Gelap Asimetris + Navigasi Vertikal + Preview Kartu Nota Melayang -->
+          <div class="lg:col-span-5 relative flex">
+            <!-- Sidebar Vertikal Kiri (Desktop) -->
+            <div class="hidden sm:flex flex-col justify-between items-center w-14 py-8 bg-white border-r border-slate-100 select-none">
+              <div class="w-6 h-5 flex flex-col justify-between cursor-pointer" onclick="document.getElementById('notanih-workspace-anchor')?.scrollIntoView({behavior:'smooth'})">
+                <span class="block h-0.5 w-full bg-slate-800"></span>
+                <span class="block h-0.5 w-4 bg-orange-500"></span>
+                <span class="block h-0.5 w-full bg-slate-800"></span>
+              </div>
+              <div class="flex flex-col gap-10 text-[11px] font-semibold text-slate-400">
+                <span class="vertical-nav-text hover:text-orange-500 transition cursor-pointer">process</span>
+                <span class="vertical-nav-text text-orange-500 font-bold">design</span>
+                <span class="vertical-nav-text hover:text-orange-500 transition cursor-pointer">receipt</span>
+              </div>
+              <div class="w-2 h-2 rounded-full bg-orange-500"></div>
+            </div>
+
+            <!-- Pilar Hitam/Charcoal ala Referensi -->
+            <div class="portal-dark-pillar flex-1 px-6 sm:px-10 pt-7 pb-12 flex flex-col justify-between relative">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/30">
+                  ${SCROLL_LOGO_SVG}
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight text-white">notanih<span class="text-orange-500">.</span></span>
+              </div>
+
+              <!-- Visual Lingkaran / Kartu Struk Melayang dengan Efek Gerak -->
+              <div class="my-8 lg:my-0 lg:-mr-16 z-10 animate-float">
+                <div class="w-64 h-64 sm:w-72 sm:h-72 mx-auto rounded-full bg-gradient-to-br from-neutral-800 to-neutral-950 border-4 border-orange-500/30 shadow-2xl flex flex-col items-center justify-center p-6 text-center relative">
+                  <div class="absolute -top-2 -right-2 px-3 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold shadow">
+                    AUTO WA + QRIS
+                  </div>
+                  <div class="w-14 h-14 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center mb-3 border border-orange-500/30">
+                    ${SCROLL_LOGO_SVG}
+                  </div>
+                  <div class="text-white font-bold text-base tracking-wide">Struk Digital Instan</div>
+                  <div class="text-xs text-neutral-400 mt-1 leading-relaxed">Lunas, DP & Belum Lunas otomatis terintegrasi WhatsApp Bisnis</div>
+                  <div class="mt-3 flex items-center gap-1.5 text-[11px] font-mono text-orange-400">
+                    <span>●</span><span>VERIFIED BY JUNIZAR</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-neutral-400 hidden lg:block">
+                Crafted by <span class="text-white font-semibold">Junizar Maulana</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Navigasi Atas + Headline + CTA -->
+          <div class="lg:col-span-7 px-6 sm:px-12 pt-7 pb-10 flex flex-col justify-between bg-white">
+            <!-- Top Nav ala Referensi -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <nav class="flex items-center gap-6 text-xs sm:text-sm font-semibold">
+                <a href="#notanih-workspace-anchor" class="text-orange-500 relative pb-1 after:content-[''] after:block after:w-1.5 after:h-1.5 after:rounded-full after:bg-orange-500 after:mx-auto after:mt-0.5">Buat Nota</a>
+                <a href="#notanih-tracker-panel" class="text-slate-600 hover:text-orange-500 transition">Tagihan & DP</a>
+                <button type="button" onclick="exportNotanihExcel('bulanan')" class="text-slate-600 hover:text-orange-500 transition">Laporan Excel</button>
+              </nav>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-medium text-slate-500 hidden sm:inline">WA Bisnis Aktif</span>
+                <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 font-bold text-xs flex items-center justify-center border border-orange-200 relative">
+                  JM
+                  <span class="w-2 h-2 rounded-full bg-orange-500 absolute -top-0.5 -right-0.5"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Content Hero -->
+            <div class="my-8 animate-reveal">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-orange-500 mb-2">Smart Digital Receipt Portal</span>
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight leading-tight">
+                nota digital <span class="text-orange-500">instan</span>
+              </h1>
+              <p class="text-sm text-slate-500 mt-3 max-w-md leading-relaxed">
+                Buat struk pembayaran profesional dengan deteksi otomatis status <strong>Lunas</strong>, <strong>DP</strong>, dan <strong>Belum Lunas</strong> lengkap dengan QRIS &amp; pengiriman otomatis ke WhatsApp pelanggan.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-4">
+                <div class="pr-4 border-r border-slate-200">
+                  <div class="text-2xl font-extrabold text-orange-500">100%</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400">Otomatis &amp; Aman</div>
+                </div>
+                <button type="button" onclick="document.getElementById('notanih-workspace-anchor')?.scrollIntoView({behavior:'smooth'})" class="orange-glow-btn px-6 py-3 rounded-lg text-white font-bold text-sm shadow-md cursor-pointer">
+                  Mulai Buat Nota
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Floating Preset Cards ala Referensi -->
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Pilih Paket Layanan Cepat (Klik untuk Isi Otomatis)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div onclick="applyPresetService('Jasa Ketik & Format', 25000)" class="floating-preset-card rounded-2xl p-3.5 cursor-pointer relative pt-7 mt-3">
+                  <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-md absolute -top-4 left-3.5 font-bold text-xs">01</div>
+                  <div class="text-right text-xs font-bold text-orange-400">Rp 25rb</div>
+                  <div class="font-bold text-xs text-white mt-2 truncate">Jasa Ketik &amp; Doc</div>
+                  <div class="text-[10px] text-neutral-400">Jasa Mahasiswa</div>
+                </div>
+
+                <div onclick="applyPresetService('Desain PPT / Poster', 35000)" class="floating-preset-card rounded-2xl p-3.5 cursor-pointer relative pt-7 mt-3">
+                  <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-md absolute -top-4 left-3.5 font-bold text-xs">02</div>
+                  <div class="text-right text-xs font-bold text-orange-400">Rp 35rb</div>
+                  <div class="font-bold text-xs text-white mt-2 truncate">Desain PPT / Grafis</div>
+                  <div class="text-[10px] text-neutral-400">Creative Studio</div>
+                </div>
+
+                <div onclick="applyPresetService('Paket Laundry Express', 20000)" class="floating-preset-card rounded-2xl p-3.5 cursor-pointer relative pt-7 mt-3">
+                  <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-md absolute -top-4 left-3.5 font-bold text-xs">03</div>
+                  <div class="text-right text-xs font-bold text-orange-400">Rp 20rb</div>
+                  <div class="font-bold text-xs text-white mt-2 truncate">Laundry Express</div>
+                  <div class="text-[10px] text-neutral-400">Cuci Lipat Kilat</div>
+                </div>
+
+                <div onclick="applyPresetService('Pembuatan Web / App', 150000)" class="floating-preset-card rounded-2xl p-3.5 cursor-pointer relative pt-7 mt-3">
+                  <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-md absolute -top-4 left-3.5 font-bold text-xs">04</div>
+                  <div class="text-right text-xs font-bold text-orange-400">Rp 150rb</div>
+                  <div class="font-bold text-xs text-white mt-2 truncate">Web &amp; Aplikasi</div>
+                  <div class="text-[10px] text-neutral-400">Digital Solution</div>
+                </div>
+              </div>
+
+              <!-- Indikator Dots & Footer Sosmed ala Referensi -->
+              <div class="flex items-center justify-between mt-5 pt-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                  <span class="w-2 h-2 rounded-full bg-orange-200"></span>
+                  <span class="w-2 h-2 rounded-full bg-orange-200"></span>
+                  <span class="w-2 h-2 rounded-full bg-orange-200"></span>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-bold text-slate-500">
+                  <a href="https://instagram.com/junizarmaulana" target="_blank" class="hover:text-orange-500 transition">IG</a>
+                  <a href="https://wa.me/6289671996032" target="_blank" class="hover:text-orange-500 transition">WA</a>
+                  <a href="https://github.com/JunizarMaulana" target="_blank" class="hover:text-orange-500 transition">GH</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div id="notanih-workspace-anchor"></div>
+    `;
+
+    document.body.insertBefore(hero, document.body.firstChild);
   });
 })();
 </script>
