@@ -98,10 +98,44 @@
       );
     }
   </style>
+<style id="notanih-circle-fx">
+  @keyframes receiptFeed {
+    0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+    50% { transform: translateY(-10px) rotate(1.5deg); }
+  }
+  @keyframes moneyFloatA {
+    0%, 100% { transform: translate(0px, 0px) rotate(-14deg); }
+    50% { transform: translate(-6px, -11px) rotate(-6deg); }
+  }
+  @keyframes moneyFloatB {
+    0%, 100% { transform: translate(0px, 0px) rotate(16deg); }
+    50% { transform: translate(7px, -9px) rotate(24deg); }
+  }
+  @keyframes coinPulse {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-7px) scale(1.08); }
+  }
+  .circle-stage {
+    transition: transform 0.25s ease-out;
+    transform-style: preserve-3d;
+  }
+  .mini-receipt-anim {
+    animation: receiptFeed 3.8s ease-in-out infinite;
+  }
+  .money-bill-left {
+    animation: moneyFloatA 4.2s ease-in-out infinite;
+  }
+  .money-bill-right {
+    animation: moneyFloatB 4.6s ease-in-out infinite;
+  }
+  .coin-badge {
+    animation: coinPulse 3.2s ease-in-out infinite;
+  }
+</style>
 </head>
 <body class="min-h-screen antialiased">
 
-  <div id="app-root" class="max-w-6xl mx-auto bg-white shadow-xl shadow-zinc-200/80 min-h-screen">
+  <div id="app-root" class="w-full max-w-[1360px] mx-auto bg-white shadow-xl shadow-zinc-200/80 min-h-screen overflow-x-hidden">
 
     <!-- ================= 1. HERO PORTAL SECTION (SPLIT ASYMMETRIC DESIGN) ================= -->
     <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-zinc-200">
@@ -137,22 +171,56 @@
             <span id="gateway-badge" class="lg:hidden px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-orange-400 border border-zinc-700">WA READY</span>
           </div>
 
-          <!-- Lingkaran Visual Melayang (Overlap ke kanan di Desktop) -->
-          <div class="my-8 lg:my-4 lg:-mr-16 z-10 animate-float">
-            <div class="w-64 h-64 sm:w-72 sm:h-72 mx-auto rounded-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-black border-4 border-orange-500/35 shadow-2xl flex flex-col items-center justify-center p-6 text-center relative">
-              <span class="absolute -top-2 right-4 px-3 py-1 rounded-full bg-orange-500 text-white text-[11px] font-extrabold shadow-md">
+          <!-- Lingkaran Visual Melayang (Presisi untuk HP, Tablet, & Laptop) -->
+          <div class="my-8 lg:my-2 lg:-mr-20 xl:-mr-24 z-10 flex justify-center">
+            <div id="hero-circle-stage" class="circle-stage w-64 h-64 sm:w-72 sm:h-72 lg:w-[325px] lg:h-[325px] rounded-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-black border-[5px] border-orange-500/40 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center p-5 relative select-none overflow-visible">
+              
+              <!-- Badge Atas -->
+              <span class="absolute -top-3 right-3 sm:right-5 px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-lg z-20">
                 AUTO WA + QRIS
               </span>
-              <div class="w-14 h-14 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center mb-3 border border-orange-500/30">
-                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/>
-                </svg>
+
+              <!-- Lembaran Uang Melayang Kiri -->
+              <div class="money-bill-left absolute -left-4 sm:-left-6 top-12 w-16 h-9 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 border border-emerald-300/60 shadow-lg flex items-center justify-between px-2 text-white z-20">
+                <span class="text-[9px] font-mono font-extrabold">Rp</span>
+                <span class="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[8px] font-bold">100</span>
               </div>
-              <div class="text-white font-bold text-base">Digital Receipt Engine</div>
-              <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-                Struk thermal otomatis dengan deteksi Lunas, DP &amp; Belum Lunas + QRIS pembayaran
-              </p>
-              <div class="mt-3 text-[11px] font-mono text-orange-400">● BY JUNIZAR MAULANA</div>
+
+              <!-- Lembaran Uang Melayang Kanan Bawah -->
+              <div class="money-bill-right absolute -right-4 sm:-right-6 bottom-14 w-16 h-9 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 border border-orange-200/70 shadow-lg flex items-center justify-between px-2 text-white z-20">
+                <span class="text-[9px] font-mono font-extrabold">Rp</span>
+                <span class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center text-[8px] font-bold">50</span>
+              </div>
+
+              <!-- Koin Melayang -->
+              <div class="coin-badge absolute left-4 bottom-7 w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 border-2 border-amber-100 shadow-md flex items-center justify-center text-zinc-950 font-extrabold text-[10px] z-20">
+                Rp
+              </div>
+
+              <!-- Slot Mini Printer di Dalam Lingkaran -->
+              <div class="w-40 sm:w-44 h-3 rounded-full bg-zinc-700 p-0.5 shadow-inner mb-0 z-10">
+                <div class="w-full h-full rounded-full bg-black"></div>
+              </div>
+
+              <!-- Kertas Nota Thermal Bergerigi Hidup -->
+              <div class="mini-receipt-anim w-36 sm:w-40 bg-white text-zinc-900 rounded-b-md px-3.5 pt-3 pb-4 shadow-2xl -mt-1 font-mono relative z-10 border-x border-zinc-200">
+                <div class="flex items-center justify-between border-b border-dashed border-zinc-300 pb-1.5">
+                  <span class="text-[9px] font-extrabold tracking-wider">NOTANIH</span>
+                  <span class="px-1.5 py-0.2 rounded bg-orange-500 text-white text-[8px] font-bold">LUNAS</span>
+                </div>
+                <div class="space-y-1 my-2 text-[8px] text-zinc-600">
+                  <div class="flex justify-between"><span>1x Jasa Web</span><span class="font-bold text-zinc-900">150K</span></div>
+                  <div class="flex justify-between"><span>1x Desain</span><span class="font-bold text-zinc-900">35K</span></div>
+                </div>
+                <div class="border-t border-dashed border-zinc-300 pt-1.5 flex justify-between text-[9px] font-extrabold text-zinc-900">
+                  <span>TOTAL</span>
+                  <span class="text-orange-600">Rp 185.000</span>
+                </div>
+                <!-- Mini Barcode -->
+                <div class="h-3.5 mt-2 opacity-80" style="background: repeating-linear-gradient(90deg,#18181b 0 2px,transparent 2px 4px,#18181b 4px 6px,transparent 6px 8px);"></div>
+              </div>
+
+              <div class="mt-3 text-[10px] font-mono tracking-wider text-orange-400">● BY JUNIZAR MAULANA</div>
             </div>
           </div>
 
@@ -163,8 +231,8 @@
         </div>
       </div>
 
-      <!-- Kanan: Top Navbar + Headline Editorial + 4 Kartu Layanan Melayang -->
-      <div class="lg:col-span-7 px-6 sm:px-12 pt-7 pb-10 flex flex-col justify-between bg-white">
+      <!-- Kanan: Top Navbar + Headline Editorial + 4 Kartu Layanan Melayang (Proporsi Laptop & HP) -->
+      <div class="lg:col-span-7 px-6 sm:px-10 lg:pl-24 lg:pr-12 pt-7 pb-10 flex flex-col justify-between bg-white">
         <!-- Top Navigation -->
         <header class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-100 pb-4">
           <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-bold">
@@ -187,12 +255,12 @@
         </header>
 
         <!-- Hero Headline -->
-        <div class="my-8 animate-reveal">
+        <div class="my-6 lg:my-8 animate-reveal">
           <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-500 mb-2">Smart Digital Receipt &amp; Billing</span>
-          <h1 class="text-3xl sm:text-5xl font-extrabold text-zinc-900 tracking-tight leading-tight">
+          <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold text-zinc-900 tracking-tight leading-tight">
             nota digital <span class="text-orange-500">instan</span>
           </h1>
-          <p class="text-sm text-zinc-500 mt-3 max-w-md leading-relaxed">
+          <p class="text-sm text-zinc-500 mt-3 max-w-lg leading-relaxed">
             Kelola transaksi jasa &amp; penjualan dalam satu portal. Otomatis mencatat status <strong>Lunas</strong>, <strong>DP</strong>, atau <strong>Belum Lunas</strong> lengkap dengan QRIS &amp; pengiriman langsung ke WhatsApp.
           </p>
 
