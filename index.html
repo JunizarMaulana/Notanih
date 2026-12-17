@@ -98,42 +98,74 @@
       );
     }
   </style>
-<style id="notanih-circle-fx">
-  @keyframes receiptFeed {
-    0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-    50% { transform: translateY(-10px) rotate(1.5deg); }
-  }
-  @keyframes moneyFloatA {
-    0%, 100% { transform: translate(0px, 0px) rotate(-14deg); }
-    50% { transform: translate(-6px, -11px) rotate(-6deg); }
-  }
-  @keyframes moneyFloatB {
-    0%, 100% { transform: translate(0px, 0px) rotate(16deg); }
-    50% { transform: translate(7px, -9px) rotate(24deg); }
-  }
-  @keyframes coinPulse {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-7px) scale(1.08); }
-  }
-  .circle-stage {
-    transition: transform 0.25s ease-out;
-    transform-style: preserve-3d;
-  }
-  .mini-receipt-anim {
-    animation: receiptFeed 3.8s ease-in-out infinite;
-  }
-  .money-bill-left {
-    animation: moneyFloatA 4.2s ease-in-out infinite;
-  }
-  .money-bill-right {
-    animation: moneyFloatB 4.6s ease-in-out infinite;
-  }
-  .coin-badge {
-    animation: coinPulse 3.2s ease-in-out infinite;
-  }
-</style>
+  <style id="notanih-circle-fx">
+    @keyframes receiptFeed {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    @keyframes moneyFloatA {
+      0%, 100% { transform: translate(0px, 0px) rotate(-14deg); }
+      50% { transform: translate(-6px, -11px) rotate(-6deg); }
+    }
+    @keyframes moneyFloatB {
+      0%, 100% { transform: translate(0px, 0px) rotate(16deg); }
+      50% { transform: translate(7px, -9px) rotate(24deg); }
+    }
+    @keyframes coinPulse {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.08); }
+    }
+    .circle-stage {
+      transition: transform 0.25s ease-out;
+      transform-style: preserve-3d;
+    }
+    .mini-receipt-anim {
+      animation: receiptFeed 3.8s ease-in-out infinite;
+    }
+    .money-bill-left {
+      animation: moneyFloatA 4.2s ease-in-out infinite;
+    }
+    .money-bill-right {
+      animation: moneyFloatB 4.6s ease-in-out infinite;
+    }
+    .coin-badge {
+      animation: coinPulse 3.2s ease-in-out infinite;
+    }
+  </style>
 </head>
 <body class="min-h-screen antialiased">
+
+  <!-- ================= MODAL LOGIN PELAYAN / KASIR (PIN UNIVERSAL 2026) ================= -->
+  <div id="login-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-zinc-900 text-white w-full max-w-md rounded-3xl p-6 sm:p-8 border border-orange-500/40 shadow-2xl animate-reveal">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/30">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v2H9V7a3 3 0 0 1 3-3zm0 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-orange-400">Portal Kasir Notanih</span>
+          <h2 class="text-xl font-extrabold text-white">Login Pelayan / Kasir</h2>
+        </div>
+      </div>
+
+      <form onsubmit="handleStaffLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">Nama Pelayan <span class="text-orange-500">*</span></label>
+          <input type="text" id="input-cashier-name" placeholder="Contoh: Rian Utama" required class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-xl text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">PIN Universal (2026) <span class="text-orange-500">*</span></label>
+          <input type="password" id="input-cashier-pin" placeholder="Wajib 2026" required class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-xl text-sm text-white font-mono tracking-widest focus:outline-none focus:border-orange-500" />
+          <p class="text-[11px] text-zinc-500 mt-1">Gunakan PIN universal <strong class="text-orange-400">2026</strong> untuk verifikasi kasir.</p>
+        </div>
+        <button type="submit" class="btn-orange w-full py-3.5 rounded-xl font-extrabold text-sm shadow-lg cursor-pointer mt-2">
+          Mulai Tugas Kasir
+        </button>
+      </form>
+    </div>
+  </div>
 
   <div id="app-root" class="w-full max-w-[1360px] mx-auto bg-white shadow-xl shadow-zinc-200/80 min-h-screen overflow-x-hidden">
 
@@ -243,6 +275,13 @@
           </nav>
 
           <div class="flex items-center gap-3">
+            <!-- Badge Pelayan Aktif & Tombol Logout / Ganti -->
+            <div id="active-cashier-pill" class="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200">
+              <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+              <span id="nav-cashier-label">Pelayan: -</span>
+              <button type="button" onclick="logoutCashier()" class="ml-1 text-[10px] text-zinc-500 hover:text-rose-600 underline font-extrabold" title="Ganti Pelayan">Ganti</button>
+            </div>
+
             <span id="gw-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-100 text-zinc-600">
               <span id="gw-dot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
               <span id="gw-text">Cek Gateway...</span>
@@ -370,6 +409,37 @@
           </div>
         </div>
 
+        <!-- Metode Pembayaran & Uang Dibayar (Fitur Baru 05) -->
+        <div class="bg-zinc-50 p-4 rounded-2xl border border-zinc-200/80 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Metode Pembayaran</label>
+              <select id="payment-method" onchange="handlePaymentMethodChange()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
+                <option value="Tunai">Tunai (Cash)</option>
+                <option value="QRIS">QRIS Otomatis</option>
+                <option value="Transfer">Transfer Bank</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Uang yang Dibayar (Rp)</label>
+              <input type="number" id="money-paid" value="0" min="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
+            </div>
+          </div>
+
+          <!-- Deretan Tombol Cepat Uang Dibayar -->
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Tombol Cepat Kasir</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setQuickPaid('exact')" class="px-2.5 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-bold shadow-sm hover:bg-orange-600 transition">Uang Pas</button>
+              <button type="button" onclick="addQuickPaid(10000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+10rb</button>
+              <button type="button" onclick="addQuickPaid(20000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+20rb</button>
+              <button type="button" onclick="addQuickPaid(50000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+50rb</button>
+              <button type="button" onclick="addQuickPaid(100000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+100rb</button>
+              <button type="button" onclick="setQuickPaid('reset')" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-rose-100 text-zinc-600 hover:text-rose-700 text-xs font-bold transition">Reset</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Daftar Item Layanan / Produk -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
@@ -381,12 +451,12 @@
           <div id="items-container" class="space-y-2.5"></div>
         </div>
 
-        <!-- Pengaturan Profil Usaha & QRIS (Collapsible / Card Gelap Minimalis) -->
+        <!-- Pengaturan Profil Usaha, QRIS & Ucapan Footer (Fitur Baru 04) -->
         <div id="profile-section" class="bg-zinc-900 text-white p-5 rounded-2xl space-y-4">
           <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-orange-400">Identitas Pengirim &amp; QRIS</span>
-              <h3 class="text-sm font-extrabold">Profil Usaha &amp; Metode Pembayaran</h3>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-orange-400">Identitas Pengirim &amp; Footer</span>
+              <h3 class="text-sm font-extrabold">Profil Usaha, QRIS &amp; Ucapan Terima Kasih</h3>
             </div>
             <button type="button" onclick="saveProfileData()" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition">
               Simpan Profil
@@ -409,6 +479,10 @@
             <div>
               <label class="block text-zinc-400 mb-1">Rekening / E-Wallet</label>
               <input type="text" id="biz-bank" placeholder="BRI / DANA / SeaBank" oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-zinc-400 mb-1">Teks Ucapan Terima Kasih di Struk (Fitur 04)</label>
+              <input type="text" id="biz-thanks" value="Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan." oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div class="sm:col-span-2">
               <label class="block text-zinc-400 mb-1">Upload Gambar QRIS (Muncul otomatis saat status DP / Belum Lunas)</label>
@@ -450,7 +524,8 @@
 
             <div class="text-[11px] space-y-1">
               <div class="flex justify-between"><span>NO. NOTA</span><strong id="prev-no">INV-001</strong></div>
-              <div class="flex justify-between"><span>TANGGAL</span><span id="prev-date">-</span></div>
+              <div class="flex justify-between"><span>TANGGAL / JAM</span><span id="prev-date-time">-</span></div>
+              <div class="flex justify-between"><span>PELAYAN</span><strong id="prev-cashier">-</strong></div>
               <div class="flex justify-between"><span>PELANGGAN</span><strong id="prev-cust">Pelanggan</strong></div>
               <div class="flex justify-between"><span>STATUS</span><strong id="prev-status" class="text-emerald-700">LUNAS</strong></div>
             </div>
@@ -466,19 +541,24 @@
                 <span>TOTAL AMOUNT</span>
                 <span id="prev-total">Rp 0</span>
               </div>
+              <div class="flex justify-between text-zinc-700 font-semibold">
+                <span id="prev-paid-label">DIBAYAR (Tunai)</span>
+                <span id="prev-paid">Rp 0</span>
+              </div>
               <div id="prev-dp-row" class="hidden flex justify-between text-orange-600 font-bold">
                 <span>DP PAID</span>
                 <span id="prev-dp">Rp 0</span>
               </div>
               <div class="flex justify-between font-bold">
-                <span id="prev-sisa-label">BALANCE DUE</span>
-                <span id="prev-sisa">Rp 0</span>
+                <span id="prev-change-due-label">KEMBALIAN</span>
+                <span id="prev-change-due">Rp 0</span>
               </div>
             </div>
 
             <div class="border-t-2 border-dashed border-zinc-400 my-4"></div>
 
             <div class="text-center font-extrabold tracking-widest text-sm">THANK YOU</div>
+            <p id="prev-thanks" class="text-center text-[10px] text-zinc-600 mt-1 leading-snug">Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.</p>
             <div class="barcode-bars my-3 opacity-85"></div>
             <div class="text-center text-[9px] text-zinc-500">VERIFIED DIGITAL RECEIPT • NOTANIH</div>
           </div>
@@ -521,7 +601,7 @@
             Download Excel Tahunan
           </button>
           <button type="button" onclick="changeAdminPin()" class="px-3.5 py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">
-            Ubah PIN
+            Ubah PIN Admin
           </button>
         </div>
       </div>
@@ -531,9 +611,11 @@
           <thead>
             <tr class="bg-zinc-900 text-white text-[11px] uppercase tracking-wider">
               <th class="py-3 px-4">No. Nota</th>
-              <th class="py-3 px-4">Tanggal</th>
+              <th class="py-3 px-4">Waktu</th>
+              <th class="py-3 px-4">Pelayan</th>
               <th class="py-3 px-4">Pelanggan</th>
               <th class="py-3 px-4">Total</th>
+              <th class="py-3 px-4">Metode & Dibayar</th>
               <th class="py-3 px-4">Status</th>
               <th class="py-3 px-4">Bukti QRIS</th>
               <th class="py-3 px-4 text-right">Aksi</th>
@@ -561,11 +643,63 @@
 
   <script>
     const PROFILE_KEY = 'notanih_profile';
-    const HISTORY_KEY = 'notanih_transactions_v2';
+    const HISTORY_KEY = 'notanih_transactions_v3';
     const PIN_KEY = 'notanih_admin_pin';
+    const CASHIER_KEY = 'notanih_active_cashier';
     const DEFAULT_SENDER_WA = '6289671996032';
     const SALT = 'NOTANIH_JM_2026_SEC';
     let isUnlocked = false;
+
+    // Keamanan XSS & Escape HTML
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Cek Login Pelayan Otomatis (PIN Universal 2026)
+    function checkActiveCashier() {
+      const active = localStorage.getItem(CASHIER_KEY);
+      const modal = document.getElementById('login-modal');
+      const label = document.getElementById('nav-cashier-label');
+      if (!active) {
+        modal.classList.remove('hidden');
+        if (label) label.textContent = 'Pelayan: -';
+      } else {
+        modal.classList.add('hidden');
+        if (label) label.textContent = 'Pelayan: ' + active;
+      }
+    }
+
+    function handleStaffLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-cashier-name').value.trim();
+      const pin = document.getElementById('input-cashier-pin').value.trim();
+      if (!name) {
+        alert('❌ Nama pelayan wajib diisi!');
+        return;
+      }
+      if (pin !== '2026') {
+        alert('❌ PIN Universal kasir wajib 2026!');
+        return;
+      }
+      localStorage.setItem(CASHIER_KEY, name);
+      document.getElementById('login-modal').classList.add('hidden');
+      document.getElementById('nav-cashier-label').textContent = 'Pelayan: ' + name;
+      updateLivePreview();
+      alert('✅ Berhasil login sebagai ' + name + ' (PIN 2026 terverifikasi)');
+    }
+
+    function logoutCashier() {
+      localStorage.removeItem(CASHIER_KEY);
+      document.getElementById('input-cashier-name').value = '';
+      document.getElementById('input-cashier-pin').value = '';
+      checkActiveCashier();
+    }
 
     function scrollToSection(id) {
       const el = document.getElementById(id);
@@ -619,6 +753,7 @@
         phone: normalizePhone(document.getElementById('biz-phone')?.value || p.phone || DEFAULT_SENDER_WA),
         ig: document.getElementById('biz-ig')?.value || p.ig || '@junizarmaulana',
         bank: document.getElementById('biz-bank')?.value || p.bank || '',
+        thanks: document.getElementById('biz-thanks')?.value || p.thanks || 'Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.',
         qris: p.qris || ''
       };
     }
@@ -627,7 +762,7 @@
       const p = getProfile();
       localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
       updateLivePreview();
-      alert('✅ Profil usaha & QRIS berhasil disimpan!');
+      alert('✅ Profil usaha, QRIS & ucapan terima kasih berhasil disimpan!');
     }
 
     function handleQrisUpload(input) {
@@ -654,7 +789,7 @@
       const row = document.createElement('div');
       row.className = 'grid grid-cols-12 gap-2 items-center bg-zinc-50 p-2.5 rounded-xl border border-zinc-200';
       row.innerHTML = `
-        <input type="text" placeholder="Nama layanan / produk" value="${name}" oninput="updateLivePreview()" class="col-span-6 px-3 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-medium focus:outline-none focus:border-orange-500" />
+        <input type="text" placeholder="Nama layanan / produk" value="${escapeHtml(name)}" oninput="updateLivePreview()" class="col-span-6 px-3 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-medium focus:outline-none focus:border-orange-500" />
         <input type="number" min="1" value="${qty}" oninput="updateLivePreview()" class="col-span-2 px-2 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs text-center font-bold focus:outline-none focus:border-orange-500" />
         <input type="number" min="0" placeholder="Harga" value="${price || ''}" oninput="updateLivePreview()" class="col-span-3 px-2.5 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-bold focus:outline-none focus:border-orange-500" />
         <button type="button" onclick="this.parentElement.remove(); updateLivePreview();" class="col-span-1 text-zinc-400 hover:text-rose-600 font-bold text-sm text-center">×</button>
@@ -690,15 +825,62 @@
       updateLivePreview();
     }
 
+    function handlePaymentMethodChange() {
+      const method = document.getElementById('payment-method').value;
+      if (method === 'QRIS') {
+        // Jika QRIS dipilih: otomatis uang dibayar = total, status = LUNAS
+        const tempTotal = calculateCurrentTotal();
+        document.getElementById('money-paid').value = tempTotal;
+        document.getElementById('nota-status').value = 'LUNAS';
+        handleStatusChange();
+      }
+      updateLivePreview();
+    }
+
+    function calculateCurrentTotal() {
+      let total = 0;
+      document.querySelectorAll('#items-container > div').forEach(row => {
+        const inputs = row.querySelectorAll('input');
+        const q = Number(inputs[1].value) || 1;
+        const p = Number(inputs[2].value) || 0;
+        total += (q * p);
+      });
+      return total;
+    }
+
+    function setQuickPaid(type) {
+      const total = calculateCurrentTotal();
+      const paidInput = document.getElementById('money-paid');
+      if (type === 'exact') {
+        paidInput.value = total;
+      } else if (type === 'reset') {
+        paidInput.value = 0;
+      }
+      updateLivePreview();
+    }
+
+    function addQuickPaid(amount) {
+      const paidInput = document.getElementById('money-paid');
+      const current = Number(paidInput.value) || 0;
+      paidInput.value = current + amount;
+      updateLivePreview();
+    }
+
     function readFormState() {
       const noNota = document.getElementById('nota-no').value || generateNotaNumber();
-      const custName = document.getElementById('cust-name').value || 'Pelanggan';
+      const cashierName = localStorage.getItem(CASHIER_KEY) || 'Pelayan';
+      const custName = document.getElementById('cust-name').value.trim() || 'Pelanggan';
       const custPhone = normalizePhone(document.getElementById('cust-phone').value);
       const status = document.getElementById('nota-status').value;
+      const paymentMethod = document.getElementById('payment-method').value;
       const dpInput = Number(document.getElementById('nota-dp').value) || 0;
 
-      const items = [];
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID');
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WITA';
+
       let total = 0;
+      const items = [];
       document.querySelectorAll('#items-container > div').forEach(row => {
         const inputs = row.querySelectorAll('input');
         const n = inputs[0].value.trim();
@@ -711,20 +893,48 @@
         }
       });
 
+      // Jika metode QRIS, otomatis uang dibayar = total
+      let paid = Number(document.getElementById('money-paid').value) || 0;
+      if (paymentMethod === 'QRIS') {
+        paid = total;
+      }
+
       const dp = status === 'DP' ? Math.min(total, dpInput) : (status === 'LUNAS' ? total : 0);
-      const sisa = status === 'LUNAS' ? 0 : Math.max(0, total - dp);
-      return { noNota, custName, custPhone, status, total, dp, sisa, items };
+      
+      // Hitung Kembalian atau Sisa Tagihan
+      let change = 0;
+      let sisa = 0;
+      if (status === 'LUNAS') {
+        if (paid >= total) {
+          change = paid - total;
+          sisa = 0;
+        } else {
+          sisa = total - paid;
+        }
+      } else if (status === 'DP') {
+        sisa = Math.max(0, total - dp);
+      } else {
+        sisa = Math.max(0, total - paid);
+      }
+
+      const profile = getProfile();
+      const thanks = profile.thanks;
+
+      return {
+        noNota, cashierName, custName, custPhone, status, paymentMethod,
+        total, paid, change, dp, sisa, items, dateStr, timeStr, thanks
+      };
     }
 
     function updateLivePreview() {
       const biz = getProfile();
       const st = readFormState();
-      const dateStr = new Date().toLocaleDateString('id-ID');
 
       document.getElementById('prev-biz-name').innerText = biz.name;
       document.getElementById('prev-biz-wa').innerText = 'WA: +' + biz.phone;
       document.getElementById('prev-no').innerText = st.noNota;
-      document.getElementById('prev-date').innerText = dateStr;
+      document.getElementById('prev-date-time').innerText = st.dateStr + ' ' + st.timeStr;
+      document.getElementById('prev-cashier').innerText = st.cashierName;
       document.getElementById('prev-cust').innerText = st.custName;
 
       const statusEl = document.getElementById('prev-status');
@@ -733,11 +943,14 @@
 
       const itemsEl = document.getElementById('prev-items');
       itemsEl.innerHTML = st.items.length
-        ? st.items.map(it => `<div class="flex justify-between"><span>${it[1]}x ${it[0]}</span><span>Rp ${it[2].toLocaleString('id-ID')}</span></div>`).join('')
+        ? st.items.map(it => `<div class="flex justify-between"><span>${it[1]}x ${escapeHtml(it[0])}</span><span>Rp ${Number(it[2]).toLocaleString('id-ID')}</span></div>`).join('')
         : '<div class="text-zinc-400 text-center italic">Belum ada item ditambahkan</div>';
 
       document.getElementById('prev-total').innerText = 'Rp ' + st.total.toLocaleString('id-ID');
       document.getElementById('hero-total-counter').innerText = 'Rp ' + st.total.toLocaleString('id-ID');
+
+      document.getElementById('prev-paid-label').innerText = 'DIBAYAR (' + st.paymentMethod + ')';
+      document.getElementById('prev-paid').innerText = 'Rp ' + st.paid.toLocaleString('id-ID');
 
       const dpRow = document.getElementById('prev-dp-row');
       if (st.status === 'DP') {
@@ -747,8 +960,19 @@
         dpRow.classList.add('hidden');
       }
 
-      document.getElementById('prev-sisa-label').innerText = st.status === 'LUNAS' ? 'BALANCE DUE' : 'SISA TAGIHAN';
-      document.getElementById('prev-sisa').innerText = 'Rp ' + st.sisa.toLocaleString('id-ID');
+      const changeDueLabel = document.getElementById('prev-change-due-label');
+      const changeDueVal = document.getElementById('prev-change-due');
+      if (st.sisa > 0 && st.status !== 'LUNAS') {
+        changeDueLabel.innerText = 'SISA TAGIHAN';
+        changeDueVal.innerText = 'Rp ' + st.sisa.toLocaleString('id-ID');
+        changeDueVal.className = 'text-orange-600';
+      } else {
+        changeDueLabel.innerText = 'KEMBALIAN';
+        changeDueVal.innerText = 'Rp ' + st.change.toLocaleString('id-ID');
+        changeDueVal.className = 'text-emerald-700';
+      }
+
+      document.getElementById('prev-thanks').innerText = st.thanks;
     }
 
     function resetFormNota() {
@@ -756,10 +980,13 @@
       document.getElementById('cust-name').value = '';
       document.getElementById('cust-phone').value = '';
       document.getElementById('nota-status').value = 'LUNAS';
+      document.getElementById('payment-method').value = 'Tunai';
+      document.getElementById('money-paid').value = 0;
       document.getElementById('nota-dp').value = 0;
       document.getElementById('dp-input-box').classList.add('hidden');
       document.getElementById('items-container').innerHTML = '';
       addItemRow('', 1, 0);
+      checkActiveCashier();
     }
 
     function getTransactions() {
@@ -799,7 +1026,9 @@
         if (idx === -1) return;
         list[idx].status = 'LUNAS';
         list[idx].dp = list[idx].total;
+        list[idx].paid = list[idx].total;
         list[idx].sisa = 0;
+        list[idx].change = 0;
         saveTransactions(list);
         alert('✅ Nota ' + noNota + ' diubah menjadi LUNAS!');
       });
@@ -828,7 +1057,7 @@
 
       const tbody = document.getElementById('tracker-tbody');
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-zinc-400">Belum ada transaksi tercatat. Kirim nota ke WhatsApp untuk mencatat otomatis.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-zinc-400">Belum ada transaksi tercatat. Kirim nota ke WhatsApp untuk mencatat otomatis.</td></tr>';
         return;
       }
 
@@ -836,7 +1065,7 @@
         const isLunas = tx.status === 'LUNAS';
         const badge = isLunas
           ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">LUNAS</span>'
-          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-700">${tx.status} • Sisa Rp ${Number(tx.sisa).toLocaleString('id-ID')}</span>`;
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-700">${escapeHtml(tx.status)} • Sisa Rp ${Number(tx.sisa).toLocaleString('id-ID')}</span>`;
 
         const proofHtml = tx.proofImg
           ? `<button type="button" onclick="window.open('${tx.proofImg}','_blank')" class="text-orange-600 font-bold underline">Lihat Bukti</button>`
@@ -848,10 +1077,12 @@
 
         return `
           <tr class="hover:bg-zinc-50">
-            <td class="py-3 px-4 font-mono font-bold text-zinc-900">${tx.noNota}</td>
-            <td class="py-3 px-4 text-zinc-500">${tx.date}</td>
-            <td class="py-3 px-4 font-bold text-zinc-800">${tx.custName}</td>
+            <td class="py-3 px-4 font-mono font-bold text-zinc-900">${escapeHtml(tx.noNota)}</td>
+            <td class="py-3 px-4 text-zinc-500 text-[11px]">${escapeHtml(tx.date)}<br>${escapeHtml(tx.time || '')}</td>
+            <td class="py-3 px-4 font-semibold text-zinc-800">${escapeHtml(tx.cashierName || '-')}</td>
+            <td class="py-3 px-4 font-bold text-zinc-800">${escapeHtml(tx.custName)}</td>
             <td class="py-3 px-4 font-extrabold text-zinc-900">Rp ${Number(tx.total).toLocaleString('id-ID')}</td>
+            <td class="py-3 px-4 text-[11px] text-zinc-600"><strong>${escapeHtml(tx.paymentMethod || 'Tunai')}</strong><br>Rp ${Number(tx.paid || 0).toLocaleString('id-ID')}</td>
             <td class="py-3 px-4">${badge}</td>
             <td class="py-3 px-4">${proofHtml}</td>
             <td class="py-3 px-4 text-right">${actionHtml}</td>
@@ -876,10 +1107,14 @@
           'No': i + 1,
           'No. Nota': tx.noNota,
           'Tanggal': tx.date,
+          'Jam': tx.time || '-',
+          'Nama Pelayan': tx.cashierName || '-',
           'Pelanggan': tx.custName,
           'No. WA': tx.custPhone || '-',
+          'Metode Bayar': tx.paymentMethod || 'Tunai',
           'Total Tagihan (Rp)': tx.total,
-          'DP Masuk (Rp)': tx.dp,
+          'Uang Dibayar (Rp)': tx.paid || 0,
+          'Kembalian (Rp)': tx.change || 0,
           'Sisa Tagihan (Rp)': tx.sisa,
           'Status': tx.status
         }));
@@ -904,37 +1139,43 @@
     }
 
     async function sendNotanihAutomatic() {
+      const activeCashier = localStorage.getItem(CASHIER_KEY);
+      if (!activeCashier) {
+        checkActiveCashier();
+        return alert('⚠️ Silakan login pelayan terlebih dahulu sebelum membuat nota.');
+      }
+
       const biz = getProfile();
       const st = readFormState();
-      const dateStr = new Date().toLocaleDateString('id-ID');
 
-      // Simpan ke riwayat lokal (otomatis mencatat Lunas, DP, maupun Belum Lunas)
+      // Simpan ke riwayat lokal
       const list = getTransactions();
       const idx = list.findIndex(t => t.noNota === st.noNota);
       const record = {
-        noNota: st.noNota, date: dateStr, timestamp: Date.now(),
-        custName: st.custName, custPhone: st.custPhone,
-        total: st.total, dp: st.dp, sisa: st.sisa, status: st.status, items: st.items,
+        noNota: st.noNota, date: st.dateStr, time: st.timeStr, timestamp: Date.now(),
+        cashierName: st.cashierName, custName: st.custName, custPhone: st.custPhone,
+        total: st.total, paid: st.paid, change: st.change, dp: st.dp, sisa: st.sisa,
+        status: st.status, paymentMethod: st.paymentMethod, items: st.items, thanks: st.thanks,
         proofImg: idx !== -1 ? list[idx].proofImg : ''
       };
       if (idx !== -1) list[idx] = record; else list.push(record);
       saveTransactions(list);
 
       const shortCode = encodeCompact({
-        b: biz.name, p: biz.phone, g: biz.ig, k: biz.bank,
-        n: st.noNota, d: dateStr, c: st.custName,
-        t: st.total, u: st.dp, s: st.sisa, st: st.status, i: st.items
+        b: biz.name, p: biz.phone, g: biz.ig, k: biz.bank, th: st.thanks,
+        n: st.noNota, d: st.dateStr, tm: st.timeStr, ca: st.cashierName, c: st.custName,
+        t: st.total, pd: st.paid, ch: st.change, u: st.dp, s: st.sisa, st: st.status, me: st.paymentMethod, i: st.items
       });
       const shareLink = 'https://junizarmaulana.github.io/Notanih/?n=' + shortCode;
 
       const header = `*${biz.name}*\nPengirim Resmi (WA Bisnis): https://wa.me/${biz.phone}\nInstagram: ${biz.ig}\n────────────────────\n`;
       let body = '';
       if (st.status === 'LUNAS') {
-        body = `Halo *${st.custName}*,\nTerima kasih! Pembayaran Anda telah diterima penuh (*LUNAS*).\n\n• *No. Nota:* ${st.noNota}\n• *Total Dibayar:* Rp ${st.total.toLocaleString('id-ID')}\n• *Status:* LUNAS\n\nLihat & cetak Nota Digital resmi Anda:\n${shareLink}`;
+        body = `Halo *${st.custName}*,\nTerima kasih! Pembayaran Anda telah diterima penuh (*LUNAS*).\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n• *Total Dibayar:* Rp ${st.total.toLocaleString('id-ID')} (${st.paymentMethod})\n• *Kembalian:* Rp ${st.change.toLocaleString('id-ID')}\n• *Status:* LUNAS\n\nLihat & cetak Nota Digital resmi Anda:\n${shareLink}\n\n_${st.thanks}_`;
       } else if (st.status === 'DP') {
-        body = `Halo *${st.custName}*,\nPembayaran *Uang Muka (DP)* sudah kami catat. Berikut rincian sisa pelunasan Anda:\n\n• *No. Nota:* ${st.noNota}\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *DP Masuk:* Rp ${st.dp.toLocaleString('id-ID')}\n• *Sisa Pelunasan:* Rp ${st.sisa.toLocaleString('id-ID')}\n• *Status:* DP\n\nBuka tautan berikut untuk melihat rincian & *QRIS Pelunasan*:\n${shareLink}`;
+        body = `Halo *${st.custName}*,\nPembayaran *Uang Muka (DP)* sudah kami catat. Berikut rincian sisa pelunasan Anda:\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *DP Masuk:* Rp ${st.dp.toLocaleString('id-ID')}\n• *Sisa Pelunasan:* Rp ${st.sisa.toLocaleString('id-ID')}\n• *Status:* DP\n\nBuka tautan berikut untuk melihat rincian & *QRIS Pelunasan*:\n${shareLink}\n\n_${st.thanks}_`;
       } else {
-        body = `Halo *${st.custName}*,\nBerikut rincian *Tagihan Pembayaran* Anda (*BELUM LUNAS*):\n\n• *No. Nota:* ${st.noNota}\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *Status:* BELUM LUNAS\n\nSilakan buka tautan berikut untuk melakukan pembayaran via *QRIS / Transfer*:\n${shareLink}`;
+        body = `Halo *${st.custName}*,\nBerikut rincian *Tagihan Pembayaran* Anda (*BELUM LUNAS*):\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *Status:* BELUM LUNAS\n\nSilakan buka tautan berikut untuk melakukan pembayaran via *QRIS / Transfer*:\n${shareLink}\n\n_${st.thanks}_`;
       }
       const fullMessage = header + body;
 
@@ -992,22 +1233,28 @@
           const raw = decodeCompact(code);
           const localBiz = getProfile();
           const data = {
-            bizName: raw.b || localBiz.name,
+            bizName: escapeHtml(raw.b || localBiz.name),
             bizPhone: normalizePhone(raw.p || localBiz.phone || DEFAULT_SENDER_WA),
-            bizIg: raw.g || localBiz.ig,
-            bizBank: raw.k || localBiz.bank,
-            noNota: raw.n || '-',
-            date: raw.d || '-',
-            custName: raw.c || 'Pelanggan',
+            bizIg: escapeHtml(raw.g || localBiz.ig),
+            bizBank: escapeHtml(raw.k || localBiz.bank),
+            thanks: escapeHtml(raw.th || localBiz.thanks || 'Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.'),
+            noNota: escapeHtml(raw.n || '-'),
+            date: escapeHtml(raw.d || '-'),
+            time: escapeHtml(raw.tm || '-'),
+            cashierName: escapeHtml(raw.ca || '-'),
+            custName: escapeHtml(raw.c || 'Pelanggan'),
             total: Number(raw.t || 0),
+            paid: Number(raw.pd || 0),
+            change: Number(raw.ch || 0),
             dp: Number(raw.u || 0),
             sisa: Number(raw.s || 0),
-            status: raw.st || 'BELUM LUNAS',
+            status: escapeHtml(raw.st || 'BELUM LUNAS'),
+            paymentMethod: escapeHtml(raw.me || 'Tunai'),
             items: raw.i || []
           };
           const isLunas = data.status === 'LUNAS';
           const itemsHtml = data.items.length
-            ? data.items.map(it => `<div class="flex justify-between"><span>${it[1]}x ${it[0]}</span><span>Rp ${Number(it[2]).toLocaleString('id-ID')}</span></div>`).join('')
+            ? data.items.map(it => `<div class="flex justify-between"><span>${it[1]}x ${escapeHtml(it[0])}</span><span>Rp ${Number(it[2]).toLocaleString('id-ID')}</span></div>`).join('')
             : `<div class="flex justify-between"><span>1x Layanan / Produk</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>`;
 
           const qrisBox = !isLunas
@@ -1040,7 +1287,8 @@
                   <div class="border-t-2 border-dashed border-zinc-400 my-3"></div>
                   <div class="text-xs space-y-1">
                     <div class="flex justify-between"><span>NO. NOTA</span><strong>${data.noNota}</strong></div>
-                    <div class="flex justify-between"><span>TANGGAL</span><span>${data.date}</span></div>
+                    <div class="flex justify-between"><span>TANGGAL / JAM</span><span>${data.date} ${data.time}</span></div>
+                    <div class="flex justify-between"><span>PELAYAN</span><strong>${data.cashierName}</strong></div>
                     <div class="flex justify-between"><span>PELANGGAN</span><strong>${data.custName}</strong></div>
                     <div class="flex justify-between"><span>STATUS</span><strong>${data.status}</strong></div>
                   </div>
@@ -1049,11 +1297,13 @@
                   <div class="border-t border-dashed border-zinc-400 my-3"></div>
                   <div class="text-xs space-y-1">
                     <div class="flex justify-between font-extrabold text-sm"><span>TOTAL AMOUNT</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>
+                    <div class="flex justify-between text-zinc-700 font-semibold"><span>DIBAYAR (${data.paymentMethod})</span><span>Rp ${data.paid.toLocaleString('id-ID')}</span></div>
                     ${data.dp > 0 ? `<div class="flex justify-between text-orange-600 font-bold"><span>DP PAID</span><span>Rp ${data.dp.toLocaleString('id-ID')}</span></div>` : ''}
-                    <div class="flex justify-between font-bold"><span>${isLunas ? 'BALANCE DUE' : 'SISA BAYAR'}</span><span>Rp ${(isLunas ? 0 : data.sisa).toLocaleString('id-ID')}</span></div>
+                    <div class="flex justify-between font-bold"><span>${isLunas ? 'KEMBALIAN' : 'SISA TAGIHAN'}</span><span>Rp ${(isLunas ? data.change : data.sisa).toLocaleString('id-ID')}</span></div>
                   </div>
                   <div class="border-t-2 border-dashed border-zinc-400 my-4"></div>
                   <div class="text-center font-extrabold tracking-widest text-base">THANK YOU</div>
+                  <p class="text-center text-[10px] text-zinc-600 mt-1 leading-snug">${data.thanks}</p>
                   <div class="barcode-bars my-3 opacity-85"></div>
                   ${qrisBox}
                 </div>
@@ -1079,8 +1329,10 @@
       document.getElementById('biz-phone').value = saved.phone;
       document.getElementById('biz-ig').value = saved.ig;
       document.getElementById('biz-bank').value = saved.bank;
+      document.getElementById('biz-thanks').value = saved.thanks;
       if (saved.qris) document.getElementById('qris-status-text').innerText = '✓ QRIS Tersimpan';
 
+      checkActiveCashier();
       resetFormNota();
       renderTrackerTable();
       checkGatewayStatus();
