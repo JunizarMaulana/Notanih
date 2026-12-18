@@ -191,7 +191,7 @@
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
           <h4 class="font-extrabold text-sm text-zinc-900 mb-1">2. Pengelolaan DP &amp; Sisa Pelunasan</h4>
-          <p>Jika memilih status DP, masukkan nominal uang muka yang sudah dibayar. Sistem otomatis menghitung sisa tagihan dan mencatatnya ke menu Pantauan DP untuk dikelola (CRUD &amp; Tandai Lunas).</p>
+          <p>Jika memilih status DP, masukkan nominal uang muka yang sudah dibayar. Sistem otomatis menghitung sisa tagihan dan mencatatnya ke menu Pantauan DP untuk dikelola (Edit, Tandai Lunas, Hapus).</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
           <h4 class="font-extrabold text-sm text-zinc-900 mb-1">3. Instalasi Aplikasi PWA</h4>
@@ -267,38 +267,32 @@
             <span id="gateway-badge" class="lg:hidden px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-orange-400 border border-zinc-700">WA READY</span>
           </div>
 
-          <!-- Lingkaran Visual Melayang (Presisi untuk HP, Tablet, & Laptop) -->
+          <!-- Lingkaran Visual Melayang -->
           <div class="my-8 lg:my-2 lg:-mr-20 xl:-mr-24 z-10 flex justify-center">
             <div id="hero-circle-stage" class="circle-stage w-64 h-64 sm:w-72 sm:h-72 lg:w-[325px] lg:h-[325px] rounded-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-black border-[5px] border-orange-500/40 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center p-5 relative select-none overflow-visible">
               
-              <!-- Badge Atas -->
               <span class="absolute -top-3 right-3 sm:right-5 px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-lg z-20">
                 AUTO WA + QRIS
               </span>
 
-              <!-- Lembaran Uang Melayang Kiri -->
               <div class="money-bill-left absolute -left-4 sm:-left-6 top-12 w-16 h-9 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 border border-emerald-300/60 shadow-lg flex items-center justify-between px-2 text-white z-20">
                 <span class="text-[9px] font-mono font-extrabold">Rp</span>
                 <span class="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[8px] font-bold">100</span>
               </div>
 
-              <!-- Lembaran Uang Melayang Kanan Bawah -->
               <div class="money-bill-right absolute -right-4 sm:-right-6 bottom-14 w-16 h-9 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 border border-orange-200/70 shadow-lg flex items-center justify-between px-2 text-white z-20">
                 <span class="text-[9px] font-mono font-extrabold">Rp</span>
                 <span class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center text-[8px] font-bold">50</span>
               </div>
 
-              <!-- Koin Melayang -->
               <div class="coin-badge absolute left-4 bottom-7 w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 border-2 border-amber-100 shadow-md flex items-center justify-center text-zinc-950 font-extrabold text-[10px] z-20">
                 Rp
               </div>
 
-              <!-- Slot Mini Printer di Dalam Lingkaran -->
               <div class="w-40 sm:w-44 h-3 rounded-full bg-zinc-700 p-0.5 shadow-inner mb-0 z-10">
                 <div class="w-full h-full rounded-full bg-black"></div>
               </div>
 
-              <!-- Kertas Nota Thermal Bergerigi Hidup -->
               <div class="mini-receipt-anim w-36 sm:w-40 bg-white text-zinc-900 rounded-b-md px-3.5 pt-3 pb-4 shadow-2xl -mt-1 font-mono relative z-10 border-x border-zinc-200">
                 <div class="flex items-center justify-between border-b border-dashed border-zinc-300 pb-1.5">
                   <span class="text-[9px] font-extrabold tracking-wider">NOTANIH</span>
@@ -331,19 +325,18 @@
         <!-- Top Navigation -->
         <header class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-100 pb-4">
           <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-bold">
-            <button type="button" onclick="scrollToSection('workspace-section')" class="text-orange-500 relative pb-1 after:content-[''] after:block after:w-1.5 after:h-1.5 after:rounded-full after:bg-orange-500 after:mx-auto after:mt-0.5">Buat Nota</button>
+            <button type="button" onclick="scrollToSection('workspace-section')" class="text-orange-500 font-bold transition">Buat Nota</button>
             <button type="button" onclick="scrollToSection('profile-section')" class="text-zinc-600 hover:text-orange-500 transition">Profil &amp; Logo</button>
             <button type="button" onclick="scrollToSection('tracker-section')" class="text-zinc-600 hover:text-orange-500 transition">Pantauan DP</button>
             <button type="button" onclick="toggleGuideModal(true)" class="text-zinc-600 hover:text-orange-500 transition">Panduan</button>
           </nav>
 
-          <div class="flex items-center gap-3">
-            <!-- Tombol Install PWA -->
+          <!-- Ujung Kanan Atas: Tombol Install, Badge Pelayan & JM -->
+          <div class="flex items-center gap-2.5">
             <button id="btn-install-pwa" type="button" onclick="installPWA()" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-white shadow-sm hover:bg-orange-600 transition animate-pulse">
               Install Aplikasi
             </button>
 
-            <!-- Badge Pelayan Aktif -->
             <div id="active-cashier-pill" class="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200">
               <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
               <span id="nav-cashier-label">Pelayan: -</span>
@@ -470,14 +463,15 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-between mt-3 text-xs font-extrabold text-zinc-500">
+          <div class="flex flex-wrap items-center justify-between mt-3 text-xs font-extrabold text-zinc-600 gap-2">
             <div class="flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-              <span class="text-[11px] text-zinc-400">Geser untuk melihat paket lainnya</span>
+              <span class="text-[11px] text-zinc-500">Geser untuk melihat paket lainnya</span>
             </div>
-            <div class="flex items-center gap-3">
-              <a href="https://www.instagram.com/junizar_ml/" target="_blank" class="hover:text-orange-500 transition">IG: @junizar_ml</a>
-              <span class="font-mono text-zinc-400">WA: 089671996032</span>
+            <div class="flex items-center gap-3 bg-zinc-100 px-3 py-1 rounded-lg border border-zinc-200">
+              <span class="text-zinc-800">IG: <strong class="text-orange-600">@junizar_ml</strong></span>
+              <span class="text-zinc-300">|</span>
+              <span class="text-zinc-800">WA: <strong class="text-zinc-900 font-mono">089671996032</strong></span>
             </div>
           </div>
         </div>
@@ -1474,13 +1468,14 @@
       saveTransactions(list);
 
       const shortCode = encodeCompact({
-        b: biz.name, p: biz.phone, a: biz.address, k: biz.bank, th: st.thanks,
+        b: biz.name, p: biz.phone, a: biz.address, g: biz.ig, k: biz.bank, th: st.thanks,
         n: st.noNota, d: st.dateStr, tm: st.timeStr, ca: st.cashierName, c: st.custName,
         t: st.total, pd: st.paid, ch: st.change, u: st.dp, s: st.sisa, st: st.status, me: st.paymentMethod, i: st.items
       });
       const shareLink = 'https://junizarmaulana.github.io/Notanih/?n=' + shortCode;
 
-      const header = `*${biz.name}*\nAlamat: ${biz.address}\nWhatsApp: https://wa.me/${biz.phone}\nInstagram Dev: https://www.instagram.com/junizar_ml/\n────────────────────\n`;
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=` + encodeURIComponent(biz.address);
+      const header = `*${biz.name}*\nAlamat: ${biz.address} (${mapsUrl})\nWhatsApp: ${biz.phone}\nInstagram: ${biz.ig}\n────────────────────\n`;
       const itemsText = st.items.map(it => `• ${it[1]}x ${it[0]} : Rp ${Number(it[2]).toLocaleString('id-ID')}`).join('\n');
       let body = '';
       if (st.status === 'LUNAS') {
@@ -1527,7 +1522,8 @@
           const data = {
             bizName: escapeHtml(raw.b || localBiz.name),
             bizPhone: normalizePhone(raw.p || localBiz.phone || DEFAULT_SENDER_WA),
-            bizAddress: escapeHtml(raw.a || localBiz.address),
+            bizAddress: escapeHtml(raw.a || localBiz.address || 'Jl. Jenderal Sudirman No. 45, Balikpapan'),
+            bizIg: escapeHtml(raw.g || localBiz.ig || '@junizarmaulana'),
             bizBank: escapeHtml(raw.k || localBiz.bank),
             thanks: escapeHtml(raw.th || localBiz.thanks || 'Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.'),
             noNota: escapeHtml(raw.n || '-'),
@@ -1563,12 +1559,19 @@
             ? `Halo ${data.bizName}, terima kasih nota LUNAS ${data.noNota}`
             : `Halo ${data.bizName}, berikut bukti pelunasan DP Nota ${data.noNota} (Sisa: Rp ${data.sisa.toLocaleString('id-ID')})`;
 
+          const renderLogoHtml = localBiz.logo
+            ? `<img src="${localBiz.logo}" alt="Logo" class="w-12 h-12 object-contain rounded-xl border border-zinc-300 bg-white p-0.5 shadow-sm mx-auto mb-2">`
+            : `<div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-900 text-orange-500 mb-2">
+                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/></svg>
+               </div>`;
+
           document.body.innerHTML = `
             <div class="min-h-screen bg-zinc-200 py-10 px-4 flex flex-col items-center justify-center">
               <div class="max-w-sm w-full">
                 <div class="printer-slot"><div class="printer-slot-inner"></div></div>
                 <div class="thermal-paper mx-2.5 px-6 pt-6 pb-8 text-zinc-900">
                   <div class="text-center">
+                    ${renderLogoHtml}
                     <div class="text-xl font-extrabold tracking-widest uppercase">RECEIPT</div>
                     <div class="text-xs font-bold mt-0.5">${data.bizName}</div>
                     <div class="text-[10px] text-zinc-500">WA: +${data.bizPhone}</div>
@@ -1603,7 +1606,7 @@
                   </a>
                   <button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 text-white font-bold text-sm">Cetak / Simpan PDF</button>
                 </div>
-                <div class="mt-4 text-center text-xs text-zinc-600">Designed by <strong>Junizar Maulana</strong> • <a href="https://www.instagram.com/junizar_ml/" target="_blank" class="underline text-orange-600">@junizar_ml</a></div>
+                <div class="mt-4 text-center text-xs text-zinc-600">Designed by <strong>Junizar Maulana</strong> • <span class="text-orange-600 font-bold">${data.bizIg}</span></div>
               </div>
             </div>`;
           return;
