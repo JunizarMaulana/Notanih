@@ -726,21 +726,33 @@
       return (h1 >>> 0).toString(36);
     }
 
+    function canonicalStringify(v) {
+      if (v === null || typeof v !== 'object') return JSON.stringify(v);
+      if (Array.isArray(v)) return '[' + v.map(canonicalStringify).join(',') + ']';
+      return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonicalStringify(v[k])).join(',') + '}';
+    }
     function encodeCompact(obj) {
       const copy = Object.assign({}, obj);
-      copy.sig = computeSignature(JSON.stringify(copy));
-      return btoa(unescape(encodeURIComponent(JSON.stringify(copy)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      copy.sig = computeSignature(canonicalStringify(copy));
+      const bytes = new TextEncoder().encode(JSON.stringify(copy));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
-
     function decodeCompact(str) {
-      str = str.replace(/-/g, '+').replace(/_/g, '/');
-      while (str.length % 4) str += '=';
-      const obj = JSON.parse(decodeURIComponent(escape(atob(str))));
+      let b64 = String(str || '').trim().replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const obj = JSON.parse(new TextDecoder().decode(bytes));
       if (obj.sig) {
         const provided = obj.sig;
         const clean = Object.assign({}, obj);
         delete clean.sig;
-        if (computeSignature(JSON.stringify(clean)) !== provided) throw new Error('TAMPERED');
+        const validCanon = computeSignature(canonicalStringify(clean)) === provided;
+        const validRaw = computeSignature(JSON.stringify(clean)) === provided;
+        if (!validCanon && !validRaw) throw new Error('TAMPERED');
       }
       return obj;
     }
@@ -1318,7 +1330,10 @@
             </div>`;
           return;
         } catch(e) {
-          document.body.innerHTML = '<div class="min-h-screen flex items-center justify-center bg-zinc-100 p-6"><div class="max-w-md bg-white p-6 rounded-2xl shadow text-center border border-rose-200"><h2 class="text-lg font-bold text-rose-600">⚠️ Nota Tidak Valid / Telah Dimodifikasi</h2><p class="text-xs text-zinc-600 mt-2">Tanda tangan digital pada tautan ini tidak cocok.</p></div></div>';
+          const isTampered = e && e.message === 'TAMPERED';
+          const errTitle = isTampered ? 'Nota Tidak Valid / Telah Dimodifikasi' : 'Tautan Nota Tidak Dapat Dibaca';
+          const errDesc = isTampered ? 'Tanda tangan digital pada tautan ini tidak cocok.' : 'Kemungkinan tautan lama atau terpotong saat disalin dari WhatsApp.';
+          document.body.innerHTML = '<div class="min-h-screen flex items-center justify-center bg-zinc-100 p-6"><div class="max-w-md bg-white p-6 rounded-2xl shadow text-center border border-rose-200"><h2 class="text-lg font-bold text-rose-600">' + errTitle + '</h2><p class="text-xs text-zinc-600 mt-2">' + errDesc + '</p><a href="./" class="inline-block mt-4 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold">Kembali ke Notanih</a></div></div>';
           return;
         }
       }
