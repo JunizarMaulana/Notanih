@@ -1,4 +1,4 @@
-const CACHE_NAME = 'notanih-pwa-v4';
+const CACHE_NAME = 'notanih-pwa-v5';
 const ASSETS = [
   './',
   './index.html',

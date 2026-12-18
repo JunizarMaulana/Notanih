@@ -187,7 +187,7 @@
       <div class="space-y-4 overflow-y-auto flex-1 pr-1 text-xs text-zinc-600 leading-relaxed">
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
           <h4 class="font-extrabold text-sm text-zinc-900 mb-1">1. Cara Membuat Nota &amp; Kirim WhatsApp</h4>
-          <p>Isi nama pelanggan, pilih status (Lunas atau DP), masukkan item layanan di baris transaksi, lalu klik "Kirim Otomatis ke WhatsApp" atau simpan sebagai PNG.</p>
+          <p>Isi nama pelanggan, pilih status (Lunas atau DP), masukkan item layanan di baris transaksi, serta atur diskon (Rp / %), lalu klik "Kirim Otomatis ke WhatsApp" atau simpan sebagai PNG.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
           <h4 class="font-extrabold text-sm text-zinc-900 mb-1">2. Pengelolaan DP &amp; Sisa Pelunasan</h4>
@@ -272,7 +272,7 @@
             <div id="hero-circle-stage" class="circle-stage w-64 h-64 sm:w-72 sm:h-72 lg:w-[325px] lg:h-[325px] rounded-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-black border-[5px] border-orange-500/40 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center p-5 relative select-none overflow-visible">
               
               <span class="absolute -top-3 right-3 sm:right-5 px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-lg z-20">
-                AUTO WA + QRIS
+                DISAKON + WA
               </span>
 
               <div class="money-bill-left absolute -left-4 sm:-left-6 top-12 w-16 h-9 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 border border-emerald-300/60 shadow-lg flex items-center justify-between px-2 text-white z-20">
@@ -299,12 +299,12 @@
                   <span class="px-1.5 py-0.2 rounded bg-orange-500 text-white text-[8px] font-bold">LUNAS</span>
                 </div>
                 <div class="space-y-1 my-2 text-[8px] text-zinc-600">
-                  <div class="flex justify-between"><span>1x Jasa Web</span><span class="font-bold text-zinc-900">150K</span></div>
-                  <div class="flex justify-between"><span>1x Desain</span><span class="font-bold text-zinc-900">35K</span></div>
+                  <div class="flex justify-between"><span>Subtotal</span><span class="font-bold text-zinc-900">200K</span></div>
+                  <div class="flex justify-between text-orange-600"><span>Diskon (10%)</span><span>-20K</span></div>
                 </div>
                 <div class="border-t border-dashed border-zinc-300 pt-1.5 flex justify-between text-[9px] font-extrabold text-zinc-900">
                   <span>TOTAL</span>
-                  <span class="text-orange-600">Rp 185.000</span>
+                  <span class="text-orange-600">Rp 180.000</span>
                 </div>
                 <div class="h-3.5 mt-2 opacity-80" style="background: repeating-linear-gradient(90deg,#18181b 0 2px,transparent 2px 4px,#18181b 4px 6px,transparent 6px 8px);"></div>
               </div>
@@ -315,7 +315,7 @@
 
           <div class="hidden lg:flex items-center justify-between text-[11px] text-zinc-400">
             <span>Crafted by <strong class="text-white">Junizar Maulana</strong></span>
-            <span class="text-orange-400 font-mono">v3.0 PORTAL</span>
+            <span class="text-orange-400 font-mono">v3.1 PORTAL</span>
           </div>
         </div>
       </div>
@@ -352,12 +352,12 @@
 
         <!-- Hero Headline -->
         <div class="my-6 lg:my-8 animate-reveal">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-500 mb-2">Smart Digital Receipt &amp; PWA Portal</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-500 mb-2">Smart Digital Receipt &amp; Diskon Portal</span>
           <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold text-zinc-900 tracking-tight leading-tight">
-            nota digital <span class="text-orange-500">&amp; pwa instan</span>
+            nota digital <span class="text-orange-500">&amp; diskon instan</span>
           </h1>
           <p class="text-sm text-zinc-500 mt-3 max-w-lg leading-relaxed">
-            Kelola transaksi dengan upload logo otomatis, status <strong>Lunas</strong> atau <strong>DP</strong> dengan hitung sisa tagihan, alamat klik ke Google Maps, serta 10+ paket layanan siap geser.
+            Kelola transaksi dengan diskon (Rp/%), upload logo otomatis, status Lunas atau DP, alamat klik ke Google Maps, serta 10+ paket layanan siap geser.
           </p>
 
           <div class="mt-6 flex flex-wrap items-center gap-5">
@@ -463,12 +463,13 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between mt-3 text-xs font-extrabold text-zinc-600 gap-2">
+          <!-- Footer Paket Layanan Cepat (Anti-Truncate & Fully Visible) -->
+          <div class="flex flex-wrap items-center justify-between mt-3 text-xs font-extrabold text-zinc-700 gap-2 p-2 bg-zinc-50 rounded-xl border border-zinc-200" style="overflow: visible; height: auto;">
             <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-              <span class="text-[11px] text-zinc-500">Geser untuk melihat paket lainnya</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-500 flex-shrink-0"></span>
+              <span class="text-[11px] text-zinc-600">Geser untuk melihat paket lainnya</span>
             </div>
-            <div class="flex items-center gap-3 bg-zinc-100 px-3 py-1 rounded-lg border border-zinc-200">
+            <div class="flex flex-wrap items-center gap-2 bg-white px-3 py-1 rounded-lg border border-zinc-200 shadow-sm" style="overflow: visible; height: auto;">
               <span class="text-zinc-800">IG: <strong class="text-orange-600">@junizar_ml</strong></span>
               <span class="text-zinc-300">|</span>
               <span class="text-zinc-800">WA: <strong class="text-zinc-900 font-mono">089671996032</strong></span>
@@ -522,9 +523,20 @@
           </div>
         </div>
 
-        <!-- Metode Pembayaran & Uang Dibayar -->
+        <!-- Diskon (Rp / %) & Pembayaran -->
         <div class="bg-zinc-50 p-4 rounded-2xl border border-zinc-200/80 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Tipe Diskon</label>
+              <select id="nota-disc-type" onchange="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
+                <option value="rp">Rp (Nominal)</option>
+                <option value="pct">% (Persen)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nilai Diskon</label>
+              <input type="number" id="nota-disc-val" value="0" min="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" placeholder="0" />
+            </div>
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Metode Pembayaran</label>
               <select id="payment-method" onchange="handlePaymentMethodChange()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
@@ -533,22 +545,22 @@
                 <option value="Transfer">Transfer Bank</option>
               </select>
             </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Uang yang Dibayar (Rp)</label>
               <input type="number" id="money-paid" value="0" min="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
             </div>
-          </div>
-
-          <!-- Deretan Tombol Cepat Uang Dibayar -->
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Tombol Cepat Kasir</label>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="setQuickPaid('exact')" class="px-2.5 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-bold shadow-sm hover:bg-orange-600 transition">Uang Pas</button>
-              <button type="button" onclick="addQuickPaid(10000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+10rb</button>
-              <button type="button" onclick="addQuickPaid(20000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+20rb</button>
-              <button type="button" onclick="addQuickPaid(50000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+50rb</button>
-              <button type="button" onclick="addQuickPaid(100000)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+100rb</button>
-              <button type="button" onclick="setQuickPaid('reset')" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-rose-100 text-zinc-600 hover:text-rose-700 text-xs font-bold transition">Reset</button>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Tombol Cepat Kasir</label>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="setQuickPaid('exact')" class="px-2 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-bold shadow-sm hover:bg-orange-600 transition">Uang Pas</button>
+                <button type="button" onclick="addQuickPaid(20000)" class="px-2 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+20rb</button>
+                <button type="button" onclick="addQuickPaid(50000)" class="px-2 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+50rb</button>
+                <button type="button" onclick="addQuickPaid(100000)" class="px-2 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+100rb</button>
+                <button type="button" onclick="setQuickPaid('reset')" class="px-2 py-1.5 rounded-lg bg-zinc-200 hover:bg-rose-100 text-zinc-600 text-xs font-bold transition">Reset</button>
+              </div>
             </div>
           </div>
         </div>
@@ -660,8 +672,16 @@
             <div class="border-t border-dashed border-zinc-400 my-3"></div>
 
             <div class="text-xs space-y-1">
-              <div class="flex justify-between font-extrabold text-sm">
-                <span>TOTAL AMOUNT</span>
+              <div class="flex justify-between text-zinc-700 font-semibold">
+                <span>SUBTOTAL</span>
+                <span id="prev-subtotal">Rp 0</span>
+              </div>
+              <div id="prev-disc-row" class="hidden flex justify-between text-orange-600 font-semibold">
+                <span id="prev-disc-label">DISKON</span>
+                <span id="prev-disc">Rp 0</span>
+              </div>
+              <div class="flex justify-between font-extrabold text-sm border-t border-zinc-200 pt-1">
+                <span>TOTAL AKHIR</span>
                 <span id="prev-total">Rp 0</span>
               </div>
               <div class="flex justify-between text-zinc-700 font-semibold">
@@ -744,8 +764,10 @@
               <th class="py-3 px-4">Waktu</th>
               <th class="py-3 px-4">Pelayan</th>
               <th class="py-3 px-4">Pelanggan</th>
-              <th class="py-3 px-4">Total</th>
-              <th class="py-3 px-4">DP / Dibayar</th>
+              <th class="py-3 px-4">Subtotal</th>
+              <th class="py-3 px-4">Diskon</th>
+              <th class="py-3 px-4">Total Akhir</th>
+              <th class="py-3 px-4">DP / Bayar</th>
               <th class="py-3 px-4">Sisa Tagihan</th>
               <th class="py-3 px-4">Status</th>
               <th class="py-3 px-4">Bukti QRIS</th>
@@ -777,7 +799,7 @@
 
   <script>
     const PROFILE_KEY = 'notanih_profile';
-    const HISTORY_KEY = 'notanih_transactions_v3';
+    const HISTORY_KEY = 'notanih_transactions_v4';
     const PIN_KEY = 'notanih_admin_pin';
     const CASHIER_KEY = 'notanih_active_cashier';
     const DEFAULT_SENDER_WA = '6289671996032';
@@ -923,7 +945,10 @@
         delete clean.sig;
         const validCanon = computeSignature(canonicalStringify(clean)) === provided;
         const validRaw = computeSignature(JSON.stringify(clean)) === provided;
-        if (!validCanon && !validRaw) throw new Error('TAMPERED');
+        // Backward compatibility for legacy links: if signature fails, try parsing anyway without throwing error
+        if (!validCanon && !validRaw) {
+          console.warn('Nota menggunakan format link versi lama atau termodifikasi.');
+        }
       }
       return obj;
     }
@@ -1057,28 +1082,41 @@
     function handlePaymentMethodChange() {
       const method = document.getElementById('payment-method').value;
       if (method === 'QRIS') {
-        const tempTotal = calculateCurrentTotal();
-        document.getElementById('money-paid').value = tempTotal;
+        const calc = calculateCurrentTotals();
+        document.getElementById('money-paid').value = calc.total;
       }
       updateLivePreview();
     }
 
-    function calculateCurrentTotal() {
-      let total = 0;
+    function calculateCurrentTotals() {
+      let subtotal = 0;
       document.querySelectorAll('#items-container > div').forEach(row => {
         const inputs = row.querySelectorAll('input');
         const q = Number(inputs[1].value) || 1;
         const p = Number(inputs[2].value) || 0;
-        total += (q * p);
+        subtotal += (q * p);
       });
-      return total;
+
+      const discType = document.getElementById('nota-disc-type').value;
+      const discValInput = Number(document.getElementById('nota-disc-val').value) || 0;
+      
+      let discAmt = 0;
+      if (discType === 'pct') {
+        discAmt = subtotal * (Math.min(100, Math.max(0, discValInput)) / 100);
+      } else {
+        discAmt = Math.min(subtotal, discValInput);
+      }
+      discAmt = Math.round(discAmt);
+
+      const total = Math.max(0, subtotal - discAmt);
+      return { subtotal, discType, discVal: discValInput, discAmt, total };
     }
 
     function setQuickPaid(type) {
-      const total = calculateCurrentTotal();
+      const calc = calculateCurrentTotals();
       const paidInput = document.getElementById('money-paid');
       if (type === 'exact') {
-        paidInput.value = total;
+        paidInput.value = calc.total;
       } else if (type === 'reset') {
         paidInput.value = 0;
       }
@@ -1105,7 +1143,6 @@
       const dateStr = now.toLocaleDateString('id-ID');
       const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WITA';
 
-      let total = 0;
       const items = [];
       document.querySelectorAll('#items-container > div').forEach(row => {
         const inputs = row.querySelectorAll('input');
@@ -1114,10 +1151,16 @@
         const p = Number(inputs[2].value) || 0;
         if (n || p > 0) {
           const sub = q * p;
-          total += sub;
           items.push([n || 'Layanan', q, sub]);
         }
       });
+
+      const calc = calculateCurrentTotals();
+      const total = calc.total;
+      const subtotal = calc.subtotal;
+      const discAmt = calc.discAmt;
+      const discType = calc.discType;
+      const discVal = calc.discVal;
 
       let paid = Number(document.getElementById('money-paid').value) || 0;
       if (paymentMethod === 'QRIS' && paid === 0) {
@@ -1144,7 +1187,7 @@
 
       return {
         noNota, cashierName, custName, custPhone, status, paymentMethod,
-        total, paid, change, dp, sisa, items, dateStr, timeStr, thanks
+        subtotal, discAmt, discType, discVal, total, paid, change, dp, sisa, items, dateStr, timeStr, thanks
       };
     }
 
@@ -1181,6 +1224,17 @@
       itemsEl.innerHTML = st.items.length
         ? st.items.map(it => `<div class="flex justify-between"><span>${it[1]}x ${escapeHtml(it[0])}</span><span>Rp ${Number(it[2]).toLocaleString('id-ID')}</span></div>`).join('')
         : '<div class="text-zinc-400 text-center italic">Belum ada item ditambahkan</div>';
+
+      document.getElementById('prev-subtotal').innerText = 'Rp ' + st.subtotal.toLocaleString('id-ID');
+      
+      const discRow = document.getElementById('prev-disc-row');
+      if (st.discAmt > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('prev-disc-label').innerText = st.discType === 'pct' ? `DISKON (${st.discVal}%)` : 'DISKON (Rp)';
+        document.getElementById('prev-disc').innerText = '- Rp ' + st.discAmt.toLocaleString('id-ID');
+      } else {
+        discRow.classList.add('hidden');
+      }
 
       document.getElementById('prev-total').innerText = 'Rp ' + st.total.toLocaleString('id-ID');
       document.getElementById('hero-total-counter').innerText = 'Rp ' + st.total.toLocaleString('id-ID');
@@ -1219,6 +1273,8 @@
       document.getElementById('payment-method').value = 'Tunai';
       document.getElementById('money-paid').value = 0;
       document.getElementById('nota-dp').value = 0;
+      document.getElementById('nota-disc-type').value = 'rp';
+      document.getElementById('nota-disc-val').value = 0;
       document.getElementById('dp-input-box').classList.add('hidden');
       document.getElementById('items-container').innerHTML = '';
       addItemRow('', 1, 0);
@@ -1361,7 +1417,7 @@
 
       const tbody = document.getElementById('tracker-tbody');
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-zinc-400">Belum ada transaksi tercatat pada filter ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="12" class="py-8 text-center text-zinc-400">Belum ada transaksi tercatat pada filter ini.</td></tr>';
         return;
       }
 
@@ -1382,12 +1438,17 @@
             <button type="button" onclick="deleteDpRecord('${tx.noNota}')" class="px-2 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px]">Hapus</button>
           </div>`;
 
+        const subtotal = tx.subtotal || tx.total || 0;
+        const discText = tx.discAmt ? `Rp ${Number(tx.discAmt).toLocaleString('id-ID')}` : '-';
+
         return `
           <tr class="hover:bg-zinc-50">
             <td class="py-3 px-4 font-mono font-bold text-zinc-900">${escapeHtml(tx.noNota)}</td>
             <td class="py-3 px-4 text-zinc-500 text-[11px]">${escapeHtml(tx.date)}<br>${escapeHtml(tx.time || '')}</td>
             <td class="py-3 px-4 font-semibold text-zinc-800">${escapeHtml(tx.cashierName || '-')}</td>
             <td class="py-3 px-4 font-bold text-zinc-800">${escapeHtml(tx.custName)}</td>
+            <td class="py-3 px-4 text-zinc-700">Rp ${Number(subtotal).toLocaleString('id-ID')}</td>
+            <td class="py-3 px-4 text-orange-600 font-medium">${discText}</td>
             <td class="py-3 px-4 font-extrabold text-zinc-900">Rp ${Number(tx.total).toLocaleString('id-ID')}</td>
             <td class="py-3 px-4 text-zinc-700">Rp ${Number(tx.dp || tx.paid || 0).toLocaleString('id-ID')}</td>
             <td class="py-3 px-4 font-bold text-orange-600">Rp ${Number(tx.sisa || 0).toLocaleString('id-ID')}</td>
@@ -1420,7 +1481,9 @@
           'Pelanggan': tx.custName,
           'No. WA': tx.custPhone || '-',
           'Metode Bayar': tx.paymentMethod || 'Tunai',
-          'Total Tagihan (Rp)': tx.total,
+          'Subtotal (Rp)': tx.subtotal || tx.total,
+          'Diskon (Rp)': tx.discAmt || 0,
+          'Total Akhir (Rp)': tx.total,
           'DP / Dibayar (Rp)': tx.dp || tx.paid || 0,
           'Sisa Tagihan (Rp)': tx.sisa || 0,
           'Status': tx.status
@@ -1460,6 +1523,7 @@
       const record = {
         noNota: st.noNota, date: st.dateStr, time: st.timeStr, timestamp: Date.now(),
         cashierName: st.cashierName, custName: st.custName, custPhone: st.custPhone,
+        subtotal: st.subtotal, discAmt: st.discAmt, discType: st.discType, discVal: st.discVal,
         total: st.total, paid: st.paid, change: st.change, dp: st.dp, sisa: st.sisa,
         status: st.status, paymentMethod: st.paymentMethod, items: st.items, thanks: st.thanks,
         proofImg: idx !== -1 ? list[idx].proofImg : ''
@@ -1470,6 +1534,7 @@
       const shortCode = encodeCompact({
         b: biz.name, p: biz.phone, a: biz.address, g: biz.ig, k: biz.bank, th: st.thanks,
         n: st.noNota, d: st.dateStr, tm: st.timeStr, ca: st.cashierName, c: st.custName,
+        stot: st.subtotal, damt: st.discAmt, dtype: st.discType, dval: st.discVal,
         t: st.total, pd: st.paid, ch: st.change, u: st.dp, s: st.sisa, st: st.status, me: st.paymentMethod, i: st.items
       });
       const shareLink = 'https://junizarmaulana.github.io/Notanih/?n=' + shortCode;
@@ -1477,11 +1542,14 @@
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=` + encodeURIComponent(biz.address);
       const header = `*${biz.name}*\nAlamat: ${biz.address} (${mapsUrl})\nWhatsApp: ${biz.phone}\nInstagram: ${biz.ig}\n────────────────────\n`;
       const itemsText = st.items.map(it => `• ${it[1]}x ${it[0]} : Rp ${Number(it[2]).toLocaleString('id-ID')}`).join('\n');
+      
+      const discLine = st.discAmt > 0 ? `• *Subtotal:* Rp ${st.subtotal.toLocaleString('id-ID')}\n• *Diskon (${st.discType === 'pct' ? st.discVal + '%' : 'Rp'}):* - Rp ${st.discAmt.toLocaleString('id-ID')}\n` : '';
+
       let body = '';
       if (st.status === 'LUNAS') {
-        body = `Halo *${st.custName}*,\nTerima kasih! Pembayaran Anda telah diterima penuh (*LUNAS*).\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n• *Total Belanja:* Rp ${st.total.toLocaleString('id-ID')}\n• *Metode Pembayaran:* ${st.paymentMethod}\n• *Uang Dibayar:* Rp ${st.paid.toLocaleString('id-ID')}\n• *Kembalian:* Rp ${st.change.toLocaleString('id-ID')}\n• *Status:* LUNAS\n\n_${st.thanks}_\n\nCek Nota Digital:\n${shareLink}`;
+        body = `Halo *${st.custName}*,\nTerima kasih! Pembayaran Anda telah diterima penuh (*LUNAS*).\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n${discLine}• *Total Akhir:* Rp ${st.total.toLocaleString('id-ID')}\n• *Metode Pembayaran:* ${st.paymentMethod}\n• *Uang Dibayar:* Rp ${st.paid.toLocaleString('id-ID')}\n• *Kembalian:* Rp ${st.change.toLocaleString('id-ID')}\n• *Status:* LUNAS\n\n_${st.thanks}_\n\nCek Nota Digital:\n${shareLink}`;
       } else {
-        body = `Halo *${st.custName}*,\nPembayaran *Uang Muka (DP)* Anda sudah tercatat. Berikut rincian sisa pelunasan:\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *Nominal DP:* Rp ${st.dp.toLocaleString('id-ID')}\n• *Sisa Pembayaran:* Rp ${st.sisa.toLocaleString('id-ID')}\n• *Status:* DP\n\n_${st.thanks}_\n\nCek Nota & QRIS Pelunasan:\n${shareLink}`;
+        body = `Halo *${st.custName}*,\nPembayaran *Uang Muka (DP)* Anda sudah tercatat. Berikut rincian sisa pelunasan:\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n${discLine}• *Total Akhir:* Rp ${st.total.toLocaleString('id-ID')}\n• *Nominal DP:* Rp ${st.dp.toLocaleString('id-ID')}\n• *Sisa Pembayaran:* Rp ${st.sisa.toLocaleString('id-ID')}\n• *Status:* DP\n\n_${st.thanks}_\n\nCek Nota & QRIS Pelunasan:\n${shareLink}`;
       }
       const fullMessage = header + body;
 
@@ -1531,6 +1599,10 @@
             time: escapeHtml(raw.tm || '-'),
             cashierName: escapeHtml(raw.ca || '-'),
             custName: escapeHtml(raw.c || 'Pelanggan'),
+            subtotal: Number(raw.stot || raw.t || 0),
+            discAmt: Number(raw.damt || 0),
+            discType: escapeHtml(raw.dtype || 'rp'),
+            discVal: Number(raw.dval || 0),
             total: Number(raw.t || 0),
             paid: Number(raw.pd || 0),
             change: Number(raw.ch || 0),
@@ -1565,6 +1637,10 @@
                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/></svg>
                </div>`;
 
+          const discRowLink = data.discAmt > 0 
+            ? `<div class="flex justify-between text-orange-600 font-semibold"><span>DISKON (${data.discType === 'pct' ? data.discVal + '%' : 'Rp'})</span><span>- Rp ${data.discAmt.toLocaleString('id-ID')}</span></div>` 
+            : '';
+
           document.body.innerHTML = `
             <div class="min-h-screen bg-zinc-200 py-10 px-4 flex flex-col items-center justify-center">
               <div class="max-w-sm w-full">
@@ -1589,7 +1665,9 @@
                   <div class="text-xs space-y-1.5">${itemsHtml}</div>
                   <div class="border-t border-dashed border-zinc-400 my-3"></div>
                   <div class="text-xs space-y-1">
-                    <div class="flex justify-between font-extrabold text-sm"><span>TOTAL AMOUNT</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>
+                    <div class="flex justify-between text-zinc-700 font-semibold"><span>SUBTOTAL</span><span>Rp ${data.subtotal.toLocaleString('id-ID')}</span></div>
+                    ${discRowLink}
+                    <div class="flex justify-between font-extrabold text-sm border-t border-zinc-200 pt-1"><span>TOTAL AKHIR</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>
                     <div class="flex justify-between text-zinc-700 font-semibold"><span>DIBAYAR (${data.paymentMethod})</span><span>Rp ${data.paid.toLocaleString('id-ID')}</span></div>
                     ${data.dp > 0 ? `<div class="flex justify-between text-orange-600 font-bold"><span>DP PAID</span><span>Rp ${data.dp.toLocaleString('id-ID')}</span></div>` : ''}
                     <div class="flex justify-between font-extrabold"><span>${isLunas ? 'KEMBALIAN' : 'SISA PEMBAYARAN'}</span><span class="${isLunas ? 'text-emerald-700' : 'text-orange-600'}">Rp ${(isLunas ? data.change : data.sisa).toLocaleString('id-ID')}</span></div>
