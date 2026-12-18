@@ -1557,7 +1557,8 @@
         b: biz.name, p: biz.phone, a: biz.address, g: biz.ig, k: biz.bank, th: st.thanks,
         n: st.noNota, d: st.dateStr, tm: st.timeStr, ca: st.cashierName, c: st.custName,
         stot: st.subtotal, damt: st.discAmt, dtype: st.discType, dval: st.discVal,
-        t: st.total, pd: st.paid, ch: st.change, u: st.dp, s: st.sisa, st: st.status, me: st.paymentMethod, i: st.items
+        t: st.total, pd: st.paid, ch: st.change, u: st.dp, s: st.sisa, st: st.status, me: st.paymentMethod, i: st.items,
+        qris: biz.qris || '', logo: biz.logo || ''
       });
       const shareLink = 'https://junizarmaulana.github.io/Notanih/?n=' + shortCode;
 
@@ -1614,7 +1615,7 @@
             bizPhone: normalizePhone(raw.p || localBiz.phone || DEFAULT_SENDER_WA),
             bizAddress: escapeHtml(raw.a || localBiz.address || 'Jl. Jenderal Sudirman No. 45, Balikpapan'),
             bizIg: escapeHtml(raw.g || localBiz.ig || '@junizar_ml'),
-            bizBank: escapeHtml(raw.k || localBiz.bank),
+            bizBank: escapeHtml(raw.k || localBiz.bank || 'BCA 0987654321 a.n. Junizar Maulana'),
             thanks: escapeHtml(raw.th || localBiz.thanks || 'Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.'),
             noNota: escapeHtml(raw.n || '-'),
             date: escapeHtml(raw.d || '-'),
@@ -1632,18 +1633,21 @@
             sisa: Number(raw.s || 0),
             status: escapeHtml(raw.st || 'LUNAS'),
             paymentMethod: escapeHtml(raw.me || 'Tunai'),
-            items: raw.i || []
+            items: raw.i || [],
+            qris: raw.qris || localBiz.qris || '',
+            logo: raw.logo || localBiz.logo || ''
           };
           const isLunas = data.status === 'LUNAS';
           const itemsHtml = data.items.length
             ? data.items.map(it => `<div class="flex justify-between"><span>${it[1]}x ${escapeHtml(it[0])}</span><span>Rp ${Number(it[2]).toLocaleString('id-ID')}</span></div>`).join('')
             : `<div class="flex justify-between"><span>1x Layanan / Produk</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>`;
 
-          const qrisBox = localBiz.qris
+          const qrisImgSrc = data.qris || localBiz.qris || './qris.png';
+          const qrisBox = (!isLunas && data.sisa > 0) || data.paymentMethod === 'QRIS' || data.status === 'DP'
             ? `<div class="mt-4 p-4 rounded-xl bg-orange-50 border border-orange-200 text-center font-sans">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">Scan QRIS untuk Pembayaran / Sisa Tagihan</div>
-                ${data.bizBank ? `<div class="text-xs font-semibold text-zinc-700 mt-1">${data.bizBank}</div>` : ''}
-                <img src="${localBiz.qris}" alt="QRIS" class="w-44 h-44 mx-auto my-3 rounded-xl border bg-white p-2 shadow-sm">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">SISA PELUNASAN TAGIHAN</div>
+                <div class="text-xs font-semibold text-zinc-700 mt-1">${data.bizBank}</div>
+                <img src="${qrisImgSrc}" alt="QRIS" class="w-44 h-44 mx-auto my-3 rounded-xl border bg-white p-2 shadow-sm" onerror="this.onerror=null; this.src='./qris.png';">
                 <p class="text-[11px] text-zinc-500 mt-1">Scan QRIS atau transfer sesuai tagihan lalu kirim bukti bayar ke WhatsApp kami.</p>
               </div>`
             : '';
@@ -1652,15 +1656,15 @@
             ? `Halo ${data.bizName}, terima kasih nota LUNAS ${data.noNota}`
             : `Halo ${data.bizName}, berikut bukti pembayaran DP Nota ${data.noNota} (Sisa: Rp ${data.sisa.toLocaleString('id-ID')})`;
 
-          const renderLogoHtml = localBiz.logo
-            ? `<img src="${localBiz.logo}" alt="Logo" class="w-12 h-12 object-contain rounded-xl border border-zinc-300 bg-white p-0.5 shadow-sm mx-auto mb-2">`
-            : `<div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-900 text-orange-500 mb-2">
-                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/></svg>
-               </div>`;
+          const logoSrc = data.logo || localBiz.logo || './logo.png';
+          const inlineSvgFallback = `<div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-zinc-900 text-orange-500 mb-2"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/></svg></div>`;
+          const renderLogoHtml = `<img src="${logoSrc}" alt="Logo" class="w-12 h-12 object-contain rounded-xl border border-zinc-300 bg-white p-0.5 shadow-sm mx-auto mb-2" onerror="this.onerror=null; this.replaceWith(document.createRange().createContextualFragment(\`${inlineSvgFallback.replace(/`/g, '\\`')}\`))">`;
 
           const discRowLink = data.discAmt > 0 
             ? `<div class="flex justify-between text-orange-600 font-semibold"><span>DISKON (${data.discType === 'pct' ? data.discVal + '%' : 'Rp'})</span><span>- Rp ${data.discAmt.toLocaleString('id-ID')}</span></div>` 
             : '';
+
+          const paidDisplayAmt = data.status === 'DP' ? data.dp : data.paid;
 
           document.body.innerHTML = `
             <div class="min-h-screen bg-zinc-200 py-10 px-4 flex flex-col items-center justify-center">
