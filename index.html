@@ -1181,13 +1181,14 @@
       const shareLink = 'https://junizarmaulana.github.io/Notanih/?n=' + shortCode;
 
       const header = `*${biz.name}*\nPengirim Resmi (WA Bisnis): https://wa.me/${biz.phone}\nInstagram: ${biz.ig}\n────────────────────\n`;
+      const itemsText = st.items.map(it => `• ${it[1]}x ${it[0]} : Rp ${Number(it[2]).toLocaleString('id-ID')}`).join('\n');
       let body = '';
       if (st.status === 'LUNAS') {
-        body = `Halo *${st.custName}*,\nTerima kasih! Pembayaran Anda telah diterima penuh (*LUNAS*).\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n• *Total Dibayar:* Rp ${st.total.toLocaleString('id-ID')} (${st.paymentMethod})\n• *Kembalian:* Rp ${st.change.toLocaleString('id-ID')}\n• *Status:* LUNAS\n\nLihat & cetak Nota Digital resmi Anda:\n${shareLink}\n\n_${st.thanks}_`;
+        body = `Halo *${st.custName}*,\nTerima kasih! Pembayaran Anda telah diterima penuh (*LUNAS*).\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n• *Total Belanja:* Rp ${st.total.toLocaleString('id-ID')}\n• *Metode Pembayaran:* ${st.paymentMethod}\n• *Uang Dibayar:* Rp ${st.paid.toLocaleString('id-ID')}\n• *Kembalian:* Rp ${st.change.toLocaleString('id-ID')}\n• *Status:* LUNAS\n\n_${st.thanks}_`;
       } else if (st.status === 'DP') {
-        body = `Halo *${st.custName}*,\nPembayaran *Uang Muka (DP)* sudah kami catat. Berikut rincian sisa pelunasan Anda:\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *DP Masuk:* Rp ${st.dp.toLocaleString('id-ID')}\n• *Sisa Pelunasan:* Rp ${st.sisa.toLocaleString('id-ID')}\n• *Status:* DP\n\nBuka tautan berikut untuk melihat rincian & *QRIS Pelunasan*:\n${shareLink}\n\n_${st.thanks}_`;
+        body = `Halo *${st.custName}*,\nPembayaran *Uang Muka (DP)* sudah kami catat. Berikut rincian sisa pelunasan Anda:\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *DP Masuk:* Rp ${st.dp.toLocaleString('id-ID')}\n• *Sisa Pelunasan:* Rp ${st.sisa.toLocaleString('id-ID')}\n• *Status:* DP\n\n_${st.thanks}_`;
       } else {
-        body = `Halo *${st.custName}*,\nBerikut rincian *Tagihan Pembayaran* Anda (*BELUM LUNAS*):\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *Status:* BELUM LUNAS\n\nSilakan buka tautan berikut untuk melakukan pembayaran via *QRIS / Transfer*:\n${shareLink}\n\n_${st.thanks}_`;
+        body = `Halo *${st.custName}*,\nBerikut rincian *Tagihan Pembayaran* Anda (*BELUM LUNAS*):\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n• *Total Tagihan:* Rp ${st.total.toLocaleString('id-ID')}\n• *Status:* BELUM LUNAS\n\n_${st.thanks}_`;
       }
       const fullMessage = header + body;
 
