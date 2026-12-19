@@ -1,90 +1,179 @@
-# Notanih — Generator Nota & Katalog Jasa Digital
+# 🧾 Notanih — Aplikasi Nota Digital & Kasir PWA
 
-![Notanih Banner](https://img.shields.io/badge/Notanih-Generator%20Nota%20%26%20Katalog-indigo?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Active%26Ready-success?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+**Notanih** adalah aplikasi kasir dan nota digital berbasis web (PWA) yang ringan, bisa dipasang di HP maupun laptop, mendukung pembayaran **LUNAS & DP**, **diskon**, **QRIS**, serta link nota digital pendek (`?n=...`) yang rapi untuk dikirim ke pelanggan lewat WhatsApp.
 
-**Notanih** adalah aplikasi web modern 100% *client-side* yang dirancang khusus untuk UMKM, freelancer, dan penyedia jasa mahasiswa dalam membuat nota/struk profesional, mengelola katalog layanan, serta membagikan transaksi secara instan melalui WhatsApp atau mengunduhnya sebagai gambar PNG berkualitas tinggi.
-
-Repositori Resmi: [https://github.com/JunizarMaulana/Notanih](https://github.com/JunizarMaulana/Notanih)
-Demo Aplikasi: [https://junizarmaulana.github.io/Notanih/](https://junizarmaulana.github.io/Notanih/)
+🌐 **Link Aplikasi Live:** https://junizarmaulana.github.io/Notanih/  
+📦 **Halaman Rilis:** https://github.com/JunizarMaulana/Notanih/releases  
+👨‍💻 **Developer:** Junizar Maulana (`@junizar_ml`)
 
 ---
 
-## 🚀 Fitur Utama
-
-1. **Buat Nota & Struk Profesional (Live Preview Real-Time)**
-   - Layout *split-screen* responsif (Form di kiri, Preview Struk di kanan).
-   - Penomoran Nota otomatis format `INV-YYYYMMDD-XXX`.
-   - Status pembayaran fleksibel: **LUNAS**, **DP / Uang Muka** (dengan kalkulasi sisa tagihan otomatis), dan **BELUM LUNAS**.
-   - Pengaturan item dinamis (tambah, hapus, ubah kuantitas & harga).
-   - Diskon fleksibel (berdasarkan nominal Rupiah atau persentase %).
-   - Catatan tambahan dan metode pembayaran (Transfer Bank, E-Wallet, Tunai, dll).
-
-2. **Katalog Layanan & CRUD Terintegrasi**
-   - Manajemen daftar jasa/produk lengkap dengan harga dan kategori.
-   - Dilengkapi data bawaan (*default*) untuk kebutuhan jasa mahasiswa (Pembuatan Website/Aplikasi, Desain Poster/Twibbon, Pengetikan & Formatting Skripsi/Makalah, Olah Data SPSS/Excel, Cetak & Print Dokumen).
-   - Fitur pencarian instan dan tombol **"Masukkan ke Nota"** dengan 1-klik.
-   - Data tersimpan secara aman di browser (`localStorage`).
-
-3. **Profil Usaha & Pilihan 3 Tema Struk**
-   - Pengaturan Nama Usaha, Tagline, Alamat, No. WhatsApp Admin, dan Info Rekening/E-Wallet.
-   - Unggah Logo Usaha & QRIS Pembayaran (tersimpan otomatis dalam bentuk Base64).
-   - Pilihan 3 tema visual struk yang elegan:
-     - *Thermal Struk Klasik* (Monospace ala mesin kasir térmal).
-     - *Modern Clean Dark* (Tampilan gelap elegan dengan aksen amber/oranye).
-     - *Aesthetic Pastel UMKM* (Tampilan lembut modern dengan border halus).
-
-4. **Ekspor & Berbagi Instan**
-   - **Download PNG**: Render struk menjadi gambar PNG tajam (skala 2x) menggunakan `html2canvas` dengan penamaan file otomatis `Notanih-[NamaPelanggan]-[NoNota].png`.
-   - **Cetak / PDF**: Dioptimalkan dengan CSS `@media print` khusus area struk.
-   - **Kirim ke WhatsApp**: Membuka tautan `wa.me` secara otomatis dengan format pesan ringkasan nota yang rapi dan profesional.
-
-5. **Riwayat Transaksi & Omzet**
-   - Menyimpan setiap nota yang dibuat ke dalam riwayat lokal.
-   - Menampilkan statistik total omzet dan jumlah transaksi.
-   - Fitur muat ulang (*load*) atau hapus riwayat dengan mudah.
+## ✨ Fitur Utama
+- ⚡ **Live Thermal Receipt:** Pratinjau struk langsung berubah saat kamu mengetik.
+- 🔗 **URL Nota Digital Pendek (`?n=...`):** Tanpa Base64 panjang sehingga aman dan rapi dikirim ke WhatsApp.
+- 🧮 **Perhitungan Otomatis:** Mendukung `SUBTOTAL`, `DISKON`, `TOTAL AKHIR`, `LUNAS`, dan `DP` (beserta sisa tagihan).
+- 💳 **QRIS & Logo Statis:** Otomatis memuat `./logo.svg` dan `./qris.png` langsung di dalam kertas struk.
+- 👤 **Login Kasir / Pelayan:** Menggunakan **PIN Universal `2026`** (default nama pelayan: **`JM`**).
+- 📲 **PWA (Progressive Web App):** Bisa dipasang di layar utama HP atau sebagai aplikasi di laptop.
+- 💾 **Cetak / Simpan PDF:** Struk bisa langsung dicetak atau disimpan sebagai PDF.
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## 📁 Struktur File Utama
+```text
+Notanih/
+├── index.html   # Kode utama aplikasi, UI, logika hitung, & render nota (?n=...)
+├── sw.js        # Service Worker PWA (cache: notanih-pwa-v11)
+├── logo.svg     # Logo bisnis default (fallback setelah localStorage)
+├── qris.png     # Gambar QRIS statis untuk pelunasan tagihan
+└── README.md    # Dokumentasi panduan ini
+```
+📱 Cara Menggunakan di HP (Dari Awal Sampai Selesai)
+Buka Aplikasi
 
-- **HTML5 & CSS3** (Single-File Architecture)
-- **Tailwind CSS v3** (via CDN) untuk styling modern & responsif.
-- **Google Fonts**: *Plus Jakarta Sans* & *JetBrains Mono*.
-- **Lucide Icons** (via CDN) untuk ikon modern.
-- **html2canvas** (via CDN) untuk konversi preview struk ke gambar PNG.
-- **Vanilla JavaScript (ES6+)** dengan penyimpanan `localStorage`.
+Buka browser (Chrome di Android / Safari di iPhone).
+
+Kunjungi: https://junizarmaulana.github.io/Notanih/
+
+Pasang ke Layar Utama (Opsional, Direkomendasikan)
+
+Android (Chrome): Tekan tombol Install di pojok kanan atas aplikasi, atau menu ⋮ → Instal aplikasi / Tambahkan ke layar utama.
+
+iPhone (Safari): Ketuk ikon Share → Add to Home Screen.
+
+Login Pelayan / Kasir
+
+Masukkan Nama Pelayan (contoh: JM).
+
+Masukkan PIN Universal: 2026.
+
+Tekan Mulai Tugas Kasir.
+
+Atur Profil Bisnis (Sekali Saja)
+
+Buka bagian Pengaturan lalu isi nama usaha, nomor WA, alamat, Instagram, dan rekening bank.
+
+Jika ingin mengganti logo atau QRIS tanpa mengubah file di GitHub, unggah langsung dari menu Pengaturan (tersimpan di localStorage).
+
+Buat Nota Transaksi
+
+Isi nama pelanggan, nomor WA, daftar item, harga, dan diskon (jika ada).
+
+Pilih status LUNAS atau DP beserta nominal dan metode bayar (QRIS / Cash / Transfer).
+
+Cek hasil akhirnya pada pratinjau Live Thermal Receipt.
+
+Kirim ke Pelanggan / Cetak
+
+Tekan tombol Kirim ke WhatsApp atau salin link nota digital (?n=...).
+
+Pelanggan akan melihat struk lengkap beserta gambar QRIS di dalam kertas struk untuk sisa pelunasan (jika status DP).
+
+Untuk menyimpan salinan, tekan Cetak / Simpan PDF.
+
+Ganti Pelayan
+
+Tekan tombol Ganti di samping badge Pelayan: ... pada pojok kanan atas, lalu login ulang dengan nama baru + PIN 2026.
+
+💻 Cara Menggunakan di Laptop
+Opsi A: Langsung Lewat Browser (Paling Cepat)
+Buka Chrome atau Edge di laptop.
+
+Kunjungi https://junizarmaulana.github.io/Notanih/.
+
+(Opsional) Klik ikon Install App di sebelah kanan address bar browser agar Notanih terbuka seperti aplikasi desktop tersendiri.
+
+Login dengan Nama Pelayan (JM) dan PIN 2026, lalu gunakan seperti biasa.
+
+Opsi B: Menjalankan Secara Offline / Lokal di Laptop (Windows)
+Siapkan File
+
+Download Notanih-v1.0.0.zip dari halaman Releases, lalu Extract ke folder (contoh: C:\Users\THINKPAD\Notanih).
+
+Atau clone lewat Git:
+
+PowerShell
+git clone [https://github.com/JunizarMaulana/Notanih.git](https://github.com/JunizarMaulana/Notanih.git)
+cd Notanih
+Jalankan Server Lokal
+(Disarankan memakai server lokal agar sw.js, ./logo.svg, dan ./qris.png berjalan normal.)
+
+PowerShell
+python -m http.server 8000
+Buka di Browser
+
+Kunjungi http://localhost:8000 (gunakan tab Incognito untuk mengecek tampilan bersih seperti di HP pelanggan).
+
+Hentikan Server
+
+Saat selesai, tekan Ctrl + C di jendela PowerShell.
+
+🛠️ Cara Mengembangkan (Developer Guide)
+Masuk ke Folder Proyek
+
+PowerShell
+cd C:\Users\THINKPAD\Notanih
+Edit File yang Diperlukan
+
+index.html — untuk mengubah tampilan, logika perhitungan, default pelayan (CASHIER_KEY || 'JM'), atau render nota digital (?n=...).
+
+logo.svg — ganti dengan logo bisnis baru (gunakan nama file yang sama).
+
+qris.png — ganti dengan gambar QRIS baru (gunakan nama file yang sama, pastikan bukan .png.jpeg).
+
+Wajib Naikkan Versi Cache PWA (sw.js)
+
+Setiap kali selesai mengubah index.html, logo.svg, atau qris.png, naikkan angka versi CACHE_NAME di sw.js (misalnya dari notanih-pwa-v11 ke notanih-pwa-v12) agar HP pelanggan otomatis memuat versi terbaru.
+
+Uji Lokal Sebelum Push
+
+PowerShell
+python -m http.server 8000
+Buka http://localhost:8000 lalu tekan Ctrl + F5.
+
+Uji skenario DP + Diskon + QRIS, lalu buka link ?n=... di tab Incognito untuk memastikan logo, QRIS, alamat, dan angka sudah sama persis.
+
+Commit & Push ke GitHub
+
+PowerShell
+git status
+git add index.html sw.js logo.svg qris.png README.md
+git commit -m "feat: deskripsi singkat perubahan"
+git push origin main
+Buat Rilis Baru (Opsional, Saat Ada Versi Baru)
+
+PowerShell
+git tag -a v1.0.1 -m "Notanih v1.0.1"
+git push origin v1.0.1
+Compress-Archive -Path index.html, sw.js, logo.svg, qris.png, README.md -DestinationPath Notanih-v1.0.1.zip -Force
+Buka GitHub → Releases → Draft a new release → pilih tag baru → lampirkan .zip → Publish release.
+
+❓ Pemecahan Masalah Singkat
+Tampilan masih versi lama di HP / Laptop: Tekan Ctrl + F5, atau buka F12 → Application → Service Workers → Unregister, lalu muat ulang halaman.
+
+Nama Pelayan masih nama lama: Klik tombol Ganti di pojok kanan atas aplikasi, lalu login kembali dengan JM dan PIN 2026.
+
+Gambar QRIS / Logo tidak muncul: Pastikan nama file persis qris.png dan logo.svg (tidak ada ekstensi ganda) serta sudah di-push ke branch main.
+
+Designed & Developed by Junizar Maulana • Notanih PWA
+
 
 ---
 
-## 📦 Cara Menjalankan Secara Lokal
+### 2. Cara Menyimpan ke `README.md` dan Push ke GitHub
 
-1. Clone repositori ini ke komputer Anda:
-   ```bash
-   git clone https://github.com/JunizarMaulana/Notanih.git
-   cd Notanih
-   ```
-2. Buka file `index.html` langsung di browser web favorit Anda (Google Chrome, Mozilla Firefox, Microsoft Edge, dll.), atau jalankan melalui Live Server (VS Code).
+Jalankan di PowerShell:
 
----
+```powershell
+cd C:\Users\THINKPAD\Notanih
+notepad README.md
+Jika muncul dialog Create new file?, klik Yes.
 
-## 🌐 Cara Deploy ke GitHub Pages
+Copy-paste seluruh isi blok README.md di atas, lalu tekan Ctrl + S dan tutup Notepad.
 
-1. Pastikan kode sudah di-push ke repositori GitHub Anda:
-   ```bash
-   git push origin main
-   ```
-2. Masuk ke halaman **Repository Settings** di GitHub.
-3. Pilih menu **Pages** di bilah sisi kiri.
-4. Pada bagian **Build and deployment -> Source**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-6. Situs Notanih Anda akan dapat diakses secara online dalam beberapa menit!
+Push README.md ke GitHub:
 
----
-
-## 👨‍💻 Kredit & Pembuat
-
-Dibuat dengan ❤️ oleh **Junizar Maulana** untuk mendukung produktivitas UMKM dan Jasa Mahasiswa Indonesia.
-
-© 2026 Notanih. All rights reserved.
+PowerShell
+git add README.md
+git commit -m "docs: add complete README with icons and laptop/mobile guide"
+git push origin main
