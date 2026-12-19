@@ -1280,7 +1280,7 @@
 
       const qrisContainer = document.getElementById('prev-qris-container');
       const qrisImgSrc = biz.qris || './qris.png';
-      if ((st.status === 'DP' || st.sisa > 0 || st.paymentMethod === 'QRIS') && qrisContainer) {
+      if (st.paymentMethod === 'QRIS' && qrisContainer) {
         qrisContainer.classList.remove('hidden');
         qrisContainer.innerHTML = `
           <div class="mt-4 p-4 rounded-xl bg-orange-50 border border-orange-200 text-center font-sans max-w-xs mx-auto">
