@@ -164,7 +164,7 @@
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">PIN Universal (2026) <span class="text-orange-500">*</span></label>
           <input type="password" id="input-cashier-pin" placeholder="Wajib 2026" required class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-xl text-sm text-white font-mono tracking-widest focus:outline-none focus:border-orange-500" />
-          <p class="text-[11px] text-zinc-500 mt-1">Gunakan PIN universal <strong class="text-orange-400">2026</strong> untuk verifikasi kasir.</p>
+          <p class="text-[11px] text-zinc-500 mt-1">Gunakan PIN universal contoh : <strong class="text-orange-400">12345</strong> untuk verifikasi kasir.</p>
         </div>
         <button type="submit" class="btn-orange w-full py-3.5 rounded-xl font-extrabold text-sm shadow-lg cursor-pointer mt-2">
           Mulai Tugas Kasir
@@ -181,24 +181,24 @@
           <span class="text-[10px] font-extrabold uppercase tracking-widest text-orange-500">Pusat Bantuan &amp; Panduan</span>
           <h2 class="text-xl font-extrabold">Panduan Operasional Notanih</h2>
         </div>
-        <button type="button" onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold flex items-center justify-center">âœ•</button>
+        <button type="button" onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold flex items-center justify-center">X</button>
       </div>
 
       <div class="space-y-4 overflow-y-auto flex-1 pr-1 text-xs text-zinc-600 leading-relaxed">
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">1. Cara Membuat Nota &amp; Kirim WhatsApp</h4>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Cara Membuat Nota &amp; Kirim WhatsApp</h4>
           <p>Isi nama pelanggan, pilih status (Lunas atau DP), masukkan item layanan di baris transaksi, serta atur diskon (Rp / %), lalu klik "Kirim Otomatis ke WhatsApp" atau simpan sebagai PNG.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">2. Pengelolaan DP &amp; Sisa Pelunasan</h4>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Pengelolaan DP &amp; Sisa Pelunasan</h4>
           <p>Jika memilih status DP, masukkan nominal uang muka yang sudah dibayar. Sistem otomatis menghitung sisa tagihan dan mencatatnya ke menu Pantauan DP untuk dikelola (Edit, Tandai Lunas, Hapus) beserta kalkulasi total otomatis.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">3. Instalasi Aplikasi PWA</h4>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Instalasi Aplikasi PWA</h4>
           <p>Buka Notanih di browser Chrome/Edge pada HP atau Laptop, lalu klik tombol "Install Aplikasi" di bagian atas header untuk menjadikannya aplikasi mandiri.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">4. Laporan Excel &amp; Keamanan PIN</h4>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Laporan Excel &amp; Keamanan PIN</h4>
           <p>Gunakan tombol Download Excel Bulanan / Tahunan. Akses dilindungi PIN Admin (Default: 1234) untuk menjaga keamanan data keuangan.</p>
         </div>
       </div>
@@ -262,7 +262,7 @@
                   <path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/>
                 </svg>
               </div>
-              <span class="text-2xl font-extrabold tracking-tight text-white">notanih<span class="text-orange-500">.</span></span>
+              <span class="text-2xl font-extrabold tracking-tight text-white">Notanih<span class="text-orange-500">.</span></span>
             </div>
             <span id="gateway-badge" class="lg:hidden px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-orange-400 border border-zinc-700">WA READY</span>
           </div>
@@ -272,7 +272,7 @@
             <div id="hero-circle-stage" class="circle-stage w-64 h-64 sm:w-72 sm:h-72 lg:w-[325px] lg:h-[325px] rounded-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-black border-[5px] border-orange-500/40 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center p-5 relative select-none overflow-visible">
               
               <span class="absolute -top-3 right-3 sm:right-5 px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-lg z-20">
-                DISAKON + WA
+                DISKON + WA
               </span>
 
               <div class="money-bill-left absolute -left-4 sm:-left-6 top-12 w-16 h-9 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 border border-emerald-300/60 shadow-lg flex items-center justify-between px-2 text-white z-20">
@@ -288,6 +288,10 @@
               <div class="coin-badge absolute left-4 bottom-7 w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 border-2 border-amber-100 shadow-md flex items-center justify-center text-zinc-950 font-extrabold text-[10px] z-20">
                 Rp
               </div>
+
+              <span class="absolute -top-3 right-3 sm:right-5 px-3 py-1 rounded-full bg-blue-500 text-white text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-lg z-20">
+                NOTA DIGITAL
+              </span>
 
               <div class="w-40 sm:w-44 h-3 rounded-full bg-zinc-700 p-0.5 shadow-inner mb-0 z-10">
                 <div class="w-full h-full rounded-full bg-black"></div>
@@ -309,7 +313,7 @@
                 <div class="h-3.5 mt-2 opacity-80" style="background: repeating-linear-gradient(90deg,#18181b 0 2px,transparent 2px 4px,#18181b 4px 6px,transparent 6px 8px);"></div>
               </div>
 
-              <div class="mt-3 text-[10px] font-mono tracking-wider text-orange-400">â— BY JUNIZAR MAULANA</div>
+              <div class="mt-3 text-[10px] font-mono tracking-wider text-orange-400">BY JUNIZAR MAULANA</div>
             </div>
           </div>
 
@@ -334,12 +338,12 @@
           <!-- Ujung Kanan Atas: Tombol Install, Badge Pelayan & JM -->
           <div class="flex items-center gap-2.5">
             <button id="btn-install-pwa" type="button" onclick="installPWA()" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-white shadow-sm hover:bg-orange-600 transition animate-pulse">
-              Install Aplikasi
+              Install Aplikasi V.1.0.0
             </button>
 
             <div id="active-cashier-pill" class="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200">
               <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
-              <span id="nav-cashier-label">Pelayan: -</span>
+              <span id="nav-cashier-label">Pelayan: </span>
               <button type="button" onclick="logoutCashier()" class="ml-1 text-[10px] text-zinc-500 hover:text-rose-600 underline font-extrabold" title="Ganti Pelayan">Ganti</button>
             </div>
 
@@ -376,8 +380,8 @@
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">10+ Paket Layanan Cepat (Geser / Swipe)</span>
             <div class="flex gap-1">
-              <button onclick="scrollCarousel(-1)" class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center hover:bg-orange-500 transition text-xs font-bold">â€¹</button>
-              <button onclick="scrollCarousel(1)" class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center hover:bg-orange-500 transition text-xs font-bold">â€º</button>
+              <button onclick="scrollCarousel(-1)" class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center hover:bg-orange-500 transition text-xs font-bold"><-</button>
+              <button onclick="scrollCarousel(1)" class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center hover:bg-orange-500 transition text-xs font-bold">-></button>
             </div>
           </div>
           
@@ -471,8 +475,8 @@
         <!-- Header Form -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Langkah 01 â€¢ Input Data</span>
-            <h2 class="text-xl font-extrabold text-zinc-900">Detail Transaksi &amp; Pelanggan</h2>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Input Data</span>
+            <h2 class="text-xl font-extrabold text-zinc-900">Transaksi &amp; Pelanggan</h2>
           </div>
           <button type="button" onclick="resetFormNota()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">
             + Nota Baru
@@ -619,7 +623,7 @@
       <div id="receipt-column" class="lg:col-span-5 p-6 sm:p-10 bg-zinc-100/80 flex flex-col items-center justify-between">
         <div class="w-full max-w-sm">
           <div class="text-center mb-4">
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Langkah 02 â€¢ Pratinjau Struk</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Pratinjau Struk</span>
             <h3 class="text-base font-extrabold text-zinc-900">Live Thermal Receipt</h3>
           </div>
 
@@ -690,7 +694,7 @@
             <div class="text-center font-extrabold tracking-widest text-sm">THANK YOU</div>
             <p id="prev-thanks" class="text-center text-[10px] text-zinc-600 mt-1 leading-snug">Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.</p>
             <svg class="mx-auto my-3 w-full max-w-[220px] h-[38px]" viewBox="0 0 220 38" xmlns="http://www.w3.org/2000/svg" aria-label="Barcode"><rect width="220" height="38" fill="#ffffff"/><path d="M6 4h3v30H6zm6 0h2v30h-2zm5 0h4v30h-4zm7 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h1v30h-1zm4 0h5v30h-5zm8 0h2v30h-2zm5 0h3v30h-3zm6 0h1v30h-1zm4 0h2v30h-2zm5 0h4v30h-4zm7 0h2v30h-2zm5 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h4v30h-4zm7 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h3v30h-3zm6 0h1v30h-1zm4 0h4v30h-4z" fill="#18181b"/></svg>
-            <div class="text-center text-[9px] text-zinc-500 mb-2">VERIFIED DIGITAL RECEIPT â€¢ NOTANIH PWA</div>
+            <div class="text-center text-[9px] text-zinc-500 mb-2">NOTANIH</div>
             <div id="prev-qris-container" class="hidden w-full"></div>
           </div>
 
@@ -716,12 +720,12 @@
     <section id="tracker-section" class="p-6 sm:p-10 bg-white">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5 mb-6">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Langkah 03 â€¢ Manajemen &amp; Laporan</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Manajemen &amp; Laporan</span>
           <h2 class="text-xl font-extrabold text-zinc-900 flex items-center gap-2">
-            Pantauan DP &amp; Tagihan (CRUD)
+            Pantauan DP &amp; Tagihan
             <span id="pending-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-600">0 Aktif</span>
           </h2>
-          <p class="text-xs text-zinc-500 mt-0.5">Kelola penuh data DP, Edit nominal, Tandai Lunas, atau Hapus data â€¢ Dilindungi PIN Admin (1234)</p>
+          <p class="text-xs text-zinc-500 mt-0.5">Kelola penuh data DP, Edit nominal, Tandai Lunas, atau Hapus data Dilindungi PIN Admin (1234)</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -790,11 +794,11 @@
               <path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/>
             </svg>
           </span>
-          <span>Designed &amp; Developed by <strong class="text-zinc-900">Junizar Maulana</strong> â€¢ Notanih PWA</span>
+          <span>Designed &amp; Developed by <strong class="text-zinc-900">Junizar Maulana</strong> Notanih_ </span>
         </div>
         <div class="flex items-center gap-4">
           <a href="https://www.instagram.com/junizar_ml/" target="_blank" class="hover:text-orange-600 font-bold transition">Instagram: @junizar_ml</a>
-          <span class="font-mono text-[11px] text-zinc-400">WA: 089671996032</span>
+          <span class="font-mono text-[11px] text-zinc-400">WA: +629671996032</span>
         </div>
       </footer>
     </section>
@@ -877,18 +881,18 @@
       const name = document.getElementById('input-cashier-name').value.trim();
       const pin = document.getElementById('input-cashier-pin').value.trim();
       if (!name) {
-        alert('âŒ Nama pelayan wajib diisi!');
+        alert('Nama pelayan wajib diisi!');
         return;
       }
       if (pin !== '2026') {
-        alert('âŒ PIN Universal kasir wajib 2026!');
+        alert('Universal kasir wajib 2026!');
         return;
       }
       localStorage.setItem(CASHIER_KEY, name);
       document.getElementById('login-modal').classList.add('hidden');
       document.getElementById('nav-cashier-label').textContent = 'Pelayan: ' + name;
       updateLivePreview();
-      alert('âœ… Berhasil login sebagai ' + name + ' (PIN 2026 terverifikasi)');
+      alert('Berhasil login sebagai ' + name + ' (PIN 2026 terverifikasi)');
     }
 
     function logoutCashier() {
@@ -979,7 +983,7 @@
       const p = getProfile();
       localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
       updateLivePreview();
-      alert('âœ… Profil usaha, IG, alamat, logo & QRIS berhasil disimpan!');
+      alert('Profil usaha, IG, alamat, logo & QRIS berhasil disimpan!');
     }
 
     function handleLogoUpload(input) {
@@ -1001,7 +1005,7 @@
           p.logo = dataUrl;
           localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
           updateLivePreview();
-          alert('âœ… Logo berhasil diupload & diperbarui!');
+          alert('Logo berhasil diupload & diperbarui!');
         };
         img.src = e.target.result;
       };
@@ -1013,7 +1017,7 @@
       delete p.logo;
       localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
       updateLivePreview();
-      alert('âœ… Logo dikembalikan ke default.');
+      alert('Logo dikembalikan ke default.');
     }
 
     function handleQrisUpload(input) {
@@ -1024,7 +1028,7 @@
         const p = getProfile();
         p.qris = e.target.result;
         localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
-        document.getElementById('qris-status-text').innerText = 'âœ“ QRIS Tersimpan';
+        document.getElementById('qris-status-text').innerText = 'QRIS Tersimpan';
       };
       reader.readAsDataURL(file);
     }
@@ -1322,7 +1326,7 @@
 
     function requirePin(cb) {
       if (isUnlocked) return cb();
-      const pin = prompt('ðŸ”’ Masukkan PIN Admin Notanih (Default: 1234):');
+      const pin = prompt('Masukkan PIN Admin Notanih (Default: 1234):');
       if (pin === (localStorage.getItem(PIN_KEY) || '1234')) {
         isUnlocked = true;
         cb();
@@ -1336,7 +1340,7 @@
         const next = prompt('Masukkan PIN Admin baru (minimal 4 angka):');
         if (next && next.trim().length >= 4) {
           localStorage.setItem(PIN_KEY, next.trim());
-          alert('âœ… PIN Admin berhasil diperbarui!');
+          alert('PIN Admin berhasil diperbarui!');
         }
       });
     }
@@ -1368,7 +1372,7 @@
         list[idx].sisa = 0;
         list[idx].change = 0;
         saveTransactions(list);
-        alert('âœ… Nota ' + noNota + ' ditandai LUNAS!');
+        alert('Nota ' + noNota + ' ditandai LUNAS!');
       });
     }
 
@@ -1404,7 +1408,7 @@
         else list[idx].status = 'DP';
         saveTransactions(list);
         document.getElementById('dp-edit-modal').classList.add('hidden');
-        alert('âœ… Data DP berhasil diperbarui!');
+        alert('Data DP berhasil diperbarui!');
       }
     }
 
@@ -1414,7 +1418,7 @@
         let list = getTransactions();
         list = list.filter(t => t.noNota !== noNota);
         saveTransactions(list);
-        alert('âœ… Data berhasil dihapus.');
+        alert('Data berhasil dihapus.');
       });
     }
 
@@ -1428,7 +1432,7 @@
         if (idx !== -1) {
           list[idx].proofImg = e.target.result;
           saveTransactions(list);
-          alert('âœ… Bukti bayar berhasil diunggah!');
+          alert('Bukti bayar berhasil diunggah!');
         }
       };
       reader.readAsDataURL(file);
@@ -1557,7 +1561,7 @@
       const activeCashier = localStorage.getItem(CASHIER_KEY);
       if (!activeCashier) {
         checkActiveCashier();
-        return alert('âš ï¸ Silakan login pelayan terlebih dahulu sebelum membuat nota.');
+        return alert('Silakan login pelayan terlebih dahulu sebelum membuat nota.');
       }
 
       const biz = getProfile();
