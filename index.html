@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <script defer src="vendor/html2canvas.min.js"></script>
   <script defer src="vendor/xlsx.full.min.js"></script>
+  <script defer src="vendor/jsqr.min.js"></script>
+  <script defer src="vendor/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -233,12 +235,12 @@
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Total Tagihan (Rp)</label>
-          <input type="number" id="edit-dp-total" readonly class="w-full px-3 py-2 bg-zinc-200 border border-zinc-300 rounded-xl text-sm font-bold focus:outline-none focus:border-orange-500" />
+          <input type="text" inputmode="numeric" autocomplete="off" data-money id="edit-dp-total" readonly class="w-full px-3 py-2 bg-zinc-200 border border-zinc-300 rounded-xl text-sm font-bold focus:outline-none focus:border-orange-500" />
           <p class="text-[11px] text-zinc-500 mt-1">Total dihitung dari item. Untuk mengubahnya, kirim ulang nota dengan nomor yang sama lalu pilih TIMPA.</p>
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-orange-600 mb-1">Nominal DP Masuk (Rp)</label>
-          <input type="number" id="edit-dp-paid" required min="0" class="w-full px-3 py-2 bg-orange-50 border border-orange-300 rounded-xl text-sm font-bold focus:outline-none focus:border-orange-500" />
+          <input type="text" inputmode="numeric" autocomplete="off" data-money id="edit-dp-paid" required class="w-full px-3 py-2 bg-orange-50 border border-orange-300 rounded-xl text-sm font-bold focus:outline-none focus:border-orange-500" />
         </div>
         <div class="flex gap-2 justify-end pt-2">
           <button type="button" onclick="document.getElementById('dp-edit-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-zinc-200 text-zinc-700 text-xs font-bold">Batal</button>
@@ -530,7 +532,7 @@
           </div>
           <div id="dp-input-box" class="sm:col-span-2 hidden">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-orange-600 mb-1">Nominal DP yang Sudah Dibayar (Rp)</label>
-            <input type="number" id="nota-dp" value="0" min="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-orange-50/60 border border-orange-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
+            <input type="text" inputmode="numeric" autocomplete="off" data-money id="nota-dp" value="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-orange-50/60 border border-orange-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
           </div>
         </div>
 
@@ -539,14 +541,14 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Tipe Diskon</label>
-              <select id="nota-disc-type" onchange="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
+              <select id="nota-disc-type" onchange="handleDiscTypeChange()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
                 <option value="rp">Rp (Nominal)</option>
                 <option value="pct">% (Persen)</option>
               </select>
             </div>
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nilai Diskon</label>
-              <input type="number" id="nota-disc-val" value="0" min="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" placeholder="0" />
+              <input type="text" inputmode="decimal" autocomplete="off" data-money id="nota-disc-val" value="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" placeholder="0" />
             </div>
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Metode Pembayaran</label>
@@ -561,7 +563,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Uang yang Dibayar (Rp)</label>
-              <input type="number" id="money-paid" value="0" min="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
+              <input type="text" inputmode="numeric" autocomplete="off" data-money id="money-paid" value="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Tombol Cepat Kasir</label>
@@ -632,13 +634,13 @@
               <input type="text" id="biz-thanks" value="Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan." oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 mb-1">Upload Gambar QRIS (Muncul otomatis saat status DP)</label>
+              <label class="block text-zinc-400 mb-1">Upload Gambar QRIS (Muncul saat status DP atau metode QRIS)</label>
               <div class="flex flex-wrap items-center gap-3">
                 <input type="file" id="qris-upload" accept="image/*" onchange="handleQrisUpload(this)" class="text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-600 cursor-pointer flex-1 min-w-0" />
                 <button type="button" onclick="resetQrisDefault()" class="px-2.5 py-2 rounded-lg bg-zinc-800 hover:bg-rose-900 text-zinc-300 text-xs font-bold transition">Reset</button>
                 <span id="qris-status-text" class="text-[11px] text-orange-400 font-semibold"></span>
               </div>
-              <p class="text-[11px] text-zinc-500 mt-1">QRIS yang diunggah hanya tersimpan di perangkat ini. Link nota pelanggan tidak menampilkannya; pelanggan diarahkan ke rekening atau WhatsApp Anda.</p>
+              <p class="text-[11px] text-zinc-500 mt-1">QRIS yang diunggah akan tampil di struk dan di link nota pelanggan. Jika kosong, yang dipakai adalah QRIS bawaan (qris.png).</p>
             </div>
             <div class="sm:col-span-2">
               <label class="block text-zinc-400 mb-1">Token WA Gateway (isi file gateway-token.txt, kosongkan jika tidak memakai gateway)</label>
@@ -1010,8 +1012,60 @@
       return Number.isFinite(n) ? Math.min(max, Math.max(0, n)) : 0;
     }
 
+    // Baca isi kolom nominal: "50.000" -> 50000
     function toRupiah(v) {
-      return Math.round(toNumber(v));
+      return toNumber(String(v).replace(/\D/g, ''));
+    }
+
+    // 50000 -> "50.000"
+    function formatRibuan(v) {
+      return toNumber(v).toLocaleString('id-ID', { maximumFractionDigits: 0 });
+    }
+
+    // Beri titik ribuan saat mengetik, tanpa menggeser posisi kursor.
+    function formatMoneyInput(el, pasted) {
+      if (el.id === 'nota-disc-val' && document.getElementById('nota-disc-type').value === 'pct') {
+        el.value = el.value.replace(/[^\d.,]/g, '');
+        return;
+      }
+      let text = el.value;
+      if (pasted) text = text.replace(/[.,]\d{1,2}$/, ''); // buang sen, misalnya 50.000,00
+      const digitsAfterCaret = el.value.slice(el.selectionEnd ?? el.value.length).replace(/\D/g, '').length;
+      const digits = text.replace(/\D/g, '').slice(0, 11);
+      el.value = digits ? formatRibuan(digits) : '';
+      let pos = el.value.length;
+      for (let left = digitsAfterCaret; pos > 0 && left > 0; pos--) {
+        if (/\d/.test(el.value[pos - 1])) left--;
+      }
+      if (el.value[pos - 1] === '.') pos--; // kursor di kiri titik supaya Backspace menghapus angka
+      if (document.activeElement === el) el.setSelectionRange(pos, pos);
+    }
+
+    // Fase capture: format dulu, baru oninput bawaan menghitung ulang nota.
+    document.addEventListener('input', (e) => {
+      if (e.target.matches?.('input[data-money]')) formatMoneyInput(e.target, e.inputType === 'insertFromPaste');
+    }, true);
+
+    // Backspace/Delete tepat di sebelah titik: lompati titiknya, hapus angkanya.
+    document.addEventListener('beforeinput', (e) => {
+      const el = e.target;
+      if (!el.matches?.('input[data-money]') || el.selectionStart !== el.selectionEnd) return;
+      const pos = el.selectionStart;
+      if (e.inputType === 'deleteContentBackward' && el.value[pos - 1] === '.') el.setSelectionRange(pos - 1, pos - 1);
+      if (e.inputType === 'deleteContentForward' && el.value[pos] === '.') el.setSelectionRange(pos + 1, pos + 1);
+    }, true);
+
+    // Kosongkan "0" saat kolom diklik supaya ketikan tidak menjadi 10x lipat.
+    document.addEventListener('focusin', (e) => {
+      if (e.target.matches?.('input[data-money]:not([readonly])') && e.target.value === '0') e.target.value = '';
+    });
+    document.addEventListener('focusout', (e) => {
+      if (e.target.matches?.('input[data-money][id]') && e.target.value === '') e.target.value = '0';
+    });
+
+    function handleDiscTypeChange() {
+      document.getElementById('nota-disc-val').value = '0';
+      updateLivePreview();
     }
 
     // Uang yang benar-benar sudah diterima untuk sebuah transaksi.
@@ -1105,7 +1159,8 @@
         bank: document.getElementById('biz-bank')?.value ?? p.bank ?? '',
         thanks: document.getElementById('biz-thanks')?.value || p.thanks || 'Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.',
         logo: p.logo || '',
-        qris: p.qris || ''
+        qris: p.qris || '',
+        qrisText: p.qrisText || ''
       };
     }
 
@@ -1154,18 +1209,65 @@
     function handleQrisUpload(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      compressImage(file, 1200, 0.9, (dataUrl) => {
+      compressImage(file, 1200, 0.9, async (dataUrl) => {
+        const text = await readQrisText(dataUrl);
         const p = getProfile();
         p.qris = dataUrl;
+        p.qrisText = text;
         if (!safeSetItem(PROFILE_KEY, JSON.stringify(p))) return;
         document.getElementById('qris-status-text').innerText = '✓ QRIS Tersimpan';
         updateLivePreview();
+        alert(text
+          ? '✅ QRIS tersimpan atas nama "' + qrisMerchant(text) + '" dan akan tampil di link nota pelanggan.'
+          : '⚠️ Gambar tersimpan, tetapi kode QR-nya tidak terbaca sehingga tidak tampil di link nota pelanggan. Unggah gambar QRIS yang lebih jelas.');
       });
+    }
+
+    // Ambil isi kode QRIS dari gambar. Mengembalikan '' jika tidak terbaca atau bukan QRIS.
+    async function readQrisText(dataUrl) {
+      try {
+        const img = new Image();
+        img.src = dataUrl;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const px = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const text = jsQR(px.data, px.width, px.height)?.data || '';
+        return isQrisText(text) ? text : '';
+      } catch(e) {
+        return '';
+      }
+    }
+
+    function isQrisText(text) {
+      return typeof text === 'string' && /^000201[\x20-\x7e]{20,600}$/.test(text);
+    }
+
+    // Nama merchant ada di tag 59 pada kode QRIS.
+    function qrisMerchant(text) {
+      for (let i = 0; i + 4 <= text.length;) {
+        const len = Number(text.slice(i + 2, i + 4));
+        if (!Number.isInteger(len)) return '';
+        if (text.slice(i, i + 2) === '59') return text.slice(i + 4, i + 4 + len);
+        i += 4 + len;
+      }
+      return '';
+    }
+
+    function qrisToImage(text) {
+      const qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      return qr.createDataURL(6, 24);
     }
 
     function resetQrisDefault() {
       const p = getProfile();
       delete p.qris;
+      delete p.qrisText;
       if (!safeSetItem(PROFILE_KEY, JSON.stringify(p))) return;
       document.getElementById('qris-upload').value = '';
       document.getElementById('qris-status-text').innerText = '';
@@ -1213,9 +1315,9 @@
       const row = document.createElement('div');
       row.className = 'grid grid-cols-12 gap-2 items-center bg-zinc-50 p-2.5 rounded-xl border border-zinc-200';
       row.innerHTML = `
-        <input type="text" placeholder="Nama layanan / produk" value="${escapeHtml(name)}" oninput="updateLivePreview()" class="col-span-6 px-3 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-medium focus:outline-none focus:border-orange-500" />
+        <input type="text" placeholder="Nama layanan / produk" value="${escapeHtml(name)}" oninput="updateLivePreview()" class="col-span-5 px-3 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-medium focus:outline-none focus:border-orange-500" />
         <input type="number" min="1" value="${qty}" oninput="updateLivePreview()" class="col-span-2 px-2 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs text-center font-bold focus:outline-none focus:border-orange-500" />
-        <input type="number" min="0" placeholder="Harga" value="${price || ''}" oninput="updateLivePreview()" class="col-span-3 px-2.5 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-bold focus:outline-none focus:border-orange-500" />
+        <input type="text" inputmode="numeric" autocomplete="off" data-money placeholder="Harga" value="${price ? formatRibuan(price) : ''}" oninput="updateLivePreview()" class="col-span-4 px-2 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-bold focus:outline-none focus:border-orange-500" />
         <button type="button" onclick="this.parentElement.remove(); updateLivePreview();" class="col-span-1 text-zinc-400 hover:text-rose-600 font-bold text-sm text-center">×</button>
       `;
       container.appendChild(row);
@@ -1230,7 +1332,7 @@
         if (!inputs[0].value) {
           inputs[0].value = name;
           inputs[1].value = 1;
-          inputs[2].value = price;
+          inputs[2].value = formatRibuan(price);
           updateLivePreview();
           return;
         }
@@ -1257,7 +1359,7 @@
       return Array.from(document.querySelectorAll('#items-container > div'), row => {
         const inputs = row.querySelectorAll('input');
         const qty = inputs[1].value === '' ? 1 : toNumber(inputs[1].value, 1e5);
-        return { name: inputs[0].value.trim(), qty, sub: Math.round(qty * toNumber(inputs[2].value)) };
+        return { name: inputs[0].value.trim(), qty, sub: Math.round(qty * toRupiah(inputs[2].value)) };
       });
     }
 
@@ -1265,7 +1367,7 @@
       const subtotal = readItemRows().reduce((sum, it) => sum + it.sub, 0);
       const discType = document.getElementById('nota-disc-type').value;
       const rawDisc = document.getElementById('nota-disc-val').value;
-      const discVal = discType === 'pct' ? toNumber(rawDisc, 100) : toRupiah(rawDisc);
+      const discVal = discType === 'pct' ? toNumber(rawDisc.replace(',', '.'), 100) : toRupiah(rawDisc);
       const discAmt = discType === 'pct' ? Math.round(subtotal * discVal / 100) : Math.min(subtotal, discVal);
       return { subtotal, discType, discVal, discAmt, total: subtotal - discAmt };
     }
@@ -1274,7 +1376,7 @@
       const calc = calculateCurrentTotals();
       const paidInput = document.getElementById('money-paid');
       if (type === 'exact') {
-        paidInput.value = calc.total;
+        paidInput.value = formatRibuan(calc.total);
       } else if (type === 'reset') {
         paidInput.value = 0;
       }
@@ -1284,7 +1386,7 @@
     function addQuickPaid(amount) {
       const paidInput = document.getElementById('money-paid');
       const current = toRupiah(paidInput.value);
-      paidInput.value = current + amount;
+      paidInput.value = formatRibuan(current + amount);
       updateLivePreview();
     }
 
@@ -1349,7 +1451,7 @@
       const biz = getProfile();
       const st = readFormState();
       const kurangBayar = st.status === 'LUNAS' && st.sisa > 0;
-      if (st.paymentMethod === 'QRIS' && st.status === 'LUNAS') document.getElementById('money-paid').value = st.total;
+      if (st.paymentMethod === 'QRIS' && st.status === 'LUNAS') document.getElementById('money-paid').value = formatRibuan(st.total);
 
       document.getElementById('prev-biz-name').innerText = biz.name;
       document.getElementById('prev-biz-wa').innerText = 'WA: +' + biz.phone;
@@ -1421,17 +1523,14 @@
       const qrisImgSrc = biz.qris || './qris.png';
       const adaSisa = st.status === 'DP' && st.sisa > 0;
       const bayarQris = st.status === 'LUNAS' && st.paymentMethod === 'QRIS' && st.total > 0;
-      // QRIS untuk pembayaran di kasir tidak ikut PNG/cetak supaya pelanggan tidak membayar dua kali.
-      qrisContainer.toggleAttribute('data-html2canvas-ignore', !adaSisa);
-      qrisContainer.classList.toggle('no-print', !adaSisa);
       qrisContainer.classList.toggle('hidden', !adaSisa && !bayarQris);
       qrisContainer.innerHTML = adaSisa || bayarQris ? `
           <div class="mt-4 p-2 rounded-xl bg-orange-50 border border-orange-200 text-center font-sans max-w-xs mx-auto">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600 mt-1">${adaSisa ? 'SISA PELUNASAN TAGIHAN' : 'SCAN UNTUK MEMBAYAR'}</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600 mt-1">${adaSisa ? 'SISA PELUNASAN TAGIHAN' : 'PEMBAYARAN QRIS'}</div>
             <div class="text-sm font-extrabold text-zinc-900 mt-1">Rp ${(adaSisa ? st.sisa : st.total).toLocaleString('id-ID')}</div>
             <div class="text-xs font-semibold text-zinc-700 mt-1">${escapeHtml(biz.bank)}</div>
             <img src="${qrisImgSrc}" alt="QRIS" class="w-full max-w-[280px] h-auto mx-auto my-3 rounded-xl border bg-white p-1 shadow-sm" onerror="this.onerror=null; this.src='./qris.png';">
-            <p class="text-[11px] text-zinc-500 mt-1">${adaSisa ? 'Scan QRIS atau transfer sesuai tagihan lalu kirim bukti bayar ke WhatsApp kami.' : 'Hanya tampil di layar kasir, tidak ikut di gambar nota.'}</p>
+            <p class="text-[11px] text-zinc-500 mt-1">${adaSisa ? 'Scan QRIS atau transfer sesuai tagihan lalu kirim bukti bayar ke WhatsApp kami.' : 'Abaikan QRIS ini jika Anda sudah membayar.'}</p>
           </div>` : '';
     }
 
@@ -1529,8 +1628,8 @@
         if (!found) return;
         document.getElementById('edit-dp-nota').value = found.noNota;
         document.getElementById('edit-dp-cust').value = found.custName;
-        document.getElementById('edit-dp-total').value = found.total;
-        document.getElementById('edit-dp-paid').value = amountPaid(found);
+        document.getElementById('edit-dp-total').value = formatRibuan(found.total);
+        document.getElementById('edit-dp-paid').value = formatRibuan(amountPaid(found));
         document.getElementById('dp-edit-modal').classList.remove('hidden');
       });
     }
@@ -1773,12 +1872,17 @@
       const st = saveCurrentNota('kirim');
       if (!st) return;
       const biz = getProfile();
+      if (biz.qris && !biz.qrisText) {
+        // QRIS yang diunggah sebelum fitur ini ada: baca kodenya sekali lalu simpan.
+        biz.qrisText = await readQrisText(biz.qris);
+        if (biz.qrisText) safeSetItem(PROFILE_KEY, JSON.stringify(biz));
+      }
 
       const shortCode = encodeCompact({
         b: biz.name, p: biz.phone, a: biz.address, g: biz.ig, k: biz.bank, th: st.thanks,
         n: st.noNota, d: st.dateStr, tm: st.timeStr, ca: st.cashierName, c: st.custName,
         stot: st.subtotal, damt: st.discAmt, dtype: st.discType, dval: st.discVal,
-        q: biz.qris ? 1 : 0,
+        q: biz.qris ? 1 : 0, qt: biz.qris ? biz.qrisText : '',
         t: st.total, pd: st.paid, ch: st.change, u: st.dp, s: st.sisa, st: st.status, me: st.paymentMethod, i: st.items
       });
       const shareLink = 'https://junizarmaulana.github.io/Notanih/?v=2#n=' + shortCode;
@@ -1887,17 +1991,23 @@
             : `<div class="flex justify-between"><span>1x Layanan / Produk</span><span>Rp ${data.total.toLocaleString('id-ID')}</span></div>`;
 
           // Toko dengan QRIS sendiri: jangan tampilkan qris.png bawaan agar uang tidak salah tujuan.
-          const qrisImgHtml = data.customQris
+          const customQrText = isQrisText(raw.qt) ? raw.qt : '';
+          const qrisImgHtml = customQrText
+            ? `<img src="${qrisToImage(customQrText)}" alt="QRIS" class="w-full max-w-[220px] h-auto mx-auto my-3 rounded-xl border bg-white p-1 shadow-sm"><div class="text-xs font-bold text-zinc-900">QRIS a.n. ${escapeHtml(qrisMerchant(customQrText))}</div>`
+            : data.customQris
             ? ''
             : '<a href="./qris.png" target="_blank" rel="noopener"><img src="./qris.png" alt="QRIS" class="w-full max-w-[280px] h-auto mx-auto my-3 rounded-xl border bg-white p-1 shadow-sm"><span class="no-print text-[11px] font-bold text-orange-600 underline">Buka / simpan QRIS ukuran penuh</span></a>';
-          const payHint = !data.customQris
+          const payHint = isLunas
+            ? 'Abaikan QRIS ini jika Anda sudah membayar.'
+            : !data.customQris || customQrText
             ? 'Scan QRIS atau transfer sesuai tagihan lalu kirim bukti bayar ke WhatsApp kami.'
             : (data.bizBank
               ? 'Transfer sesuai tagihan ke rekening di atas, atau minta QRIS lewat WhatsApp kami.'
               : 'Minta QRIS atau nomor rekening lewat WhatsApp kami.');
-          const qrisBox = !isLunas && data.sisa > 0
+          const qrisBox = (!isLunas && data.sisa > 0) || (raw.me === 'QRIS' && qrisImgHtml)
             ? `<div class="mt-4 p-2 rounded-xl bg-orange-50 border border-orange-200 text-center font-sans max-w-xs mx-auto">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">SISA PELUNASAN TAGIHAN</div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">${isLunas ? 'PEMBAYARAN QRIS' : 'SISA PELUNASAN TAGIHAN'}</div>
+                <div class="text-sm font-extrabold text-zinc-900 mt-1">Rp ${(isLunas ? data.total : data.sisa).toLocaleString('id-ID')}</div>
                 <div class="text-xs font-semibold text-zinc-700 mt-1">${data.bizBank}</div>
                 ${qrisImgHtml}
                 <p class="text-[11px] text-zinc-500 mt-1">${payHint}</p>

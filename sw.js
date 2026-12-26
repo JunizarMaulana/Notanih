@@ -1,4 +1,4 @@
-const CACHE_NAME = 'notanih-pwa-v14';
+const CACHE_NAME = 'notanih-pwa-v15';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,9 @@ const ASSETS = [
   './icons/icon-192.png',
   './vendor/tailwind.css',
   './vendor/html2canvas.min.js',
-  './vendor/xlsx.full.min.js'
+  './vendor/xlsx.full.min.js',
+  './vendor/jsqr.min.js',
+  './vendor/qrcode.min.js'
 ];
 
 // Jika satu file gagal diambil, instalasi gagal dan versi lama tetap dipakai.
