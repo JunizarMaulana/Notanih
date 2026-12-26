@@ -135,7 +135,7 @@ npx tailwindcss@3 --content index.html -o vendor/tailwind.css --minify
 
 WA Gateway (Kirim Otomatis dari Laptop)
 
-Jalankan `npm start` di folder wa-gateway, lalu tempel isi gateway-token.txt ke Profil Usaha → Token WA Gateway. Kirim otomatis hanya bekerja di laptop yang menjalankan gateway; di HP, nota dibuka lewat WhatsApp biasa. Jangan commit gateway-token.txt atau folder auth_info.
+Jalankan `npm start` di folder wa-gateway. Tidak perlu mengisi token. Kirim otomatis hanya bekerja di laptop yang menjalankan gateway; di HP, nota dibuka lewat WhatsApp biasa. Jangan commit folder auth_info.
 
 Uji Lokal Sebelum Push
 

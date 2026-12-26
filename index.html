@@ -657,10 +657,6 @@
               </div>
               <p class="text-[11px] text-zinc-500 mt-1">QRIS yang diunggah akan tampil di struk dan di link nota pelanggan. Jika kosong, yang dipakai adalah QRIS bawaan (qris.png).</p>
             </div>
-            <div class="sm:col-span-2">
-              <label class="block text-zinc-400 mb-1">Token WA Gateway (isi file gateway-token.txt, kosongkan jika tidak memakai gateway)</label>
-              <input type="password" id="gateway-token" autocomplete="off" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white font-mono focus:outline-none focus:border-orange-500" />
-            </div>
           </div>
         </div>
 
@@ -857,7 +853,7 @@
     const HISTORY_KEY = 'notanih_transactions_v4';
     const PIN_KEY = 'notanih_admin_pin';
     const CASHIER_KEY = 'notanih_active_cashier';
-    const GATEWAY_TOKEN_KEY = 'notanih_gateway_token';
+    localStorage.removeItem('notanih_gateway_token'); // sisa versi lama, token tidak dipakai lagi
     const DEFAULT_SENDER_WA = '6289671996032';
     const SALT = 'NOTANIH_JM_2026_SEC';
     let isUnlocked = false;
@@ -1214,7 +1210,6 @@
     function saveProfileData() {
       const p = getProfile();
       if (!safeSetItem(PROFILE_KEY, JSON.stringify(p))) return;
-      if (!safeSetItem(GATEWAY_TOKEN_KEY, document.getElementById('gateway-token').value.trim())) return;
       updateLivePreview();
       alert('✅ Profil usaha, IG, alamat, logo & QRIS berhasil disimpan!');
     }
@@ -1964,9 +1959,9 @@
         ? `https://api.whatsapp.com/send?phone=${st.custPhone}&text=${encodeURIComponent(fullMessage)}`
         : `https://api.whatsapp.com/send?text=${encodeURIComponent(fullMessage)}`;
 
-      // Tanpa token (misalnya di HP) langsung buka WhatsApp, supaya tidak dianggap popup.
-      const gatewayToken = localStorage.getItem(GATEWAY_TOKEN_KEY) || '';
-      if (!st.custPhone || !gatewayToken) return openWhatsApp(waUrl);
+      // Gateway hanya ada di laptop. Di HP langsung buka WhatsApp, supaya tidak dianggap popup.
+      const isPhone = navigator.userAgentData?.mobile ?? /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+      if (!st.custPhone || isPhone) return openWhatsApp(waUrl);
 
       let imageBase64 = '';
       try {
@@ -1974,11 +1969,11 @@
         imageBase64 = canvas.toDataURL('image/png');
       } catch(e) {}
 
-      let reason = 'WA Gateway tidak aktif.';
+      let reason = 'WA Gateway di laptop belum dijalankan.';
       try {
         const res = await fetch('http://localhost:3000/send-nota', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Gateway-Token': gatewayToken },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ phone: st.custPhone, message: fullMessage, imageBase64 }),
           signal: AbortSignal.timeout(30000)
         });
@@ -2151,7 +2146,6 @@
       ['name', 'phone', 'address', 'ig', 'bank', 'thanks'].forEach(k => {
         if (typeof saved[k] === 'string') document.getElementById('biz-' + k).value = saved[k];
       });
-      document.getElementById('gateway-token').value = localStorage.getItem(GATEWAY_TOKEN_KEY) || '';
       if (saved.qris) document.getElementById('qris-status-text').innerText = '✓ QRIS Tersimpan';
 
       checkActiveCashier();
