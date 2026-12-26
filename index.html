@@ -60,6 +60,21 @@
       box-shadow: 0 12px 24px -8px rgba(249, 115, 22, 0.55);
     }
 
+    /* html2canvas mengukur huruf lewat <img> sementara di body; tanpa ini teks turun menimpa garis. */
+    body > div:not([id]):not([class]) > img { display: inline !important; }
+
+    /* Animasi halus: hanya gerakan, tidak mengubah warna atau ukuran akhir */
+    button, .preset-card { -webkit-tap-highlight-color: transparent; }
+    button:active, .btn-orange:active, .preset-card:active { transform: scale(0.96); }
+    button:not(.btn-orange), a.btn-orange { transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease; }
+    input, select { transition: border-color 0.2s ease, background-color 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    #login-modal, #guide-modal, #dp-edit-modal, #overlay-modal { animation: fadeIn 0.2s ease both; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto !important; }
+    }
+
     /* Carousel Horizontal Scrollbar Hide */
     #service-carousel::-webkit-scrollbar { display: none; }
     #service-carousel { -ms-overflow-style: none; scrollbar-width: none; }
@@ -252,7 +267,7 @@
 
   <!-- ================= MODAL UMUM (BUKTI BAYAR / BUKA WHATSAPP) ================= -->
   <div id="overlay-modal" class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="bg-white text-zinc-900 w-full max-w-md rounded-3xl p-6 shadow-2xl max-h-[90vh] flex flex-col">
+    <div class="bg-white text-zinc-900 w-full max-w-md rounded-3xl p-6 shadow-2xl animate-reveal max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between mb-4">
         <h3 id="overlay-title" class="text-lg font-extrabold"></h3>
         <button type="button" onclick="closeOverlay()" aria-label="Tutup" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold flex items-center justify-center">✕</button>
@@ -682,7 +697,7 @@
 
             <div class="text-[11px] space-y-1">
               <div class="flex justify-between"><span>NO. NOTA</span><strong id="prev-no">INV-001</strong></div>
-              <div class="flex justify-between"><span>TANGGAL / JAM</span><span id="prev-date-time">-</span></div>
+              <div class="flex justify-between"><span class="whitespace-nowrap mr-3">TANGGAL / JAM</span><span id="prev-date-time" class="text-right">-</span></div>
               <div class="flex justify-between"><span>PELAYAN</span><strong id="prev-cashier">-</strong></div>
               <div class="flex justify-between"><span>PELANGGAN</span><strong id="prev-cust">Pelanggan</strong></div>
               <div class="flex justify-between"><span>STATUS</span><strong id="prev-status" class="text-emerald-700">LUNAS</strong></div>
@@ -725,7 +740,7 @@
 
             <div class="text-center font-extrabold tracking-widest text-sm">THANK YOU</div>
             <p id="prev-thanks" class="text-center text-[10px] text-zinc-600 mt-1 leading-snug">Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan.</p>
-            <svg class="mx-auto my-3 w-full max-w-[220px] h-[38px]" viewBox="0 0 220 38" xmlns="http://www.w3.org/2000/svg" aria-label="Barcode"><rect width="220" height="38" fill="#ffffff"/><path d="M6 4h3v30H6zm6 0h2v30h-2zm5 0h4v30h-4zm7 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h1v30h-1zm4 0h5v30h-5zm8 0h2v30h-2zm5 0h3v30h-3zm6 0h1v30h-1zm4 0h2v30h-2zm5 0h4v30h-4zm7 0h2v30h-2zm5 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h4v30h-4zm7 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h3v30h-3zm6 0h1v30h-1zm4 0h4v30h-4z" fill="#18181b"/></svg>
+            <img class="mx-auto my-3 w-full max-w-[220px] h-[38px]" alt="Barcode" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='880' height='136' viewBox='0 2 220 34' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 2h3v34h-3zM5 2h1v34h-1zM8 2h2v34h-2zM13 2h4v34h-4zM19 2h1v34h-1zM23 2h2v34h-2zM27 2h3v34h-3zM33 2h1v34h-1zM36 2h4v34h-4zM43 2h2v34h-2zM47 2h1v34h-1zM50 2h3v34h-3zM56 2h2v34h-2zM60 2h1v34h-1zM64 2h4v34h-4zM70 2h2v34h-2zM75 2h1v34h-1zM78 2h3v34h-3zM83 2h2v34h-2zM88 2h1v34h-1zM91 2h4v34h-4zM97 2h3v34h-3zM103 2h2v34h-2zM107 2h2v34h-2zM111 2h2v34h-2zM115 2h2v34h-2zM120 2h3v34h-3zM125 2h4v34h-4zM131 2h1v34h-1zM135 2h2v34h-2zM139 2h3v34h-3zM144 2h1v34h-1zM148 2h2v34h-2zM152 2h4v34h-4zM159 2h1v34h-1zM162 2h2v34h-2zM167 2h3v34h-3zM172 2h1v34h-1zM175 2h2v34h-2zM180 2h4v34h-4zM186 2h1v34h-1zM190 2h3v34h-3zM195 2h2v34h-2zM200 2h1v34h-1zM203 2h4v34h-4zM210 2h2v34h-2zM214 2h1v34h-1zM217 2h3v34h-3z' fill='%2318181b'/%3E%3C/svg%3E">
             <div class="text-center text-[9px] text-zinc-500 mb-2">NOTA DIGITAL • NOTANIH PWA</div>
             <div id="prev-qris-container" class="hidden w-full"></div>
           </div>
@@ -931,6 +946,38 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
+    }
+
+    // Animasi memakai Web Animations API supaya tidak ikut terekam di gambar PNG nota.
+    const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    function animate(el, frames, duration = 400, delay = 0) {
+      if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      el.animate(frames, { duration, delay, easing: EASE_OUT, fill: 'backwards' });
+    }
+
+    function animateIn(el, delay = 0) {
+      animate(el, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 450, delay);
+    }
+
+    // Isi teks angka, dan beri denyut kecil hanya jika nilainya berubah.
+    function setAmount(id, text) {
+      const el = document.getElementById(id);
+      if (el.innerText === text) return;
+      el.innerText = text;
+      animate(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], 320);
+    }
+
+    // Bagian halaman muncul halus sekali saat digulir masuk layar.
+    function setupScrollReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      const seen = new IntersectionObserver((entries) => {
+        entries.filter(en => en.isIntersecting).forEach((en, i) => {
+          seen.unobserve(en.target);
+          animateIn(en.target, i * 60);
+        });
+      });
+      document.querySelectorAll('.preset-card, #workspace-section > div:first-child > div, #receipt-column .printer-slot, #receipt-preview, #tracker-section > div, #tracker-section > footer')
+        .forEach(el => seen.observe(el));
     }
 
     // Carousel Scroll Helper
@@ -1321,6 +1368,7 @@
         <button type="button" onclick="this.parentElement.remove(); updateLivePreview();" class="col-span-1 text-zinc-400 hover:text-rose-600 font-bold text-sm text-center">×</button>
       `;
       container.appendChild(row);
+      animateIn(row);
       updateLivePreview();
     }
 
@@ -1343,8 +1391,10 @@
     function handleStatusChange() {
       const st = document.getElementById('nota-status').value;
       const dpBox = document.getElementById('dp-input-box');
-      if (st === 'DP') dpBox.classList.remove('hidden');
-      else {
+      if (st === 'DP') {
+        dpBox.classList.remove('hidden');
+        animateIn(dpBox);
+      } else {
         dpBox.classList.add('hidden');
         document.getElementById('nota-dp').value = 0;
       }
@@ -1486,8 +1536,8 @@
         discRow.classList.add('hidden');
       }
 
-      document.getElementById('prev-total').innerText = 'Rp ' + st.total.toLocaleString('id-ID');
-      document.getElementById('hero-total-counter').innerText = 'Rp ' + st.total.toLocaleString('id-ID');
+      setAmount('prev-total', 'Rp ' + st.total.toLocaleString('id-ID'));
+      setAmount('hero-total-counter', 'Rp ' + st.total.toLocaleString('id-ID'));
 
       document.getElementById('prev-paid-label').innerText = 'DIBAYAR (' + st.paymentMethod + ')';
       const paidDisplayAmt = st.status === 'DP' ? st.dp : st.paid;
@@ -1523,6 +1573,7 @@
       const qrisImgSrc = biz.qris || './qris.png';
       const adaSisa = st.status === 'DP' && st.sisa > 0;
       const bayarQris = st.status === 'LUNAS' && st.paymentMethod === 'QRIS' && st.total > 0;
+      if ((adaSisa || bayarQris) && qrisContainer.classList.contains('hidden')) animateIn(qrisContainer);
       qrisContainer.classList.toggle('hidden', !adaSisa && !bayarQris);
       qrisContainer.innerHTML = adaSisa || bayarQris ? `
           <div class="mt-4 p-2 rounded-xl bg-orange-50 border border-orange-200 text-center font-sans max-w-xs mx-auto">
@@ -1604,6 +1655,7 @@
         }
       });
       renderTrackerTable();
+      document.querySelectorAll('#tracker-tbody tr').forEach((tr, i) => i < 15 && animateIn(tr, i * 30));
     }
 
     function markAsLunas(noNota) {
@@ -1697,9 +1749,9 @@
           sumSisa += Number(tx.sisa) || 0;
         }
       });
-      document.getElementById('summary-total-all').innerText = 'Rp ' + sumAll.toLocaleString('id-ID');
-      document.getElementById('summary-total-paid').innerText = 'Rp ' + sumPaid.toLocaleString('id-ID');
-      document.getElementById('summary-total-sisa').innerText = 'Rp ' + sumSisa.toLocaleString('id-ID');
+      setAmount('summary-total-all', 'Rp ' + sumAll.toLocaleString('id-ID'));
+      setAmount('summary-total-paid', 'Rp ' + sumPaid.toLocaleString('id-ID'));
+      setAmount('summary-total-sisa', 'Rp ' + sumSisa.toLocaleString('id-ID'));
 
       const filtered = list.filter(tx => {
         if (currentTrackerFilter === 'dp') return tx.status !== 'LUNAS';
@@ -1853,11 +1905,18 @@
       if (saveCurrentNota('cetak')) window.print();
     }
 
+    // Tunggu logo dan QRIS selesai dimuat supaya gambar nota tidak bergaris atau terpotong.
+    async function captureReceipt() {
+      const el = document.getElementById('receipt-preview');
+      await Promise.all(Array.from(el.querySelectorAll('img'), img => img.decode().catch(() => {})));
+      return html2canvas(el, { scale: 2, useCORS: true });
+    }
+
     async function downloadReceiptPng() {
       const st = saveCurrentNota('png');
       if (!st) return;
       try {
-        const canvas = await html2canvas(document.getElementById('receipt-preview'), { scale: 2, useCORS: true });
+        const canvas = await captureReceipt();
         const a = document.createElement('a');
         a.download = st.noNota.replace(/[^\w.-]+/g, '-') + '.png';
         a.href = canvas.toDataURL('image/png');
@@ -1911,7 +1970,7 @@
 
       let imageBase64 = '';
       try {
-        const canvas = await html2canvas(document.getElementById('receipt-preview'), { scale: 2, useCORS: true });
+        const canvas = await captureReceipt();
         imageBase64 = canvas.toDataURL('image/png');
       } catch(e) {}
 
@@ -2042,7 +2101,7 @@
                   <div class="border-t-2 border-dashed border-zinc-400 my-3"></div>
                   <div class="text-xs space-y-1">
                     <div class="flex justify-between"><span>NO. NOTA</span><strong>${data.noNota}</strong></div>
-                    <div class="flex justify-between"><span>TANGGAL / JAM</span><span>${data.date} ${data.time}</span></div>
+                    <div class="flex justify-between"><span class="whitespace-nowrap mr-3">TANGGAL / JAM</span><span class="text-right">${data.date} ${data.time}</span></div>
                     <div class="flex justify-between"><span>PELAYAN</span><strong>${data.cashierName}</strong></div>
                     <div class="flex justify-between"><span>PELANGGAN</span><strong>${data.custName}</strong></div>
                     <div class="flex justify-between"><span>STATUS</span><strong class="${isLunas ? 'text-emerald-700' : 'text-orange-600'}">${isLunas ? 'LUNAS' : 'DP (Rp ' + data.dp.toLocaleString('id-ID') + ')'}</strong></div>
@@ -2061,7 +2120,7 @@
                   <div class="border-t-2 border-dashed border-zinc-400 my-4"></div>
                   <div class="text-center font-extrabold tracking-widest text-base">THANK YOU</div>
                   <p class="text-center text-[10px] text-zinc-600 mt-1 leading-snug">${data.thanks}</p>
-                  <svg class="mx-auto my-3 w-full max-w-[220px] h-[38px]" viewBox="0 0 220 38" xmlns="http://www.w3.org/2000/svg" aria-label="Barcode"><rect width="220" height="38" fill="#ffffff"/><path d="M6 4h3v30H6zm6 0h2v30h-2zm5 0h4v30h-4zm7 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h1v30h-1zm4 0h5v30h-5zm8 0h2v30h-2zm5 0h3v30h-3zm6 0h1v30h-1zm4 0h2v30h-2zm5 0h4v30h-4zm7 0h2v30h-2zm5 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h4v30h-4zm7 0h1v30h-1zm4 0h3v30h-3zm6 0h2v30h-2zm5 0h3v30h-3zm6 0h1v30h-1zm4 0h4v30h-4z" fill="#18181b"/></svg>
+                  <img class="mx-auto my-3 w-full max-w-[220px] h-[38px]" alt="Barcode" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='880' height='136' viewBox='0 2 220 34' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 2h3v34h-3zM5 2h1v34h-1zM8 2h2v34h-2zM13 2h4v34h-4zM19 2h1v34h-1zM23 2h2v34h-2zM27 2h3v34h-3zM33 2h1v34h-1zM36 2h4v34h-4zM43 2h2v34h-2zM47 2h1v34h-1zM50 2h3v34h-3zM56 2h2v34h-2zM60 2h1v34h-1zM64 2h4v34h-4zM70 2h2v34h-2zM75 2h1v34h-1zM78 2h3v34h-3zM83 2h2v34h-2zM88 2h1v34h-1zM91 2h4v34h-4zM97 2h3v34h-3zM103 2h2v34h-2zM107 2h2v34h-2zM111 2h2v34h-2zM115 2h2v34h-2zM120 2h3v34h-3zM125 2h4v34h-4zM131 2h1v34h-1zM135 2h2v34h-2zM139 2h3v34h-3zM144 2h1v34h-1zM148 2h2v34h-2zM152 2h4v34h-4zM159 2h1v34h-1zM162 2h2v34h-2zM167 2h3v34h-3zM172 2h1v34h-1zM175 2h2v34h-2zM180 2h4v34h-4zM186 2h1v34h-1zM190 2h3v34h-3zM195 2h2v34h-2zM200 2h1v34h-1zM203 2h4v34h-4zM210 2h2v34h-2zM214 2h1v34h-1zM217 2h3v34h-3z' fill='%2318181b'/%3E%3C/svg%3E">
                   <div class="text-center text-[9px] text-zinc-500 mb-2">NOTA DIGITAL • NOTANIH PWA</div>
                   ${qrisBox}
                 </div>
@@ -2074,6 +2133,12 @@
                 <div class="no-print mt-4 text-center text-xs text-zinc-600">Designed by <strong>Junizar Maulana</strong> • <span class="text-orange-600 font-bold">${data.bizIg}</span></div>
               </div>
             </div>`;
+          // Struk "keluar" dari slot printer.
+          animate(document.querySelector('.thermal-paper'), [
+            { clipPath: 'inset(0 -40px 100% -40px)', transform: 'translateY(-16px)' },
+            { clipPath: 'inset(0 -40px -60px -40px)', transform: 'none' }
+          ], 1100);
+          animateIn(document.querySelector('.receipt-page .no-print'), 700);
           return;
         } catch(e) {
           document.body.innerHTML = '<div class="min-h-screen flex items-center justify-center bg-zinc-100 p-6"><div class="max-w-md bg-white p-6 rounded-2xl shadow text-center border border-rose-200"><h2 class="text-lg font-bold text-rose-600">Tautan Nota Tidak Valid</h2><p class="text-xs text-zinc-600 mt-2">Tautan telah dimodifikasi atau rusak.</p><a href="./" class="inline-block mt-4 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold">Kembali ke Notanih</a></div></div>';
@@ -2092,6 +2157,7 @@
       checkActiveCashier();
       resetFormNota();
       renderTrackerTable();
+      setupScrollReveal();
     });
   </script>
 </body>
