@@ -1,6 +1,6 @@
 # 🧾 Notanih — Aplikasi Nota Digital & Kasir PWA
 
-**Notanih** adalah aplikasi kasir dan nota digital berbasis web (PWA) yang ringan, bisa dipasang di HP maupun laptop, mendukung pembayaran **LUNAS & DP**, **diskon**, **QRIS**, serta link nota digital pendek (`?n=...`) yang rapi untuk dikirim ke pelanggan lewat WhatsApp.
+**Notanih** adalah aplikasi kasir dan nota digital berbasis web (PWA) yang ringan, bisa dipasang di HP maupun laptop, mendukung pembayaran **LUNAS & DP**, **diskon**, **QRIS**, serta link nota digital pendek (`#n=...`) yang rapi untuk dikirim ke pelanggan lewat WhatsApp.
 
 🌐 **Link Aplikasi Live:** https://junizarmaulana.github.io/Notanih/  
 📦 **Halaman Rilis:** https://github.com/JunizarMaulana/Notanih/releases  
@@ -10,7 +10,7 @@
 
 ## ✨ Fitur Utama
 - ⚡ **Live Thermal Receipt:** Pratinjau struk langsung berubah saat kamu mengetik.
-- 🔗 **URL Nota Digital Pendek (`?n=...`):** Tanpa Base64 panjang sehingga aman dan rapi dikirim ke WhatsApp.
+- 🔗 **URL Nota Digital Pendek (`#n=...`):** Tanpa Base64 panjang sehingga aman dan rapi dikirim ke WhatsApp.
 - 🧮 **Perhitungan Otomatis:** Mendukung `SUBTOTAL`, `DISKON`, `TOTAL AKHIR`, `LUNAS`, dan `DP` (beserta sisa tagihan).
 - 💳 **QRIS & Logo Statis:** Otomatis memuat `./logo.svg` dan `./qris.png` langsung di dalam kertas struk.
 - 👤 **Login Kasir / Pelayan:** Menggunakan **PIN Universal `2026`** (default nama pelayan: **`JM`**).
@@ -22,8 +22,11 @@
 ## 📁 Struktur File Utama
 ```text
 Notanih/
-├── index.html   # Kode utama aplikasi, UI, logika hitung, & render nota (?n=...)
-├── sw.js        # Service Worker PWA (cache: notanih-pwa-v11)
+├── index.html   # Kode utama aplikasi, UI, logika hitung, & render nota (#n=...)
+├── sw.js        # Service Worker PWA (mode offline)
+├── manifest.json # Data instalasi PWA
+├── icons/       # Ikon aplikasi PNG
+├── vendor/      # Library lokal: Tailwind CSS (hasil build), html2canvas, SheetJS
 ├── logo.svg     # Logo bisnis default (fallback setelah localStorage)
 ├── qris.png     # Gambar QRIS statis untuk pelunasan tagihan
 └── README.md    # Dokumentasi panduan ini
@@ -65,7 +68,7 @@ Cek hasil akhirnya pada pratinjau Live Thermal Receipt.
 
 Kirim ke Pelanggan / Cetak
 
-Tekan tombol Kirim ke WhatsApp atau salin link nota digital (?n=...).
+Tekan tombol Kirim ke WhatsApp atau salin link nota digital (#n=...).
 
 Pelanggan akan melihat struk lengkap beserta gambar QRIS di dalam kertas struk untuk sisa pelunasan (jika status DP).
 
@@ -115,7 +118,7 @@ PowerShell
 cd C:\Users\THINKPAD\Notanih
 Edit File yang Diperlukan
 
-index.html — untuk mengubah tampilan, logika perhitungan, default pelayan (CASHIER_KEY || 'JM'), atau render nota digital (?n=...).
+index.html — untuk mengubah tampilan, logika perhitungan, default pelayan (CASHIER_KEY || 'JM'), atau render nota digital (#n=...).
 
 logo.svg — ganti dengan logo bisnis baru (gunakan nama file yang sama).
 
@@ -123,7 +126,16 @@ qris.png — ganti dengan gambar QRIS baru (gunakan nama file yang sama, pastika
 
 Wajib Naikkan Versi Cache PWA (sw.js)
 
-Setiap kali selesai mengubah index.html, logo.svg, atau qris.png, naikkan angka versi CACHE_NAME di sw.js (misalnya dari notanih-pwa-v11 ke notanih-pwa-v12) agar HP pelanggan otomatis memuat versi terbaru.
+Setiap kali selesai mengubah index.html, logo.svg, atau qris.png, naikkan angka versi CACHE_NAME di sw.js (misalnya dari notanih-pwa-v14 ke notanih-pwa-v15) agar HP pelanggan otomatis memuat versi terbaru.
+
+Bangun Ulang CSS Jika Mengubah Class Tailwind
+
+PowerShell
+npx tailwindcss@3 --content index.html -o vendor/tailwind.css --minify
+
+WA Gateway (Kirim Otomatis dari Laptop)
+
+Jalankan `npm start` di folder wa-gateway, lalu tempel isi gateway-token.txt ke Profil Usaha → Token WA Gateway. Kirim otomatis hanya bekerja di laptop yang menjalankan gateway; di HP, nota dibuka lewat WhatsApp biasa. Jangan commit gateway-token.txt atau folder auth_info.
 
 Uji Lokal Sebelum Push
 
@@ -131,13 +143,13 @@ PowerShell
 python -m http.server 8000
 Buka http://localhost:8000 lalu tekan Ctrl + F5.
 
-Uji skenario DP + Diskon + QRIS, lalu buka link ?n=... di tab Incognito untuk memastikan logo, QRIS, alamat, dan angka sudah sama persis.
+Uji skenario DP + Diskon + QRIS, lalu buka link #n=... di tab Incognito untuk memastikan logo, QRIS, alamat, dan angka sudah sama persis.
 
 Commit & Push ke GitHub
 
 PowerShell
 git status
-git add index.html sw.js logo.svg qris.png README.md
+git add index.html sw.js manifest.json logo.svg qris.png icons vendor README.md .gitignore
 git commit -m "feat: deskripsi singkat perubahan"
 git push origin main
 Buat Rilis Baru (Opsional, Saat Ada Versi Baru)
@@ -145,7 +157,7 @@ Buat Rilis Baru (Opsional, Saat Ada Versi Baru)
 PowerShell
 git tag -a v1.0.1 -m "Notanih v1.0.1"
 git push origin v1.0.1
-Compress-Archive -Path index.html, sw.js, logo.svg, qris.png, README.md -DestinationPath Notanih-v1.0.1.zip -Force
+Compress-Archive -Path index.html, sw.js, manifest.json, logo.svg, qris.png, icons, vendor, README.md -DestinationPath Notanih-v1.0.1.zip -Force
 Buka GitHub → Releases → Draft a new release → pilih tag baru → lampirkan .zip → Publish release.
 
 ❓ Pemecahan Masalah Singkat

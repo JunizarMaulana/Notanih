@@ -1,44 +1,55 @@
-const CACHE_NAME = 'notanih-pwa-v12';
+const CACHE_NAME = 'notanih-pwa-v14';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './logo.svg',
+  './qris.png',
+  './icons/icon-192.png',
+  './vendor/tailwind.css',
+  './vendor/html2canvas.min.js',
+  './vendor/xlsx.full.min.js'
 ];
 
+// Jika satu file gagal diambil, instalasi gagal dan versi lama tetap dipakai.
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS).catch(() => {});
-    })
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    })
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith('notanih-') && key !== CACHE_NAME).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.claim();
 });
 
 self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  // Halaman: utamakan jaringan supaya selalu versi terbaru, pakai cache saat offline.
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match('./index.html')));
+    return;
+  }
+
+  // Aset: tampilkan dari cache, lalu perbarui cache di belakang layar.
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      return cached || fetch(e.request).then((res) => {
+    caches.open(CACHE_NAME).then((cache) => cache.match(req).then((cached) => {
+      const fresh = fetch(req).then((res) => {
+        if (res.ok) cache.put(req, res.clone());
         return res;
-      }).catch(() => {
-        if (e.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
       });
-    })
+      if (!cached) return fresh;
+      e.waitUntil(fresh.catch(() => {}));
+      return cached;
+    }))
   );
 });
