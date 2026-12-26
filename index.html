@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:3000; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notanih — Smart Digital Receipt & PWA Portal</title>
+  <title>Notanih - Nota Digital</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23231f20'/%3E%3Cpath d='M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z' fill='%23f97316'/%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231f20">
@@ -51,7 +51,7 @@
     }
 
     .btn-orange {
-      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      background: #f2650f;
       color: #ffffff;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -174,18 +174,17 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <!-- ================= MODAL LOGIN PELAYAN / KASIR (PIN UNIVERSAL 2026) ================= -->
+  <!-- ================= MODAL LOGIN KASIR ================= -->
   <div id="login-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
     <div class="bg-zinc-900 text-white w-full max-w-md rounded-3xl p-6 sm:p-8 border border-orange-500/40 shadow-2xl animate-reveal">
       <div class="flex items-center gap-3 mb-5">
-        <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/30">
+        <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center">
           <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v2H9V7a3 3 0 0 1 3-3zm0 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
           </svg>
         </div>
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-orange-400">Portal Kasir Notanih</span>
-          <h2 class="text-xl font-extrabold text-white">Login Pelayan / Kasir</h2>
+          <h2 class="text-xl font-extrabold text-white">Masuk Kasir</h2>
         </div>
       </div>
 
@@ -200,7 +199,7 @@
           <p class="text-[11px] text-zinc-500 mt-1">Tanyakan PIN kasir kepada pemilik usaha.</p>
         </div>
         <button type="submit" class="btn-orange w-full py-3.5 rounded-xl font-extrabold text-sm shadow-lg cursor-pointer mt-2">
-          Mulai Tugas Kasir
+          Masuk
         </button>
       </form>
     </div>
@@ -211,28 +210,27 @@
     <div class="bg-white text-zinc-900 w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-2xl animate-reveal max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-zinc-200 pb-4 mb-4">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-orange-500">Pusat Bantuan &amp; Panduan</span>
-          <h2 class="text-xl font-extrabold">Panduan Operasional Notanih</h2>
+          <h2 class="text-xl font-extrabold">Panduan Notanih</h2>
         </div>
         <button type="button" onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold flex items-center justify-center">✕</button>
       </div>
 
       <div class="space-y-4 overflow-y-auto flex-1 pr-1 text-xs text-zinc-600 leading-relaxed">
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">1. Cara Membuat Nota &amp; Kirim WhatsApp</h4>
-          <p>Isi nama pelanggan, pilih status (Lunas atau DP), masukkan item layanan di baris transaksi, serta atur diskon (Rp / %), lalu klik "Kirim Otomatis ke WhatsApp" atau simpan sebagai PNG.</p>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Membuat dan mengirim nota</h4>
+          <p>Isi nama dan nomor WhatsApp pelanggan, pilih Lunas atau DP, lalu masukkan item dan diskonnya. Tekan "Kirim Otomatis ke WhatsApp", atau simpan struknya sebagai PNG.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">2. Pengelolaan DP &amp; Sisa Pelunasan</h4>
-          <p>Jika memilih status DP, masukkan nominal uang muka yang sudah dibayar. Sistem otomatis menghitung sisa tagihan dan mencatatnya ke menu Pantauan DP untuk dikelola (Edit, Tandai Lunas, Hapus) beserta kalkulasi total otomatis.</p>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Nota DP</h4>
+          <p>Isi uang muka yang sudah dibayar. Sisa tagihan dihitung sendiri dan nota masuk ke Pantauan DP. Di sana nota bisa diedit, ditandai lunas, atau dihapus.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">3. Instalasi Aplikasi PWA</h4>
-          <p>Buka Notanih di browser Chrome/Edge pada HP atau Laptop, lalu klik tombol "Install Aplikasi" di bagian atas header untuk menjadikannya aplikasi mandiri.</p>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Memasang di HP atau laptop</h4>
+          <p>Buka Notanih di Chrome atau Edge, lalu tekan "Install Aplikasi" di bagian atas.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">4. Laporan Excel &amp; Keamanan PIN</h4>
-          <p>Gunakan tombol Download Excel Bulanan / Tahunan. Akses dilindungi PIN Admin yang Anda buat saat pertama kali dipakai untuk menjaga keamanan data keuangan.</p>
+          <h4 class="font-extrabold text-sm text-zinc-900 mb-1">Laporan Excel dan PIN</h4>
+          <p>Laporan bulanan dan tahunan diunduh dari Pantauan DP. Unduhan meminta PIN Admin yang Anda buat saat pertama kali memakainya.</p>
         </div>
       </div>
     </div>
@@ -291,9 +289,9 @@
             <span class="block h-0.5 w-full bg-zinc-900 group-hover:bg-orange-500 transition"></span>
           </button>
           <div class="flex flex-col gap-10 text-[11px] font-bold text-zinc-400">
-            <button type="button" onclick="scrollToSection('workspace-section')" class="vertical-label hover:text-orange-500 transition">process</button>
-            <button type="button" onclick="scrollToSection('receipt-column')" class="vertical-label text-orange-500">design</button>
-            <button type="button" onclick="scrollToSection('tracker-section')" class="vertical-label hover:text-orange-500 transition">records</button>
+            <button type="button" onclick="scrollToSection('workspace-section')" class="vertical-label hover:text-orange-500 transition">nota</button>
+            <button type="button" onclick="scrollToSection('receipt-column')" class="vertical-label text-orange-500">struk</button>
+            <button type="button" onclick="scrollToSection('tracker-section')" class="vertical-label hover:text-orange-500 transition">tagihan</button>
           </div>
           <span class="w-2 h-2 rounded-full bg-orange-500"></span>
         </div>
@@ -302,14 +300,14 @@
         <div class="charcoal-pillar flex-1 px-6 sm:px-10 pt-7 pb-12 flex flex-col justify-between relative">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/30">
+              <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/>
                 </svg>
               </div>
               <span class="text-2xl font-extrabold tracking-tight text-white">notanih<span class="text-orange-500">.</span></span>
             </div>
-            <span id="gateway-badge" class="lg:hidden px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-orange-400 border border-zinc-700">WA READY</span>
+            <span id="gateway-badge" class="lg:hidden px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-orange-400 border border-zinc-700">NOTA WA</span>
           </div>
 
           <!-- Lingkaran Visual Melayang -->
@@ -317,7 +315,7 @@
             <div id="hero-circle-stage" class="circle-stage w-64 h-64 sm:w-72 sm:h-72 lg:w-[325px] lg:h-[325px] rounded-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-black border-[5px] border-orange-500/40 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center p-5 relative select-none overflow-visible">
               
               <span class="absolute -top-3 right-3 sm:right-5 px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-lg z-20">
-                DISAKON + WA
+                DISKON + WA
               </span>
 
               <div class="money-bill-left absolute -left-4 sm:-left-6 top-12 w-16 h-9 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 border border-emerald-300/60 shadow-lg flex items-center justify-between px-2 text-white z-20">
@@ -359,8 +357,8 @@
           </div>
 
           <div class="hidden lg:flex items-center justify-between text-[11px] text-zinc-400">
-            <span>Crafted by <strong class="text-white">Junizar Maulana</strong></span>
-            <span class="text-orange-400 font-mono">v3.3 PORTAL</span>
+            <span>Dibuat oleh <strong class="text-white">Junizar Maulana</strong></span>
+            <span class="text-orange-400 font-mono">v3.3</span>
           </div>
         </div>
       </div>
@@ -397,21 +395,20 @@
 
         <!-- Hero Headline -->
         <div class="my-6 lg:my-8 animate-reveal">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-500 mb-2">Smart Digital Receipt &amp; Diskon Portal</span>
           <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold text-zinc-900 tracking-tight leading-tight">
-            nota digital <span class="text-orange-500">&amp; diskon instan</span>
+            bikin nota, kirim ke WA
           </h1>
           <p class="text-sm text-zinc-500 mt-3 max-w-lg leading-relaxed">
-            Kelola transaksi dengan diskon (Rp/%), upload logo otomatis, status Lunas atau DP, alamat klik ke Google Maps, serta 10+ paket layanan siap geser.
+            Catat transaksi, beri diskon, lalu kirim struknya ke WhatsApp pelanggan. Nota DP dan sisa tagihannya ikut tercatat.
           </p>
 
           <div class="mt-6 flex flex-wrap items-center gap-5">
             <div class="pr-5 border-r border-zinc-200">
               <div class="text-2xl font-extrabold text-orange-500" id="hero-total-counter">Rp 0</div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Total Nota Aktif</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Total nota ini</div>
             </div>
             <button type="button" onclick="scrollToSection('workspace-section')" class="btn-orange px-6 py-3 rounded-xl font-bold text-sm shadow-md cursor-pointer">
-              Buat Nota Sekarang
+              Buat Nota
             </button>
           </div>
         </div>
@@ -419,7 +416,7 @@
         <!-- 10+ Paket Layanan (Horizontal Carousel dengan Geser Halus & Panah - Tanpa Nomor Urut) -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">10+ Paket Layanan Cepat (Geser / Swipe)</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Pilihan Layanan</span>
             <div class="flex gap-1">
               <button onclick="scrollCarousel(-1)" class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center hover:bg-orange-500 transition text-xs font-bold">‹</button>
               <button onclick="scrollCarousel(1)" class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center hover:bg-orange-500 transition text-xs font-bold">›</button>
@@ -438,7 +435,7 @@
             <div onclick="applyPreset('Desain PPT / Poster', 35000)" class="preset-card rounded-2xl p-4 cursor-pointer relative min-w-[160px] sm:min-w-[180px] snap-start flex-shrink-0">
               <div class="text-right text-xs font-bold text-orange-400">Rp 35rb</div>
               <div class="font-bold text-xs text-white mt-1 truncate">Desain PPT / Grafis</div>
-              <div class="text-[10px] text-zinc-400 mt-0.5">Creative Studio</div>
+              <div class="text-[10px] text-zinc-400 mt-0.5">Slide dan poster</div>
             </div>
 
             <!-- 3. Laundry Express -->
@@ -452,7 +449,7 @@
             <div onclick="applyPreset('Pembuatan Web / App', 150000)" class="preset-card rounded-2xl p-4 cursor-pointer relative min-w-[160px] sm:min-w-[180px] snap-start flex-shrink-0">
               <div class="text-right text-xs font-bold text-orange-400">Rp 150rb</div>
               <div class="font-bold text-xs text-white mt-1 truncate">Web &amp; Aplikasi</div>
-              <div class="text-[10px] text-zinc-400 mt-0.5">Digital Solution</div>
+              <div class="text-[10px] text-zinc-400 mt-0.5">Situs dan aplikasi</div>
             </div>
 
             <!-- 5. Desain Poster -->
@@ -466,7 +463,7 @@
             <div onclick="applyPreset('Pembuatan Aplikasi Custom', 300000)" class="preset-card rounded-2xl p-4 cursor-pointer relative min-w-[160px] sm:min-w-[180px] snap-start flex-shrink-0">
               <div class="text-right text-xs font-bold text-orange-400">Rp 300rb</div>
               <div class="font-bold text-xs text-white mt-1 truncate">Aplikasi Custom</div>
-              <div class="text-[10px] text-zinc-400 mt-0.5">Fullstack System</div>
+              <div class="text-[10px] text-zinc-400 mt-0.5">Sesuai pesanan</div>
             </div>
 
             <!-- 7. Jasa Edit Video -->
@@ -494,14 +491,14 @@
             <div onclick="applyPreset('Jasa Maintenance & Debugging', 75000)" class="preset-card rounded-2xl p-4 cursor-pointer relative min-w-[160px] sm:min-w-[180px] snap-start flex-shrink-0">
               <div class="text-right text-xs font-bold text-orange-400">Rp 75rb</div>
               <div class="font-bold text-xs text-white mt-1 truncate">Maintenance &amp; Bug</div>
-              <div class="text-[10px] text-zinc-400 mt-0.5">Perbaikan &amp; Fix</div>
+              <div class="text-[10px] text-zinc-400 mt-0.5">Perbaikan aplikasi</div>
             </div>
           </div>
 
           <!-- Footer Paket Layanan Cepat (Bersih tanpa nomor terpotong) -->
           <div class="flex items-center gap-1.5 mt-3 text-xs font-extrabold text-zinc-600 p-2 bg-zinc-50 rounded-xl border border-zinc-200">
             <span class="w-2.5 h-2.5 rounded-full bg-orange-500 flex-shrink-0"></span>
-            <span class="text-[11px] text-zinc-600">Geser untuk melihat paket lainnya (Pilih paket untuk input cepat ke nota)</span>
+            <span class="text-[11px] text-zinc-600">Tekan salah satu layanan untuk memasukkannya ke nota.</span>
           </div>
         </div>
       </div>
@@ -516,8 +513,7 @@
         <!-- Header Form -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Langkah 01 • Input Data</span>
-            <h2 class="text-xl font-extrabold text-zinc-900">Detail Transaksi &amp; Pelanggan</h2>
+            <h2 class="text-xl font-extrabold text-zinc-900">Data Nota</h2>
           </div>
           <button type="button" onclick="resetFormNota()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">
             + Nota Baru
@@ -527,7 +523,7 @@
         <!-- Data Pelanggan & Status Pembayaran (Lunas / DP) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-zinc-50 p-4 rounded-2xl border border-zinc-200/80">
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">No. Nota Otomatis</label>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">No. Nota</label>
             <input type="text" id="nota-no" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-mono font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
           </div>
           <div>
@@ -541,12 +537,12 @@
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Status Pembayaran</label>
             <select id="nota-status" onchange="handleStatusChange()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
-              <option value="LUNAS">LUNAS (Bayar Penuh)</option>
-              <option value="DP">DP (Uang Muka / Sebagian)</option>
+              <option value="LUNAS">Lunas</option>
+              <option value="DP">DP (uang muka)</option>
             </select>
           </div>
           <div id="dp-input-box" class="sm:col-span-2 hidden">
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-orange-600 mb-1">Nominal DP yang Sudah Dibayar (Rp)</label>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-orange-600 mb-1">DP yang Sudah Dibayar (Rp)</label>
             <input type="text" inputmode="numeric" autocomplete="off" data-money id="nota-dp" value="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-orange-50/60 border border-orange-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
           </div>
         </div>
@@ -557,8 +553,8 @@
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Tipe Diskon</label>
               <select id="nota-disc-type" onchange="handleDiscTypeChange()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
-                <option value="rp">Rp (Nominal)</option>
-                <option value="pct">% (Persen)</option>
+                <option value="rp">Rupiah (Rp)</option>
+                <option value="pct">Persen (%)</option>
               </select>
             </div>
             <div>
@@ -568,8 +564,8 @@
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Metode Pembayaran</label>
               <select id="payment-method" onchange="handlePaymentMethodChange()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500">
-                <option value="Tunai">Tunai (Cash)</option>
-                <option value="QRIS">QRIS Otomatis</option>
+                <option value="Tunai">Tunai</option>
+                <option value="QRIS">QRIS</option>
                 <option value="Transfer">Transfer Bank</option>
               </select>
             </div>
@@ -581,7 +577,7 @@
               <input type="text" inputmode="numeric" autocomplete="off" data-money id="money-paid" value="0" oninput="updateLivePreview()" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-xl text-sm font-bold text-zinc-900 focus:outline-none focus:border-orange-500" />
             </div>
             <div>
-              <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Tombol Cepat Kasir</label>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Isi Cepat</label>
               <div class="flex flex-wrap gap-1">
                 <button type="button" onclick="setQuickPaid('exact')" class="px-2 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-bold shadow-sm hover:bg-orange-600 transition">Uang Pas</button>
                 <button type="button" onclick="addQuickPaid(20000)" class="px-2 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold transition">+20rb</button>
@@ -608,8 +604,7 @@
         <div id="profile-section" class="bg-zinc-900 text-white p-5 rounded-2xl space-y-4">
           <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-orange-400">Pengaturan Usaha &amp; Logo</span>
-              <h3 class="text-sm font-extrabold">Profil, IG, Alamat Maps, Logo &amp; QRIS</h3>
+              <h3 class="text-sm font-extrabold">Profil Usaha</h3>
             </div>
             <button type="button" onclick="saveProfileData()" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition">
               Simpan Profil
@@ -618,15 +613,15 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label class="block text-zinc-400 mb-1">Nama Usaha / Brand</label>
+              <label class="block text-zinc-400 mb-1">Nama Usaha</label>
               <input type="text" id="biz-name" value="Notanih Digital" oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div>
-              <label class="block text-zinc-400 mb-1">No. WA Bisnis Pengirim</label>
+              <label class="block text-zinc-400 mb-1">No. WhatsApp Usaha</label>
               <input type="text" id="biz-phone" value="6289671996032" oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div>
-              <label class="block text-zinc-400 mb-1">Username Instagram (Contoh: @junizar_ml)</label>
+              <label class="block text-zinc-400 mb-1">Instagram</label>
               <input type="text" id="biz-ig" value="@junizar_ml" oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div>
@@ -634,7 +629,7 @@
               <input type="text" id="biz-bank" placeholder="BRI / DANA / SeaBank" oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 mb-1">Nama Jalan / Alamat Usaha (Klik Struk buka Google Maps)</label>
+              <label class="block text-zinc-400 mb-1">Alamat Usaha</label>
               <input type="text" id="biz-address" value="Jl. Jenderal Sudirman No. 45, Balikpapan" oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div>
@@ -645,17 +640,17 @@
               </div>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 mb-1">Teks Ucapan Terima Kasih di Struk</label>
+              <label class="block text-zinc-400 mb-1">Ucapan di Bawah Struk</label>
               <input type="text" id="biz-thanks" value="Terima kasih atas kunjungan & kepercayaan Anda! Semoga hari Anda menyenangkan." oninput="updateLivePreview()" class="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-orange-500" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 mb-1">Upload Gambar QRIS (Muncul saat status DP atau metode QRIS)</label>
+              <label class="block text-zinc-400 mb-1">Gambar QRIS (tampil di nota DP dan pembayaran QRIS)</label>
               <div class="flex flex-wrap items-center gap-3">
                 <input type="file" id="qris-upload" accept="image/*" onchange="handleQrisUpload(this)" class="text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-600 cursor-pointer flex-1 min-w-0" />
                 <button type="button" onclick="resetQrisDefault()" class="px-2.5 py-2 rounded-lg bg-zinc-800 hover:bg-rose-900 text-zinc-300 text-xs font-bold transition">Reset</button>
                 <span id="qris-status-text" class="text-[11px] text-orange-400 font-semibold"></span>
               </div>
-              <p class="text-[11px] text-zinc-500 mt-1">QRIS yang diunggah akan tampil di struk dan di link nota pelanggan. Jika kosong, yang dipakai adalah QRIS bawaan (qris.png).</p>
+              <p class="text-[11px] text-zinc-500 mt-1">QRIS ini tampil di struk dan link nota. Kalau kosong, dipakai QRIS bawaan (qris.png).</p>
             </div>
           </div>
         </div>
@@ -666,8 +661,7 @@
       <div id="receipt-column" class="lg:col-span-5 p-6 sm:p-10 bg-zinc-100/80 flex flex-col items-center justify-between">
         <div class="w-full max-w-sm">
           <div class="no-print text-center mb-4">
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Langkah 02 • Pratinjau Struk</span>
-            <h3 class="text-base font-extrabold text-zinc-900">Live Thermal Receipt</h3>
+            <h3 class="text-base font-extrabold text-zinc-900">Pratinjau Struk</h3>
           </div>
 
           <!-- Slot Mesin Printer -->
@@ -759,24 +753,23 @@
       </div>
     </section>
 
-    <!-- ================= 3. PANTAUAN DP (CRUD LENGKAP & TOTAL OTOMATIS) ================= -->
+    <!-- ================= 3. PANTAUAN DP ================= -->
     <section id="tracker-section" class="p-6 sm:p-10 bg-white">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5 mb-6">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">Langkah 03 • Manajemen &amp; Laporan</span>
           <h2 class="text-xl font-extrabold text-zinc-900 flex items-center gap-2">
-            Pantauan DP &amp; Tagihan (CRUD)
-            <span id="pending-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-600">0 Aktif</span>
+            Pantauan DP &amp; Tagihan
+            <span id="pending-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-600">0 belum lunas</span>
           </h2>
-          <p class="text-xs text-zinc-500 mt-0.5">Kelola penuh data DP, Edit nominal, Tandai Lunas, atau Hapus data • Dilindungi PIN Admin</p>
+          <p class="text-xs text-zinc-500 mt-0.5">Ubah nominal DP, tandai lunas, atau hapus nota. Perlu PIN Admin.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="exportNotanihExcel('bulanan')" class="btn-orange px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-sm">
-            Download Excel Bulanan
+            Unduh Excel Bulanan
           </button>
           <button type="button" onclick="exportNotanihExcel('tahunan')" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-extrabold shadow-sm">
-            Download Excel Tahunan
+            Unduh Excel Tahunan
           </button>
           <button type="button" onclick="changeAdminPin()" class="px-3.5 py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">
             Ubah PIN Admin
@@ -791,11 +784,11 @@
           <div id="summary-total-all" class="text-xl font-extrabold mt-1">Rp 0</div>
         </div>
         <div class="bg-zinc-900 text-white p-4 rounded-2xl shadow-sm border border-zinc-800">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Total Uang Masuk (DP/Lunas)</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Uang Masuk</div>
           <div id="summary-total-paid" class="text-xl font-extrabold mt-1">Rp 0</div>
         </div>
         <div class="bg-zinc-900 text-white p-4 rounded-2xl shadow-sm border border-zinc-800">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-orange-400">Total Sisa Belum Lunas</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-orange-400">Belum Dibayar</div>
           <div id="summary-total-sisa" class="text-xl font-extrabold mt-1">Rp 0</div>
         </div>
       </div>
@@ -803,7 +796,7 @@
       <!-- Filter Cepat Pantauan DP -->
       <div class="flex items-center gap-2 mb-4">
         <button type="button" onclick="setTrackerFilter('all')" id="filter-btn-all" class="px-3 py-1.5 rounded-xl bg-orange-500 text-white text-xs font-bold shadow-sm">Semua</button>
-        <button type="button" onclick="setTrackerFilter('dp')" id="filter-btn-dp" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Belum Lunas / DP</button>
+        <button type="button" onclick="setTrackerFilter('dp')" id="filter-btn-dp" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Belum Lunas</button>
         <button type="button" onclick="setTrackerFilter('lunas')" id="filter-btn-lunas" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Lunas</button>
       </div>
 
@@ -822,7 +815,7 @@
               <th class="py-3 px-4">Sisa Tagihan</th>
               <th class="py-3 px-4">Status</th>
               <th class="py-3 px-4">Bukti QRIS</th>
-              <th class="py-3 px-4 text-right">Aksi CRUD</th>
+              <th class="py-3 px-4 text-right">Aksi</th>
             </tr>
           </thead>
           <tbody id="tracker-tbody" class="text-xs divide-y divide-zinc-100"></tbody>
@@ -837,7 +830,7 @@
               <path d="M5 3a2.5 2.5 0 0 0-2.5 2.5V7H5V5.5h1.5v12A3.5 3.5 0 0 0 10 21h8.5a2.5 2.5 0 0 0 2.5-2.5V17h-8.5v1.5a1 1 0 0 1-2 0v-13A2.5 2.5 0 0 0 8 3H5zm6 4.5h6v1.8h-6V7.5zm0 3.5h6v1.8h-6V11zm0 3.5h3.8v1.8H11v-1.8z"/>
             </svg>
           </span>
-          <span>Designed &amp; Developed by <strong class="text-zinc-900">Junizar Maulana</strong> • Notanih PWA</span>
+          <span>Dibuat oleh <strong class="text-zinc-900">Junizar Maulana</strong></span>
         </div>
         <div class="flex items-center gap-4">
           <a href="https://www.instagram.com/junizar_ml/" target="_blank" class="hover:text-orange-600 font-bold transition">Instagram: @junizar_ml</a>
@@ -867,7 +860,7 @@
         localStorage.setItem(key, value);
         return true;
       } catch(e) {
-        alert('❌ Data GAGAL disimpan karena penyimpanan browser penuh.\n\nDownload Excel dulu sebagai cadangan, lalu hapus nota lama yang memiliki foto bukti.');
+        alert('Data gagal disimpan karena penyimpanan browser penuh.\n\nUnduh Excel dulu sebagai cadangan, lalu hapus nota lama yang memiliki foto bukti.');
         return false;
       }
     }
@@ -889,7 +882,7 @@
       } catch(e) {
         localStorage.setItem(key, raw);
       }
-      alert('⚠️ Data tersimpan rusak dan tidak bisa dibaca. Salinannya disimpan di LocalStorage dengan nama "' + backupKey + '".');
+      alert('Data tersimpan rusak dan tidak bisa dibaca. Salinannya disimpan di LocalStorage dengan nama "' + backupKey + '".');
       return fallback;
     }
 
@@ -911,7 +904,7 @@
       };
       img.onerror = function() {
         URL.revokeObjectURL(url);
-        alert('❌ File gambar tidak bisa dibaca. Gunakan PNG atau JPG.');
+        alert('File gambar tidak bisa dibaca. Gunakan PNG atau JPG.');
       };
       img.src = url;
     }
@@ -1014,18 +1007,18 @@
       const name = document.getElementById('input-cashier-name').value.trim();
       const pin = document.getElementById('input-cashier-pin').value.trim();
       if (!name) {
-        alert('❌ Nama pelayan wajib diisi!');
+        alert('Nama pelayan belum diisi.');
         return;
       }
       if (pin !== '2026') {
-        alert('❌ PIN kasir salah!');
+        alert('PIN kasir salah.');
         return;
       }
       localStorage.setItem(CASHIER_KEY, name);
       document.getElementById('login-modal').classList.add('hidden');
       document.getElementById('nav-cashier-label').textContent = 'Pelayan: ' + name;
       updateLivePreview();
-      alert('✅ Berhasil login sebagai ' + name);
+      alert('Halo, ' + name);
     }
 
     function logoutCashier() {
@@ -1211,7 +1204,7 @@
       const p = getProfile();
       if (!safeSetItem(PROFILE_KEY, JSON.stringify(p))) return;
       updateLivePreview();
-      alert('✅ Profil usaha, IG, alamat, logo & QRIS berhasil disimpan!');
+      alert('Profil usaha tersimpan.');
     }
 
     function handleLogoUpload(input) {
@@ -1233,7 +1226,7 @@
           p.logo = dataUrl;
           if (!safeSetItem(PROFILE_KEY, JSON.stringify(p))) return;
           updateLivePreview();
-          alert('✅ Logo berhasil diupload & diperbarui!');
+          alert('Logo sudah diganti.');
         };
         img.src = e.target.result;
       };
@@ -1245,7 +1238,7 @@
       delete p.logo;
       if (!safeSetItem(PROFILE_KEY, JSON.stringify(p))) return;
       updateLivePreview();
-      alert('✅ Logo dikembalikan ke default.');
+      alert('Logo dikembalikan ke default.');
     }
 
     function handleQrisUpload(input) {
@@ -1257,11 +1250,11 @@
         p.qris = dataUrl;
         p.qrisText = text;
         if (!safeSetItem(PROFILE_KEY, JSON.stringify(p))) return;
-        document.getElementById('qris-status-text').innerText = '✓ QRIS Tersimpan';
+        document.getElementById('qris-status-text').innerText = 'QRIS tersimpan';
         updateLivePreview();
         alert(text
-          ? '✅ QRIS tersimpan atas nama "' + qrisMerchant(text) + '" dan akan tampil di link nota pelanggan.'
-          : '⚠️ Gambar tersimpan, tetapi kode QR-nya tidak terbaca sehingga tidak tampil di link nota pelanggan. Unggah gambar QRIS yang lebih jelas.');
+          ? 'QRIS tersimpan atas nama "' + qrisMerchant(text) + '" dan akan tampil di link nota pelanggan.'
+          : 'Gambar tersimpan, tetapi kode QR-nya tidak terbaca sehingga tidak tampil di link nota pelanggan. Unggah gambar QRIS yang lebih jelas.');
       });
     }
 
@@ -1314,7 +1307,7 @@
       document.getElementById('qris-upload').value = '';
       document.getElementById('qris-status-text').innerText = '';
       updateLivePreview();
-      alert('✅ QRIS dikembalikan ke default (qris.png).');
+      alert('QRIS dikembalikan ke default (qris.png).');
     }
 
     function openGoogleMaps() {
@@ -1610,20 +1603,20 @@
       if (isUnlocked) return cb();
       const savedPin = localStorage.getItem(PIN_KEY);
       if (!savedPin) {
-        const created = prompt('🔒 PIN Admin belum dibuat. Buat PIN Admin (minimal 4 karakter, jangan 1234):');
+        const created = prompt('PIN Admin belum dibuat. Buat PIN Admin (minimal 4 karakter, jangan 1234):');
         if (created === null) return;
         const next = created.trim();
-        if (next.length < 4 || next === '1234') return alert('❌ PIN minimal 4 karakter dan tidak boleh 1234.');
+        if (next.length < 4 || next === '1234') return alert('PIN minimal 4 karakter dan tidak boleh 1234.');
         if (!safeSetItem(PIN_KEY, next)) return;
         isUnlocked = true;
         return cb();
       }
-      const pin = prompt('🔒 Masukkan PIN Admin Notanih:');
+      const pin = prompt('Masukkan PIN Admin Notanih:');
       if (pin !== null && pin.trim() === savedPin) {
         isUnlocked = true;
         cb();
       } else if (pin !== null) {
-        alert('❌ PIN Admin salah!');
+        alert('PIN Admin salah.');
       }
     }
 
@@ -1631,12 +1624,12 @@
       requirePin(() => {
         const next = prompt('Masukkan PIN Admin baru (minimal 4 angka):');
         if (next === null) return;
-        if (next.trim().length < 4 || next.trim() === '1234') return alert('❌ PIN minimal 4 karakter dan tidak boleh 1234.');
-        if (safeSetItem(PIN_KEY, next.trim())) alert('✅ PIN Admin berhasil diperbarui!');
+        if (next.trim().length < 4 || next.trim() === '1234') return alert('PIN minimal 4 karakter dan tidak boleh 1234.');
+        if (safeSetItem(PIN_KEY, next.trim())) alert('PIN Admin sudah diganti.');
       });
     }
 
-    // CRUD di Menu Pantauan DP
+    // Ubah, lunasi, dan hapus nota di Pantauan DP
     function setTrackerFilter(filter) {
       currentTrackerFilter = filter;
       ['all', 'dp', 'lunas'].forEach(f => {
@@ -1664,7 +1657,7 @@
         list[idx].sisa = 0;
         list[idx].change = 0;
         if (!saveTransactions(list)) return;
-        alert('✅ Nota ' + noNota + ' ditandai LUNAS!');
+        alert('Nota ' + noNota + ' sudah ditandai lunas.');
       });
     }
 
@@ -1701,17 +1694,17 @@
         }
         if (!saveTransactions(list)) return;
         document.getElementById('dp-edit-modal').classList.add('hidden');
-        alert('✅ Data DP berhasil diperbarui!');
+        alert('Data DP sudah diubah.');
       }
     }
 
     function deleteDpRecord(noNota) {
       requirePin(() => {
-        if (!confirm('❓ Apakah Anda yakin ingin menghapus data nota ' + noNota + ' dari Pantauan DP?')) return;
+        if (!confirm('Hapus nota ' + noNota + ' dari Pantauan DP?')) return;
         let list = getTransactions();
         list = list.filter(t => t.noNota !== noNota);
         if (!saveTransactions(list)) return;
-        alert('✅ Data berhasil dihapus.');
+        alert('Nota sudah dihapus.');
       });
     }
 
@@ -1723,7 +1716,7 @@
         const idx = list.findIndex(t => t.noNota === noNota);
         if (idx !== -1) {
           list[idx].proofImg = dataUrl;
-          if (saveTransactions(list)) alert('✅ Bukti bayar berhasil diunggah!');
+          if (saveTransactions(list)) alert('Bukti bayar tersimpan.');
         }
       });
     }
@@ -1731,7 +1724,7 @@
     function renderTrackerTable() {
       const list = getTransactions();
       const pendingCount = list.filter(t => t.status !== 'LUNAS').length;
-      document.getElementById('pending-badge').innerText = pendingCount + ' Aktif';
+      document.getElementById('pending-badge').innerText = pendingCount + ' belum lunas';
 
       // Hitung Ringkasan Total Otomatis
       let sumAll = 0;
@@ -1756,7 +1749,7 @@
 
       const tbody = document.getElementById('tracker-tbody');
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="12" class="py-8 text-center text-zinc-400">Belum ada transaksi tercatat pada filter ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="12" class="py-8 text-center text-zinc-400">Belum ada nota di sini.</td></tr>';
         return;
       }
 
@@ -1843,7 +1836,7 @@
     function saveCurrentNota(action) {
       if (!localStorage.getItem(CASHIER_KEY)) {
         checkActiveCashier();
-        alert('⚠️ Silakan login pelayan terlebih dahulu sebelum membuat nota.');
+        alert('Masuk sebagai kasir dulu sebelum membuat nota.');
         return null;
       }
       const noInput = document.getElementById('nota-no');
@@ -1851,15 +1844,15 @@
 
       let st = readFormState();
       if (!st.items.length) {
-        alert('⚠️ Isi minimal satu item terlebih dahulu.');
+        alert('Isi minimal satu item dulu.');
         return null;
       }
       if (st.custPhone && !/^[1-9]\d{9,14}$/.test(st.custPhone)) {
-        alert('⚠️ Nomor WhatsApp pelanggan tidak valid. Contoh: 081234567890');
+        alert('Nomor WhatsApp pelanggan tidak valid. Contoh: 081234567890');
         return null;
       }
       if (st.status === 'LUNAS' && st.paid < st.total) {
-        alert('⚠️ Uang yang dibayar kurang Rp ' + (st.total - st.paid).toLocaleString('id-ID') + '.\n\nTekan "Uang Pas" jika sudah dibayar penuh, atau ubah status menjadi DP.');
+        alert('Uang yang dibayar kurang Rp ' + (st.total - st.paid).toLocaleString('id-ID') + '.\n\nTekan "Uang Pas" jika sudah dibayar penuh, atau ubah status menjadi DP.');
         return null;
       }
 
@@ -1918,7 +1911,7 @@
         a.click();
       } catch(e) {
         activeNota.done.delete('png');
-        alert('❌ Gambar struk gagal dibuat. Gunakan tombol Cetak / PDF.');
+        alert('Gambar struk gagal dibuat. Gunakan tombol Cetak / PDF.');
       }
     }
 
@@ -1945,13 +1938,13 @@
       const header = `*${biz.name}*\nAlamat: ${biz.address} (${mapsUrl})\nWhatsApp: ${biz.phone}\nInstagram: ${biz.ig}\n────────────────────\n`;
       const itemsText = st.items.map(it => `• ${it[1]}x ${it[0]} : Rp ${Number(it[2]).toLocaleString('id-ID')}`).join('\n');
       
-      const discLine = st.discAmt > 0 ? `• *Subtotal:* Rp ${st.subtotal.toLocaleString('id-ID')}\n• *Diskon (${st.discType === 'pct' ? st.discVal + '%' : 'Rp'}):* - Rp ${st.discAmt.toLocaleString('id-ID')}\n` : '';
+      const discLine = st.discAmt > 0 ? `Subtotal: Rp ${st.subtotal.toLocaleString('id-ID')}\nDiskon (${st.discType === 'pct' ? st.discVal + '%' : 'Rp'}): - Rp ${st.discAmt.toLocaleString('id-ID')}\n` : '';
 
       let body = '';
       if (st.status === 'LUNAS') {
-        body = `Halo *${st.custName}*,\nTerima kasih! Pembayaran Anda telah diterima penuh (*LUNAS*).\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n${discLine}• *Total Akhir:* Rp ${st.total.toLocaleString('id-ID')}\n• *Metode Pembayaran:* ${st.paymentMethod}\n• *Uang Dibayar:* Rp ${st.paid.toLocaleString('id-ID')}\n• *Kembalian:* Rp ${st.change.toLocaleString('id-ID')}\n• *Status:* LUNAS\n\n_${st.thanks}_\n\nCek Nota Digital:\n${shareLink}`;
+        body = `Halo *${st.custName}*,\nTerima kasih, pembayaran Anda sudah kami terima dan nota ini *LUNAS*.\n\nNo. Nota: ${st.noNota}\nTanggal/Jam: ${st.dateStr} ${st.timeStr}\nPelayan: ${st.cashierName}\n\nItem:\n${itemsText}\n\n${discLine}*Total Akhir: Rp ${st.total.toLocaleString('id-ID')}*\nMetode Pembayaran: ${st.paymentMethod}\nUang Dibayar: Rp ${st.paid.toLocaleString('id-ID')}\nKembalian: Rp ${st.change.toLocaleString('id-ID')}\nStatus: LUNAS\n\n_${st.thanks}_\n\nCek Nota Digital:\n${shareLink}`;
       } else {
-        body = `Halo *${st.custName}*,\nPembayaran *Uang Muka (DP)* Anda sudah tercatat. Berikut rincian sisa pelunasan:\n\n• *No. Nota:* ${st.noNota}\n• *Tanggal/Jam:* ${st.dateStr} ${st.timeStr}\n• *Pelayan:* ${st.cashierName}\n\n*Daftar Item:*\n${itemsText}\n\n${discLine}• *Total Akhir:* Rp ${st.total.toLocaleString('id-ID')}\n• *Nominal DP:* Rp ${st.dp.toLocaleString('id-ID')}\n• *Sisa Pembayaran:* Rp ${st.sisa.toLocaleString('id-ID')}\n• *Status:* DP\n\n_${st.thanks}_\n\nCek Nota & QRIS Pelunasan:\n${shareLink}`;
+        body = `Halo *${st.custName}*,\nUang muka (DP) Anda sudah kami terima. Rinciannya:\n\nNo. Nota: ${st.noNota}\nTanggal/Jam: ${st.dateStr} ${st.timeStr}\nPelayan: ${st.cashierName}\n\nItem:\n${itemsText}\n\n${discLine}*Total Akhir: Rp ${st.total.toLocaleString('id-ID')}*\nNominal DP: Rp ${st.dp.toLocaleString('id-ID')}\n*Sisa Pembayaran: Rp ${st.sisa.toLocaleString('id-ID')}*\nStatus: DP\n\n_${st.thanks}_\n\nCek Nota & QRIS Pelunasan:\n${shareLink}`;
       }
       const fullMessage = header + body;
 
@@ -1979,22 +1972,22 @@
         });
         const data = await res.json();
         if (res.ok && data.success) {
-          alert((imageBase64 ? '✅ Berhasil! Nota PNG & link' : '✅ Link nota (tanpa gambar, struk gagal dibuat)') + ' otomatis terkirim ke WhatsApp +' + st.custPhone);
+          alert((imageBase64 ? 'Gambar dan link nota' : 'Link nota (tanpa gambar, struk gagal dibuat)') + ' sudah terkirim ke WhatsApp +' + st.custPhone);
           return;
         }
         if (data.code === 'INVALID_PHONE') {
           activeNota.done.delete('kirim');
-          alert('❌ Nota tersimpan, tetapi BELUM terkirim: ' + data.message + '\n\nPerbaiki nomor WA pelanggan lalu kirim lagi.');
+          alert('Nota tersimpan, tetapi belum terkirim: ' + data.message + '\n\nPerbaiki nomor WA pelanggan lalu kirim lagi.');
           return;
         }
         reason = data.message || reason;
       } catch(e) {
         if (e.name === 'TimeoutError') {
-          if (!confirm('⚠️ WA Gateway terlalu lama merespons. Nota MUNGKIN sudah terkirim, cek chat WhatsApp dulu.\n\nOK = tetap kirim manual lewat WhatsApp.\nBatal = tutup.')) return;
+          if (!confirm('WA Gateway terlalu lama merespons. Nota mungkin sudah terkirim, cek chat WhatsApp dulu.\n\nOK = tetap kirim manual lewat WhatsApp.\nBatal = tutup.')) return;
           return openWhatsApp(waUrl);
         }
       }
-      alert('⚠️ ' + reason + '\n\nNota dikirim manual lewat WhatsApp. Gambar struk tidak ikut; gunakan "Simpan PNG" jika perlu dilampirkan.');
+      alert('' + reason + '\n\nNota dikirim manual lewat WhatsApp. Gambar struk tidak ikut; gunakan "Simpan PNG" jika perlu dilampirkan.');
       openWhatsApp(waUrl);
     }
 
@@ -2125,7 +2118,7 @@
                   </a>
                   <button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 text-white font-bold text-sm">Cetak / Simpan PDF</button>
                 </div>
-                <div class="no-print mt-4 text-center text-xs text-zinc-600">Designed by <strong>Junizar Maulana</strong> • <span class="text-orange-600 font-bold">${data.bizIg}</span></div>
+                <div class="no-print mt-4 text-center text-xs text-zinc-600">Dibuat oleh <strong>Junizar Maulana</strong> • <span class="text-orange-600 font-bold">${data.bizIg}</span></div>
               </div>
             </div>`;
           // Struk "keluar" dari slot printer.
@@ -2146,7 +2139,7 @@
       ['name', 'phone', 'address', 'ig', 'bank', 'thanks'].forEach(k => {
         if (typeof saved[k] === 'string') document.getElementById('biz-' + k).value = saved[k];
       });
-      if (saved.qris) document.getElementById('qris-status-text').innerText = '✓ QRIS Tersimpan';
+      if (saved.qris) document.getElementById('qris-status-text').innerText = 'QRIS tersimpan';
 
       checkActiveCashier();
       resetFormNota();

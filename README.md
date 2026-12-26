@@ -1,191 +1,80 @@
-# 🧾 Notanih — Aplikasi Nota Digital & Kasir PWA
+# Notanih
 
-**Notanih** adalah aplikasi kasir dan nota digital berbasis web (PWA) yang ringan, bisa dipasang di HP maupun laptop, mendukung pembayaran **LUNAS & DP**, **diskon**, **QRIS**, serta link nota digital pendek (`#n=...`) yang rapi untuk dikirim ke pelanggan lewat WhatsApp.
+Aplikasi kasir dan nota digital untuk usaha kecil. Jalan di browser, dan bisa dipasang di HP atau laptop. Nota bisa berstatus LUNAS atau DP, diberi diskon, lalu dikirim ke pelanggan lewat WhatsApp dalam bentuk link.
 
-🌐 **Link Aplikasi Live:** https://junizarmaulana.github.io/Notanih/  
-📦 **Halaman Rilis:** https://github.com/JunizarMaulana/Notanih/releases  
-👨‍💻 **Developer:** Junizar Maulana (`@junizar_ml`)
+- Aplikasi: https://junizarmaulana.github.io/Notanih/
+- Rilis: https://github.com/JunizarMaulana/Notanih/releases
+- Pembuat: Junizar Maulana (`@junizar_ml`)
 
----
+## Fitur
 
-## ✨ Fitur Utama
-- ⚡ **Live Thermal Receipt:** Pratinjau struk langsung berubah saat kamu mengetik.
-- 🔗 **URL Nota Digital Pendek (`#n=...`):** Tanpa Base64 panjang sehingga aman dan rapi dikirim ke WhatsApp.
-- 🧮 **Perhitungan Otomatis:** Mendukung `SUBTOTAL`, `DISKON`, `TOTAL AKHIR`, `LUNAS`, dan `DP` (beserta sisa tagihan).
-- 💳 **QRIS & Logo Statis:** Otomatis memuat `./logo.svg` dan `./qris.png` langsung di dalam kertas struk.
-- 👤 **Login Kasir / Pelayan:** Menggunakan **PIN Universal `2026`** (default nama pelayan: **`JM`**).
-- 📲 **PWA (Progressive Web App):** Bisa dipasang di layar utama HP atau sebagai aplikasi di laptop.
-- 💾 **Cetak / Simpan PDF:** Struk bisa langsung dicetak atau disimpan sebagai PDF.
+- Pratinjau struk yang berubah selama form diisi.
+- Link nota pendek (`#n=...`), tanpa gambar Base64 di dalamnya.
+- Subtotal, diskon, total akhir, DP, dan sisa tagihan dihitung otomatis.
+- Logo dan QRIS tampil di struk (`logo.svg` dan `qris.png`).
+- Login kasir dengan PIN `2026`. Nama pelayan bawaan: `JM`.
+- Struk bisa dicetak, disimpan sebagai PDF, atau disimpan sebagai PNG.
 
----
+## Isi folder
 
-## 📁 Struktur File Utama
 ```text
-Notanih/
-├── index.html   # Kode utama aplikasi, UI, logika hitung, & render nota (#n=...)
-├── sw.js        # Service Worker PWA (mode offline)
-├── manifest.json # Data instalasi PWA
-├── icons/       # Ikon aplikasi PNG
-├── vendor/      # Library lokal: Tailwind CSS (hasil build), html2canvas, SheetJS
-├── logo.svg     # Logo bisnis default (fallback setelah localStorage)
-├── qris.png     # Gambar QRIS statis untuk pelunasan tagihan
-└── README.md    # Dokumentasi panduan ini
+index.html     tampilan, perhitungan, dan halaman link nota
+sw.js          service worker untuk mode offline
+manifest.json  data instalasi aplikasi
+icons/         ikon aplikasi
+vendor/        Tailwind CSS (hasil build), html2canvas, SheetJS, jsQR, qrcode-generator
+logo.svg       logo bawaan
+qris.png       gambar QRIS bawaan
 ```
-📱 Cara Menggunakan di HP (Dari Awal Sampai Selesai)
-Buka Aplikasi
 
-Buka browser (Chrome di Android / Safari di iPhone).
+## Pemakaian
 
-Kunjungi: https://junizarmaulana.github.io/Notanih/
+1. Buka alamat aplikasi di Chrome, Edge, atau Safari.
+2. Kalau mau dipasang: di Android tekan **Install Aplikasi** atau menu ⋮ lalu "Tambahkan ke layar utama". Di iPhone tekan Share, lalu "Add to Home Screen". Di laptop klik ikon Install di address bar.
+3. Isi nama pelayan dan PIN kasir, lalu tekan **Masuk**.
+4. Isi **Profil Usaha** sekali: nama, nomor WhatsApp, alamat, Instagram, rekening, logo, dan QRIS. Datanya tersimpan di browser perangkat itu saja.
+5. Isi data pelanggan, item, dan diskon. Pilih Lunas atau DP dan metode bayarnya, lalu cek **Pratinjau Struk**.
+6. Tekan **Kirim Otomatis ke WhatsApp**, **Simpan PNG**, atau **Cetak / PDF**. Untuk nota DP, link pelanggan memuat QRIS pelunasan.
 
-Pasang ke Layar Utama (Opsional, Direkomendasikan)
+Untuk ganti pelayan, tekan **Ganti** di sebelah nama pelayan lalu masuk lagi.
 
-Android (Chrome): Tekan tombol Install di pojok kanan atas aplikasi, atau menu ⋮ → Instal aplikasi / Tambahkan ke layar utama.
+## Kirim otomatis dari laptop
 
-iPhone (Safari): Ketuk ikon Share → Add to Home Screen.
+Jalankan `npm start` di folder wa-gateway. Tidak perlu mengisi token. Kirim otomatis hanya bekerja di laptop yang menjalankan gateway; di HP, nota dibuka lewat WhatsApp biasa. Jangan commit folder `auth_info`.
 
-Login Pelayan / Kasir
+## Menjalankan di komputer sendiri
 
-Masukkan Nama Pelayan (contoh: JM).
-
-Masukkan PIN Universal: 2026.
-
-Tekan Mulai Tugas Kasir.
-
-Atur Profil Bisnis (Sekali Saja)
-
-Buka bagian Pengaturan lalu isi nama usaha, nomor WA, alamat, Instagram, dan rekening bank.
-
-Jika ingin mengganti logo atau QRIS tanpa mengubah file di GitHub, unggah langsung dari menu Pengaturan (tersimpan di localStorage).
-
-Buat Nota Transaksi
-
-Isi nama pelanggan, nomor WA, daftar item, harga, dan diskon (jika ada).
-
-Pilih status LUNAS atau DP beserta nominal dan metode bayar (QRIS / Cash / Transfer).
-
-Cek hasil akhirnya pada pratinjau Live Thermal Receipt.
-
-Kirim ke Pelanggan / Cetak
-
-Tekan tombol Kirim ke WhatsApp atau salin link nota digital (#n=...).
-
-Pelanggan akan melihat struk lengkap beserta gambar QRIS di dalam kertas struk untuk sisa pelunasan (jika status DP).
-
-Untuk menyimpan salinan, tekan Cetak / Simpan PDF.
-
-Ganti Pelayan
-
-Tekan tombol Ganti di samping badge Pelayan: ... pada pojok kanan atas, lalu login ulang dengan nama baru + PIN 2026.
-
-💻 Cara Menggunakan di Laptop
-Opsi A: Langsung Lewat Browser (Paling Cepat)
-Buka Chrome atau Edge di laptop.
-
-Kunjungi https://junizarmaulana.github.io/Notanih/.
-
-(Opsional) Klik ikon Install App di sebelah kanan address bar browser agar Notanih terbuka seperti aplikasi desktop tersendiri.
-
-Login dengan Nama Pelayan (JM) dan PIN 2026, lalu gunakan seperti biasa.
-
-Opsi B: Menjalankan Secara Offline / Lokal di Laptop (Windows)
-Siapkan File
-
-Download Notanih-v1.0.0.zip dari halaman Releases, lalu Extract ke folder (contoh: C:\Users\THINKPAD\Notanih).
-
-Atau clone lewat Git:
-
-PowerShell
-git clone [https://github.com/JunizarMaulana/Notanih.git](https://github.com/JunizarMaulana/Notanih.git)
+```powershell
+git clone https://github.com/JunizarMaulana/Notanih.git
 cd Notanih
-Jalankan Server Lokal
-(Disarankan memakai server lokal agar sw.js, ./logo.svg, dan ./qris.png berjalan normal.)
-
-PowerShell
 python -m http.server 8000
-Buka di Browser
+```
 
-Kunjungi http://localhost:8000 (gunakan tab Incognito untuk mengecek tampilan bersih seperti di HP pelanggan).
+Buka http://localhost:8000. Tekan Ctrl + C di terminal untuk berhenti. File zip di halaman Releases juga bisa dipakai.
 
-Hentikan Server
+## Mengubah kode
 
-Saat selesai, tekan Ctrl + C di jendela PowerShell.
+- Setiap kali `index.html`, `logo.svg`, atau `qris.png` berubah, naikkan angka `CACHE_NAME` di `sw.js` supaya perangkat pelanggan mengambil versi baru.
+- Kalau class Tailwind berubah, bangun ulang CSS-nya:
 
-🛠️ Cara Mengembangkan (Developer Guide)
-Masuk ke Folder Proyek
-
-PowerShell
-cd C:\Users\THINKPAD\Notanih
-Edit File yang Diperlukan
-
-index.html — untuk mengubah tampilan, logika perhitungan, default pelayan (CASHIER_KEY || 'JM'), atau render nota digital (#n=...).
-
-logo.svg — ganti dengan logo bisnis baru (gunakan nama file yang sama).
-
-qris.png — ganti dengan gambar QRIS baru (gunakan nama file yang sama, pastikan bukan .png.jpeg).
-
-Wajib Naikkan Versi Cache PWA (sw.js)
-
-Setiap kali selesai mengubah index.html, logo.svg, atau qris.png, naikkan angka versi CACHE_NAME di sw.js (misalnya dari notanih-pwa-v14 ke notanih-pwa-v15) agar HP pelanggan otomatis memuat versi terbaru.
-
-Bangun Ulang CSS Jika Mengubah Class Tailwind
-
-PowerShell
+```powershell
 npx tailwindcss@3 --content index.html -o vendor/tailwind.css --minify
+```
 
-WA Gateway (Kirim Otomatis dari Laptop)
+- Sebelum push, coba nota DP dengan diskon dan QRIS, lalu buka link `#n=...` di tab Incognito dan cocokkan logo, QRIS, alamat, dan angkanya.
 
-Jalankan `npm start` di folder wa-gateway. Tidak perlu mengisi token. Kirim otomatis hanya bekerja di laptop yang menjalankan gateway; di HP, nota dibuka lewat WhatsApp biasa. Jangan commit folder auth_info.
+Membuat rilis:
 
-Uji Lokal Sebelum Push
-
-PowerShell
-python -m http.server 8000
-Buka http://localhost:8000 lalu tekan Ctrl + F5.
-
-Uji skenario DP + Diskon + QRIS, lalu buka link #n=... di tab Incognito untuk memastikan logo, QRIS, alamat, dan angka sudah sama persis.
-
-Commit & Push ke GitHub
-
-PowerShell
-git status
-git add index.html sw.js manifest.json logo.svg qris.png icons vendor README.md .gitignore
-git commit -m "feat: deskripsi singkat perubahan"
-git push origin main
-Buat Rilis Baru (Opsional, Saat Ada Versi Baru)
-
-PowerShell
+```powershell
 git tag -a v1.0.1 -m "Notanih v1.0.1"
 git push origin v1.0.1
 Compress-Archive -Path index.html, sw.js, manifest.json, logo.svg, qris.png, icons, vendor, README.md -DestinationPath Notanih-v1.0.1.zip -Force
-Buka GitHub → Releases → Draft a new release → pilih tag baru → lampirkan .zip → Publish release.
+```
 
-❓ Pemecahan Masalah Singkat
-Tampilan masih versi lama di HP / Laptop: Tekan Ctrl + F5, atau buka F12 → Application → Service Workers → Unregister, lalu muat ulang halaman.
+Lampirkan zip itu di GitHub, menu Releases.
 
-Nama Pelayan masih nama lama: Klik tombol Ganti di pojok kanan atas aplikasi, lalu login kembali dengan JM dan PIN 2026.
+## Kalau ada masalah
 
-Gambar QRIS / Logo tidak muncul: Pastikan nama file persis qris.png dan logo.svg (tidak ada ekstensi ganda) serta sudah di-push ke branch main.
-
-Designed & Developed by Junizar Maulana • Notanih PWA
-
-
----
-
-### 2. Cara Menyimpan ke `README.md` dan Push ke GitHub
-
-Jalankan di PowerShell:
-
-```powershell
-cd C:\Users\THINKPAD\Notanih
-notepad README.md
-Jika muncul dialog Create new file?, klik Yes.
-
-Copy-paste seluruh isi blok README.md di atas, lalu tekan Ctrl + S dan tutup Notepad.
-
-Push README.md ke GitHub:
-
-PowerShell
-git add README.md
-git commit -m "docs: add complete README with icons and laptop/mobile guide"
-git push origin main
+- **Masih tampil versi lama:** tekan Ctrl + F5. Kalau belum berubah, buka F12, Application, Service Workers, Unregister, lalu muat ulang.
+- **Nama pelayan masih yang lama:** tekan **Ganti**, lalu masuk lagi.
+- **QRIS atau logo tidak muncul:** pastikan nama filenya persis `qris.png` dan `logo.svg`, bukan `qris.png.jpeg`, dan sudah ada di branch `main`.
